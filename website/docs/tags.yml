@@ -183,3 +183,8 @@ openrouter:
   label: OpenRouter
   permalink: /openrouter
   description: OpenRouter integration, routing provenance, and run receipts
+
+catalyst:
+  label: OpenBox Catalyst
+  permalink: /catalyst
+  description: The OpenBox Catalyst desktop app for governing coding agents
