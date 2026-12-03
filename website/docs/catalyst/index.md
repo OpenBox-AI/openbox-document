@@ -10,10 +10,6 @@ tags:
 
 # OpenBox Catalyst
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 Your coding agents never stop. OpenBox Catalyst shows you what they did, lets you decide when they need you, blocks risky actions before they land, and tells you what each task cost.
 
 **See · Control · Protect · Measure**

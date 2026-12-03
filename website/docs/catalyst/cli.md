@@ -10,10 +10,6 @@ tags:
 
 # The `openbox` CLI
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 Everything Catalyst records is also available from the terminal, and to your agents, as structured JSON. Checks don't depend on the app being open. On Linux, the CLI is the only way to use Catalyst.
 
 | Task | Command |

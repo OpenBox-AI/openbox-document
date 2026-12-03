@@ -10,10 +10,6 @@ tags:
 
 # Updates, Feedback and Uninstall
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 ## Updates
 
 Catalyst checks at launch and once a day. When an update is available, choose **Install Update**, **Remind Me Later** or **Skip This Version**, then **Install and Relaunch**. Updates are signature-checked. Catalyst doesn't check for updates until setup is finished.
