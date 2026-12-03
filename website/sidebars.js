@@ -190,6 +190,28 @@ const sidebars = {
     },
     {
       type: 'category',
+      label: 'OpenBox Catalyst',
+      className: 'sidebar-item--diff',
+      link: {
+        type: 'doc',
+        id: 'catalyst/index',
+      },
+      items: [
+        'catalyst/install-and-set-up',
+        'catalyst/tour-of-the-app',
+        'catalyst/sessions',
+        'catalyst/decisions',
+        'catalyst/safety-checks',
+        'catalyst/rules',
+        'catalyst/finops',
+        'catalyst/protection-and-settings',
+        'catalyst/data-and-privacy',
+        'catalyst/updates-and-uninstall',
+        'catalyst/cli',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Core Concepts',
       collapsed: true,
       className: 'sidebar-item--diff',
