@@ -10,10 +10,6 @@ tags:
 
 # Protection and Settings
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 ## Protection
 
 | Tab | What it's for |

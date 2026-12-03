@@ -10,10 +10,6 @@ tags:
 
 # Rules
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 Write rules in plain language, such as *"Never edit files under `migrations/`"*. A model checks changes against each rule.
 
 ## Add a rule

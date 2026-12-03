@@ -10,10 +10,6 @@ tags:
 
 # Data and Privacy
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 - **Where it lives.** Everything is stored under `~/.openbox` on your machine: the history store, FinOps data and saved evidence.
 - **How long it's kept.** Detailed records are kept for **7 days** by default; change this in **Settings → Privacy**. Summary figures are kept for 400 days.
 - **Personal mode.** Nothing goes to OpenBox. The exceptions are the model calls your own agent makes for goal checks, rule checks and task naming, and the public price-list download.
