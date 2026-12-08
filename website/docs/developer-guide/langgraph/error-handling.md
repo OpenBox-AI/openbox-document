@@ -32,10 +32,10 @@ from openbox_langgraph import (
 | Exception | Cause | Description |
 |-----------|-------|-------------|
 | `GovernanceBlockedError` | BLOCK verdict | Operation blocked by an OPA/Rego policy |
-| `GovernanceHaltError` | HALT verdict | Entire agent session terminated by policy |
+| `GovernanceHaltError` | HALT verdict, or approval rejected/expired | Entire agent session terminated. The original approval error is in `__cause__`. |
 | `GuardrailsValidationError` | Guardrails match | PII, toxic content, or restricted data detected |
-| `ApprovalRejectedError` | HITL rejected | A human rejected the approval request |
-| `ApprovalExpiredError` | HITL expired | No human decision before the server-side approval deadline |
+| `ApprovalRejectedError` | HITL rejected | A human rejected the request. Usually re-raised as `GovernanceHaltError` |
+| `ApprovalExpiredError` | HITL expired | No decision before the server-side deadline. Usually re-raised as `GovernanceHaltError` |
 
 All governance exceptions carry the human-readable decision message from OpenBox as the exception message (`str(e)`).
 
@@ -64,7 +64,7 @@ except GovernanceBlockedError as e:
 
 ### GovernanceHaltError
 
-Raised when OpenBox issues a HALT verdict — the entire session is terminated, not just a single operation. Treat this as unrecoverable for the current session.
+Raised when OpenBox issues a HALT verdict — the entire session is terminated, not just a single operation. The handler also raises it when an approval is rejected, expires or times out (the original error is chained as `__cause__`). Treat this as unrecoverable for the current session.
 
 ```python
 from openbox_langgraph import GovernanceHaltError
@@ -95,7 +95,7 @@ except GuardrailsValidationError as e:
 
 ### ApprovalRejectedError
 
-Raised when a human reviewer rejects the HITL approval request. The operation does not proceed.
+Raised when a human reviewer rejects the HITL approval request. The operation does not proceed. In most handler paths this is re-raised as `GovernanceHaltError`; it reaches your code unwrapped only on the output-time `LLMCompleted` approval path. Catch `GovernanceHaltError` too.
 
 ```python
 from openbox_langgraph import ApprovalRejectedError
@@ -109,7 +109,7 @@ except ApprovalRejectedError as e:
 
 ### ApprovalExpiredError
 
-Raised when no human decision is made before the server-side approval deadline.
+Raised when no human decision is made before the server-side approval deadline. Like rejection, most paths re-raise it as `GovernanceHaltError`; only the output-time `LLMCompleted` approval path raises it unwrapped.
 
 ```python
 from openbox_langgraph import ApprovalExpiredError

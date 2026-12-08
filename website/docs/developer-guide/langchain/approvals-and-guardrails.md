@@ -91,10 +91,14 @@ Typical behavior:
 
 Timeout or rejection raises a governance error.
 
-In the standard LangChain middleware path, approval rejection or expiry raises
-`GovernanceHaltError`. The lower-level `ApprovalRejectedError` and
-`ApprovalExpiredError` classes are still exported for direct approval polling
-integrations.
+A rejection raises `ApprovalRejectedError` and an expiry raises
+`ApprovalExpiredError`. Neither is a `GovernanceHaltError`: both extend
+`OpenBoxError` directly, and the middleware does not convert them. Catch them
+explicitly, or catch `OpenBoxError` to cover every governance outcome.
+
+`agent.invoke()` (sync) cannot wait for a reviewer. A `REQUIRE_APPROVAL` verdict
+on the sync path is rejected immediately with `ApprovalRejectedError` and the
+operation does not run. Use `agent.ainvoke()` for a real approval wait.
 
 ## Output-Time Approval
 
@@ -107,10 +111,10 @@ needs to review actual output instead of just the requested operation.
 | Error | Meaning |
 | --- | --- |
 | `GovernanceBlockedError` | OpenBox returned a `BLOCK` verdict |
-| `GovernanceHaltError` | OpenBox returned a `HALT` verdict, or approval rejection/expiry halted execution |
+| `GovernanceHaltError` | OpenBox returned a `HALT` verdict |
 | `GuardrailsValidationError` | Guardrail validation failed |
-| `ApprovalRejectedError` | Lower-level direct approval polling received a rejection |
-| `ApprovalExpiredError` | Lower-level direct approval polling expired before resolution |
+| `ApprovalRejectedError` | A reviewer rejected the approval, or `REQUIRE_APPROVAL` arrived on the sync path |
+| `ApprovalExpiredError` | The approval expired before a decision |
 
 ## Production Recommendations
 
