@@ -41,7 +41,7 @@ Triggered when governance blocks an operation:
 
 Triggered when HITL requests expire without action:
 
-- Default timeout: 24 hours
+- Timeout: set per behavioral rule (see [Approval Timeout](/trust-lifecycle/authorize/behaviors#approval-timeout))
 - Expired approvals result in operation denial
 - Review queue in **[Approvals](/approvals)**
 

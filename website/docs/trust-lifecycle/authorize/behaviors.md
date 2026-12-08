@@ -45,6 +45,7 @@ This step defines the **Prior State** prerequisite described below.
 
 - **Verdict:** What to do when the prerequisite is not met.
 - **On Reject Message (required):** Message shown/logged when the verdict is applied.
+- **Approval Timeout (minutes):** Shown for `REQUIRE_APPROVAL` rules. See [Approval Timeout](#approval-timeout).
 
 Finish by clicking **Create Rule**.
 
@@ -69,7 +70,19 @@ When a rule is configured with `REQUIRE_APPROVAL` and triggered at runtime, the 
 - **Approvals** (main sidebar)
 - **Adapt** tab (on the agent page)
 
-Note: the Approvals page does not update in real time. If you don't see an approval immediately, refresh the page.
+Both views update in real time; no refresh is needed.
+
+### Approval Timeout
+
+A `REQUIRE_APPROVAL` rule carries its own approval timeout. It is the time a reviewer has to decide before the pending approval expires.
+
+| Where | Unit | Rule |
+|-------|------|------|
+| Dashboard rule form | Minutes | Converted to seconds when you save |
+| API field `approval_timeout` | **Seconds** | Integer, 1 or more; no maximum is enforced |
+| Enforcement | Whole minutes | Rounded **up**: 20 s becomes 1 minute, 61 s becomes 2 minutes |
+
+Core applies each rule's own timeout; there is no fixed default shared by all rules. When the timeout passes, the approval expires, the operation does not proceed, and the agent's Trust Score drops by 1 (see [Approvals](/approvals#timeout)).
 
 ## Fail-Open by Design
 
