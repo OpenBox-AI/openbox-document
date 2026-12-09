@@ -186,7 +186,7 @@ A workflow pattern where an agent operation is paused pending human approval bef
 |--------|--------|-------------------|
 | **Approve** | Operation proceeds | No change |
 | **Reject** | Operation blocked (reason required) | -2 pts |
-| **Timeout** | Operation blocked after 5 minutes | -1 pt |
+| **Timeout** | Operation blocked when the approval wait passes (the deciding rule's timeout, else the agent's approval wait time) | -1 pt |
 
 **Learn more:** [Approvals](/approvals)
 
