@@ -82,7 +82,7 @@ A `REQUIRE_APPROVAL` rule carries its own approval timeout. It is the time a rev
 | API field `approval_timeout` | **Seconds** | Integer, 1 or more; no maximum is enforced |
 | Enforcement | Whole minutes | Rounded **up**: 20 s becomes 1 minute, 61 s becomes 2 minutes |
 
-Core applies each rule's own timeout; there is no fixed default shared by all rules. When the timeout passes, the approval expires, the operation does not proceed, and the agent's Trust Score drops by 1 (see [Approvals](/approvals#timeout)).
+Once the current release ships, core applies a rule's own timeout only when that rule decides the verdict. Approvals raised by a policy, ties won by the policy, and rules with no timeout (or a timeout that rounds to 0) use the agent's approval wait time instead (default 30 minutes). When the wait passes, the approval expires and the operation does not proceed (see [Approvals](/approvals#timeout)).
 
 ## Fail-Open by Design
 

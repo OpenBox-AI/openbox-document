@@ -32,10 +32,17 @@ from openbox_langgraph import (
 | Exception | Cause | Description |
 |-----------|-------|-------------|
 | `GovernanceBlockedError` | BLOCK verdict | Operation blocked by an OPA/Rego policy |
-| `GovernanceHaltError` | HALT verdict, or approval rejected/expired | Entire agent session terminated. The original approval error is in `__cause__`. |
+| `GovernanceHaltError` | HALT verdict, or an approval rejected/expired in the input pre-screen or at output time | Entire agent session terminated. For approvals, the original approval error is in `__cause__`. |
 | `GuardrailsValidationError` | Guardrails match | PII, toxic content, or restricted data detected |
-| `ApprovalRejectedError` | HITL rejected | A human rejected the request. Usually re-raised as `GovernanceHaltError` |
-| `ApprovalExpiredError` | HITL expired | No decision before the server-side deadline. Usually re-raised as `GovernanceHaltError` |
+| `ApprovalRejectedError` | HITL rejected | A human rejected the request. Raised directly for a tool call that needs approval; wrapped in `GovernanceHaltError` elsewhere (see below). |
+| `ApprovalExpiredError` | HITL expired | No decision before the server-side deadline. Same two paths as rejection. |
+
+These approval errors are not subclasses of `GovernanceHaltError`. Which one you see depends on where the approval was requested (SDK 1.2.0):
+
+| Where the approval was requested | You catch |
+|---|---|
+| A tool call (`ToolStarted`) | `ApprovalRejectedError` / `ApprovalExpiredError`, raw, with no `__cause__` |
+| The input pre-screen, or output-time approval (`ToolCompleted`, `LLMCompleted`) | `GovernanceHaltError`, with the approval error in `__cause__` |
 
 All governance exceptions carry the human-readable decision message from OpenBox as the exception message (`str(e)`).
 
@@ -64,7 +71,7 @@ except GovernanceBlockedError as e:
 
 ### GovernanceHaltError
 
-Raised when OpenBox issues a HALT verdict — the entire session is terminated, not just a single operation. The handler also raises it when an approval is rejected, expires or times out (the original error is chained as `__cause__`). Treat this as unrecoverable for the current session.
+Raised when OpenBox issues a HALT verdict — the entire session is terminated, not just a single operation. The handler also raises it when an approval requested in the input pre-screen or at output time is rejected or expires (the original error is chained as `__cause__`). Treat this as unrecoverable for the current session. A rejected or expired approval on a **tool call** does not reach this handler; see [ApprovalRejectedError](#approvalrejectederror).
 
 ```python
 from openbox_langgraph import GovernanceHaltError
@@ -95,24 +102,29 @@ except GuardrailsValidationError as e:
 
 ### ApprovalRejectedError
 
-Raised when a human reviewer rejects the HITL approval request. The operation does not proceed. In most handler paths this is re-raised as `GovernanceHaltError`; it reaches your code unwrapped only on the output-time `LLMCompleted` approval path. Catch `GovernanceHaltError` too.
+Raised when a human reviewer rejects the HITL approval request. The operation does not proceed. For a tool call that needs approval it reaches your code directly, not as a `GovernanceHaltError`, and has no `__cause__`. In the input pre-screen and output-time approvals it arrives as the `__cause__` of a `GovernanceHaltError`. Handle both:
 
 ```python
-from openbox_langgraph import ApprovalRejectedError
+from openbox_langgraph import ApprovalRejectedError, GovernanceHaltError
 
 try:
     result = await governed.ainvoke({"messages": [("user", input)]})
 except ApprovalRejectedError as e:
     logger.info(f"Human rejected approval: {str(e)}")
     return {"response": f"Your request was reviewed and declined: {str(e)}"}
+except GovernanceHaltError as e:
+    # Pre-screen or output-time approval: the approval error is chained
+    if isinstance(e.__cause__, ApprovalRejectedError):
+        return {"response": f"Your request was reviewed and declined: {str(e)}"}
+    raise  # a genuine HALT verdict
 ```
 
 ### ApprovalExpiredError
 
-Raised when no human decision is made before the server-side approval deadline. Like rejection, most paths re-raise it as `GovernanceHaltError`; only the output-time `LLMCompleted` approval path raises it unwrapped.
+Raised when no human decision is made before the server-side approval deadline. Like rejection, it is raised directly for a tool call, and arrives as the `__cause__` of a `GovernanceHaltError` for the input pre-screen and output-time approvals.
 
 ```python
-from openbox_langgraph import ApprovalExpiredError
+from openbox_langgraph import ApprovalExpiredError, GovernanceHaltError
 
 try:
     result = await governed.ainvoke({"messages": [("user", input)]})
@@ -120,6 +132,10 @@ except ApprovalExpiredError as e:
     logger.warning(f"Approval timed out: {str(e)}")
     # Retry or escalate
     return {"response": "Your request is pending review. Please try again later."}
+except GovernanceHaltError as e:
+    if isinstance(e.__cause__, ApprovalExpiredError):
+        return {"response": "Your request is pending review. Please try again later."}
+    raise
 ```
 
 ### Catching All Governance Errors
@@ -188,7 +204,7 @@ What to verify:
 
 ## Best Practices
 
-1. **Catch `GovernanceHaltError` separately** — it signals session termination; do not retry the same session
+1. **Catch `GovernanceHaltError` separately** — it signals session termination; do not retry the same session. Check `__cause__` to tell a HALT verdict from a chained approval rejection or expiry, and also catch `ApprovalRejectedError` / `ApprovalExpiredError` (or `OpenBoxError`) for tool-call approvals
 2. **Log governance exceptions** — the message comes from your policy and aids debugging
 3. **Provide fallback responses** — not every block should surface as an unhandled exception to the user
 4. **Clean up resources on HALT** — release connections and notify downstream systems before exiting

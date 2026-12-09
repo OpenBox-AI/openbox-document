@@ -96,15 +96,24 @@ A rejection raises `ApprovalRejectedError` and an expiry raises
 `OpenBoxError` directly, and the middleware does not convert them. Catch them
 explicitly, or catch `OpenBoxError` to cover every governance outcome.
 
-`agent.invoke()` (sync) cannot wait for a reviewer. A `REQUIRE_APPROVAL` verdict
-on the sync path is rejected immediately with `ApprovalRejectedError` and the
-operation does not run. Use `agent.ainvoke()` for a real approval wait.
+`agent.invoke()` (sync) cannot wait for a reviewer on a tool-start or model-start
+verdict. A `REQUIRE_APPROVAL` verdict there is rejected immediately with
+`ApprovalRejectedError` and the operation does not run. Use `agent.ainvoke()` for
+a real approval wait. HTTP, database, and file calls made inside a tool do wait
+on the sync path, and a rejection or expiry raises `GovernanceBlockedError`.
+
+If you set `approval_max_wait_seconds` and no decision arrives in time, the SDK
+raises `ApprovalTimeoutError`. It also raises it after 60 failed polls in a row.
 
 ## Output-Time Approval
 
-Approval is not limited to the requested action. `LLMCompleted` and
-`ToolCompleted` can also return `REQUIRE_APPROVAL`, which is useful when policy
-needs to review actual output instead of just the requested operation.
+:::warning Not enforced in `openbox-langchain-sdk-python` 1.0.0
+`LLMCompleted` and `ToolCompleted` can return `REQUIRE_APPROVAL`, but this
+release does not act on it. The verdict is evaluated and discarded: the SDK does
+not wait for a reviewer and does not raise. Do not rely on output-time approval
+to hold back a model response or tool result. Put the approval on the request
+(`ToolStarted` / `LLMStarted`) instead.
+:::
 
 ## Runtime Errors You Should Expect
 
@@ -115,6 +124,7 @@ needs to review actual output instead of just the requested operation.
 | `GuardrailsValidationError` | Guardrail validation failed |
 | `ApprovalRejectedError` | A reviewer rejected the approval, or `REQUIRE_APPROVAL` arrived on the sync path |
 | `ApprovalExpiredError` | The approval expired before a decision |
+| `ApprovalTimeoutError` | Polling stopped before a decision: `approval_max_wait_seconds` elapsed, or 60 polls in a row failed |
 
 ## Production Recommendations
 

@@ -41,7 +41,7 @@ Triggered when governance blocks an operation:
 
 Triggered when HITL requests expire without action:
 
-- Timeout: set per behavioral rule (see [Approval Timeout](/trust-lifecycle/authorize/behaviors#approval-timeout))
+- Timeout: set per behavioral rule when that rule decides the verdict; otherwise the agent's approval wait time applies (default 30 minutes). See [Approval Timeout](/trust-lifecycle/authorize/behaviors#approval-timeout)
 - Expired approvals result in operation denial
 - Review queue in **[Approvals](/approvals)**
 

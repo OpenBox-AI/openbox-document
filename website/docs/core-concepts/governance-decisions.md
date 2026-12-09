@@ -73,7 +73,7 @@ OpenBox pauses the operation pending human approval.
 2. Request appears in dashboard queue
 3a. Approved → Operation proceeds
 3b. Rejected → Operation blocked
-3c. Timeout (the rule's approval timeout passes) → Operation expires
+3c. Timeout (the approval wait passes) → Operation expires
 ```
 
 ## BLOCK
@@ -145,7 +145,7 @@ You can tune how the **Authorize** phase produces decisions:
 1. **Policies (OPA/Rego)** - Return `allow`, `deny`, or `require_approval` for specific operations and conditions.
 2. **Behavioral Rules** - Detect multi-step patterns and escalate to <mark className="diff-mark">`CONSTRAIN`,</mark> `BLOCK`, `REQUIRE_APPROVAL`, or `HALT`.
 3. **Trust-tier conditions** - Apply stricter decisions for lower-tier agents and relax controls for higher-tier agents.
-4. **Approval timeout settings** - Set the **Approval Timeout** on each behavioral rule to control how long its `REQUIRE_APPROVAL` requests can remain pending before expiring. See [Approval Timeout](/trust-lifecycle/authorize/behaviors#approval-timeout).
+4. **Approval timeout settings** - Set the **Approval Timeout** on each behavioral rule to control how long its `REQUIRE_APPROVAL` requests can remain pending before expiring, when that rule decides the verdict. See [Approval Timeout](/trust-lifecycle/authorize/behaviors#approval-timeout).
 
 Use policy and behavioral-rule testing before rollout to confirm expected outcomes.
 

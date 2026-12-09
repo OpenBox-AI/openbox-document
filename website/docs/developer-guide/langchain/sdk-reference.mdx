@@ -81,15 +81,12 @@ Most integrations only need these exports:
 - `create_openbox_langchain_middleware()`
 - `OpenBoxLangChainMiddleware`
 - `OpenBoxLangChainMiddlewareOptions`
-- `GovernanceBlockedError`
-- `GovernanceHaltError`
-- `ApprovalRejectedError`
-- `ApprovalExpiredError`
-- `GuardrailsValidationError`
 - `traced()`
 
-The package re-exports the shared OpenBox LangGraph governance core types so
-LangChain and LangGraph integrations behave consistently.
+The governance exceptions (`GovernanceBlockedError`, `GovernanceHaltError`,
+`GuardrailsValidationError`, `ApprovalRejectedError`, `ApprovalExpiredError`,
+`ApprovalTimeoutError`) are not re-exported by `openbox_langchain`. Import them
+from `openbox_core.errors`. See [Error Handling](/developer-guide/langchain/error-handling).
 
 ## What The SDK Captures
 
