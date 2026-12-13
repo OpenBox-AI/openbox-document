@@ -117,9 +117,8 @@ For each pending request:
 
 If no action is taken:
 
-- When a [behavioral rule](/trust-lifecycle/authorize/behaviors#approval-timeout) decides the verdict, its **Approval Timeout** sets the expiry. Approvals raised by a policy, ties won by the policy, and rules with no timeout wait the agent's approval wait time (default 30 minutes). This applies once the current release ships
+- When a [behavioral rule](/trust-lifecycle/authorize/behaviors#approval-timeout) decides the verdict, its **Approval Timeout** sets the expiry; a rule saved without one waits 5 minutes. Approvals raised by a policy, and ties won by the policy, wait the agent's approval wait time (default 30 minutes)
 - Request expires and the operation does not proceed
-- Trust score slightly decreases (-1)
 - Appears in "Expired Today" stat
 
 ## Filtering
