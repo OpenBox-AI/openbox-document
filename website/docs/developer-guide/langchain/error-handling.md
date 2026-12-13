@@ -12,15 +12,17 @@ tags:
 # Error Handling
 
 Governance decisions surface as Python exceptions raised inside your LangChain
-agent run. The SDK re-exports the OpenBox exception hierarchy from
-`openbox_langgraph`, so you can import errors directly from `openbox_langchain`.
+agent run. The exception hierarchy lives in `openbox_core.errors` (installed with
+the SDK); `openbox_langchain` does not re-export it, so import errors from
+`openbox_core.errors`.
 
 ## Import
 
 ```python
-from openbox_langchain import (
+from openbox_core.errors import (
     ApprovalExpiredError,
     ApprovalRejectedError,
+    ApprovalTimeoutError,
     GovernanceBlockedError,
     GovernanceHaltError,
     GuardrailsValidationError,
@@ -36,10 +38,11 @@ from openbox_langchain import (
 | Exception | Raised when | Description |
 |-----------|-------------|-------------|
 | `GovernanceBlockedError` | Policy verdict is `BLOCK` | A model call, tool call, or hook operation was blocked. |
-| `GovernanceHaltError` | Policy verdict is `HALT`, or approval rejection/expiry halted execution | The entire agent session should stop. |
+| `GovernanceHaltError` | Policy verdict is `HALT` | The entire agent session should stop. |
 | `GuardrailsValidationError` | Guardrails detect restricted content | PII, toxic content, or other configured guardrail matched. |
-| `ApprovalRejectedError` | Lower-level approval polling receives a rejection | Re-exported for direct OpenBox approval polling integrations. |
-| `ApprovalExpiredError` | Lower-level approval polling times out | Re-exported for direct OpenBox approval polling integrations. |
+| `ApprovalRejectedError` | A reviewer rejects the approval, or `REQUIRE_APPROVAL` arrives on the sync path | The operation did not run. Extends `OpenBoxError`, not `GovernanceHaltError`. |
+| `ApprovalExpiredError` | The approval expires before a decision | The operation did not run. Extends `OpenBoxError`, not `GovernanceHaltError`. |
+| `ApprovalTimeoutError` | The SDK stops polling: `approval_max_wait_seconds` elapsed, or 60 polls in a row failed | The reviewer's decision is unknown; the operation did not run. Set `approval_max_wait_seconds` in the middleware options to bound the wait. |
 
 All governance exceptions include the human-readable policy or guardrail message
 as `str(error)`.
@@ -51,7 +54,7 @@ as `str(error)`.
 For synchronous LangChain agents:
 
 ```python
-from openbox_langchain import GovernanceBlockedError, GovernanceHaltError
+from openbox_core.errors import GovernanceBlockedError, GovernanceHaltError
 
 try:
     result = agent.invoke({"messages": [("user", user_input)]})
@@ -68,7 +71,7 @@ except GovernanceHaltError as error:
 For asynchronous agents:
 
 ```python
-from openbox_langchain import GuardrailsValidationError, OpenBoxError
+from openbox_core.errors import GuardrailsValidationError, OpenBoxError
 
 try:
     result = await agent.ainvoke({"messages": [("user", user_input)]})
@@ -84,17 +87,35 @@ except OpenBoxError as error:
 
 If a policy returns `REQUIRE_APPROVAL`, OpenBox creates a human approval request.
 When approval is enabled, the middleware polls for the reviewer decision. In the
-standard LangChain middleware path, rejection or expiry is surfaced as
-`GovernanceHaltError` so the agent run stops consistently.
+standard LangChain middleware path, a rejection raises `ApprovalRejectedError`
+and an expiry raises `ApprovalExpiredError`. Neither is converted to
+`GovernanceHaltError`. If you set `approval_max_wait_seconds` and no decision
+arrives in time, the SDK raises `ApprovalTimeoutError`.
 
 ```python
-from openbox_langchain import GovernanceHaltError
+from openbox_core.errors import (
+    ApprovalExpiredError,
+    ApprovalRejectedError,
+    ApprovalTimeoutError,
+)
 
 try:
-    result = agent.invoke({"messages": [("user", user_input)]})
-except GovernanceHaltError as error:
-    return {"response": f"Approval did not continue execution: {error}"}
+    result = await agent.ainvoke({"messages": [("user", user_input)]})
+except ApprovalRejectedError as error:
+    return {"response": f"A reviewer declined this request: {error}"}
+except ApprovalExpiredError as error:
+    return {"response": f"No reviewer decided in time: {error}"}
+except ApprovalTimeoutError as error:
+    return {"response": f"The approval wait timed out: {error}"}
 ```
+
+:::note Sync agents
+`agent.invoke()` cannot wait for a reviewer on a tool or model verdict.
+`REQUIRE_APPROVAL` on those raises `ApprovalRejectedError` at once. Use
+`agent.ainvoke()` for a real wait. HTTP, database, and file calls made inside a
+tool are different: on the sync path they do wait for the decision, and a
+rejection or expiry raises `GovernanceBlockedError`.
+:::
 
 ## Configuration Exceptions
 
@@ -109,12 +130,12 @@ starts.
 | `OpenBoxError` | Base class for all SDK errors |
 
 ```python
-from openbox_langchain import (
+from openbox_core.errors import (
     OpenBoxAuthError,
     OpenBoxInsecureURLError,
     OpenBoxNetworkError,
-    create_openbox_langchain_middleware,
 )
+from openbox_langchain import create_openbox_langchain_middleware
 
 try:
     middleware = create_openbox_langchain_middleware(
@@ -144,7 +165,7 @@ cryptographic identity.
 
 ## Best Practices
 
-1. **Catch `GovernanceHaltError` separately** — it means the current session should stop
+1. **Catch `GovernanceHaltError` separately** — it means the current session should stop (a `HALT` verdict; approval rejection and expiry raise their own errors)
 2. **Treat `GovernanceBlockedError` as intentional** — return a safe fallback instead of retrying blindly
 3. **Log the exception message** — it contains the policy or guardrail reason
 4. **Do not swallow governance exceptions silently** — doing so hides policy decisions from operators

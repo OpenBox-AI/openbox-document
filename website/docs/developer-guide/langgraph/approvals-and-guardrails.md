@@ -90,10 +90,10 @@ Approval is not limited to requested action. `ActivityCompleted` can also return
 | Error                       | Meaning                                                                   |
 | --------------------------- | ------------------------------------------------------------------------- |
 | `GovernanceBlockedError`    | OpenBox returned `block`, or `require_approval` was not eligible for HITL |
-| `GovernanceHaltError`       | OpenBox returned `halt`                                                   |
+| `GovernanceHaltError`       | OpenBox returned `halt`, or an input pre-screen or output-time approval was rejected or expired (approval error in `__cause__`) |
 | `GuardrailsValidationError` | Guardrail validation failed                                               |
-| `ApprovalRejectedError`     | Human reviewer rejected the activity                                      |
-| `ApprovalExpiredError`      | Approval expired before resolution                                        |
+| `ApprovalRejectedError`     | Reviewer rejected a tool call; raised directly, not a `GovernanceHaltError` |
+| `ApprovalExpiredError`      | A tool-call approval expired; raised directly, not a `GovernanceHaltError` |
 
 ## Production Recommendations
 
