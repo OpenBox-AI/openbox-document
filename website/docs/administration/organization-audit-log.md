@@ -12,7 +12,7 @@ tags:
 
 Complete activity history across all agents and users.
 
-Access via **Organization Management → Audit Log** tab.
+Access via **Organization → Audit Log** tab. Changes to people, roles, and access grants are also listed in the [Identity & Access](/administration/identity-and-access) audit log.
 
 ---
 
@@ -42,6 +42,7 @@ Use the **All Event Types** dropdown to filter by category:
 | **User Actions** | Member invited, role changed, approval decisions, settings changes |
 | **Security Events** | Login attempts, API key usage, suspicious activity |
 | **System Events** | Automated trust score changes, scheduled jobs, system-level operations |
+| **Compliance Events** | Events recorded by the compliance features |
 
 ---
 
@@ -62,8 +63,7 @@ Click the time range dropdown to select a window:
 - **Last 24 Hours** (default)
 - **Last 7 Days**
 - **Last 30 Days**
-- **This Month**
-- **Custom date range**
+- **Custom Range**
 
 ---
 
@@ -104,19 +104,12 @@ Shows the HTTP request that triggered the event:
 Click the **Export Log** button in the top-right corner to export audit log data.
 
 1. Click **Export Log**
-2. Enter an export name
-3. Select time range (presets: 24h, 7d, 30d, this month, or custom)
-4. Select event types to include
+2. Enter an export name (required)
+3. Select a time range (presets: Last 24 Hours, Last 7 Days, Last 30 Days, This Month, or a custom range with start and end dates)
+4. Select at least one event type to include
 5. Click **Queue Export**
 
-Exports are processed in the background and made available for download once complete.
-
-### Supported Formats
-
-| Format | Description |
-|--------|-------------|
-| **CSV** | Comma-separated values for spreadsheet tools |
-| **Excel** | Native Excel workbook format |
+Exports are processed in the background. The export history lists each export with its status (**Pending**, **Processing**, **Completed**, or **Failed**). A completed export can be downloaded as **CSV** or deleted.
 
 ---
 

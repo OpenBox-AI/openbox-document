@@ -117,26 +117,22 @@ Example: Risk Profile Score = 98, Behavioral = 100, Alignment = 100
 
 ### Over Time
 
-```
-Day 1:  92 ━━━━━━━━━━━━━━━━━━ Tier 1
-Day 7:  88 ━━━━━━━━━━━━━━━━━━ Tier 2 (minor violations)
-Day 14: 84 ━━━━━━━━━━━━━━━━━━ Tier 2 (stable)
-Day 21: 86 ━━━━━━━━━━━━━━━━━━ Tier 2 (recovering)
-Day 30: 89 ━━━━━━━━━━━━━━━━━━ Tier 2 (approaching Tier 1)
-```
+The score changes as sessions finish. A violation adds a penalty to the Behavioral component; later clean sessions push that penalty out of the rolling window (see Recovery below), and the score rises again.
 
 ### Recovery
 
-To improve a degraded score:
+Trust recovery is **session-based, not time-based**. Idle time does not raise a score, and no scheduled job adds points.
 
-1. **Consecutive compliance** - No violations for 7+ days
-2. **High operation volume** - More compliant operations
-3. **HITL success** - Approved requests
-4. **Goal alignment** - Consistent alignment scores
+Each penalty is tied to the session that caused it. OpenBox looks at a rolling window of the agent's most recent terminal sessions (completed, failed, blocked, or halted). A multi-segment conversation counts as one slot. Every new terminal session moves the window forward by one, so a penalty ages toward the edge of the window with each clean session and stops counting once it falls out.
 
-Recovery rate:
-- Tier 1-3: +1 pt/day
-- Tier 4: +0.5 pt/day
+| Setting | Value |
+|---------|-------|
+| Window size | Last **50** terminal sessions by default |
+| Configurable range | **1 – 500** per agent |
+
+A new violation inside the window adds a fresh penalty, so recovery is only as fast as the agent stays clean. The recovery status for an agent reports `next_clearance_in` and `fully_clean_in` **in sessions**: how many more sessions until the next penalty clears, and until all penalties have cleared.
+
+Other inputs still matter for the components themselves: approved HITL requests leave the score unchanged, and consistent goal alignment keeps the Alignment component high.
 
 ## Related
 

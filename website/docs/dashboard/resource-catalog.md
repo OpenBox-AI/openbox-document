@@ -10,10 +10,6 @@ tags:
 
 # Resource Catalog
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 The Resource Catalog is where you declare the business resources the [Agent IAM Gate](/trust-lifecycle/authorize/agent-iam-gate) checks every governed operation against. It's organization-scoped, not agent-scoped; one catalog serves every agent in your org, since the same database or API is often called by more than one agent.
 
 Access it from **Organization → Resource Catalog**.

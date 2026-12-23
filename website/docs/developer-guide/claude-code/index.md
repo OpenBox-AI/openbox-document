@@ -11,10 +11,6 @@ tags:
 
 # Claude Code Hooks
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 The OpenBox Claude Code integration connects a Claude Code session to OpenBox through Claude Code's own hooks system. It handles event capture, telemetry collection, and trust evaluation, with no changes to how you use Claude Code.
 
 | Guide | Description |

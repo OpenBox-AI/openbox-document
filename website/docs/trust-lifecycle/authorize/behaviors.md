@@ -69,7 +69,7 @@ When a rule is configured with `REQUIRE_APPROVAL` and triggered at runtime, the 
 - **Approvals** (main sidebar)
 - **Adapt** tab (on the agent page)
 
-Note: the Approvals page does not update in real time. If you don't see an approval immediately, refresh the page.
+Both views update in real time; no refresh is needed.
 
 ## Fail-Open by Design
 

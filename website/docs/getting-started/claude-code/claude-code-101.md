@@ -10,10 +10,6 @@ tags:
 
 # Claude Code 101
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 Claude Code is Anthropic's CLI coding agent. You give it a prompt, it plans, reads and edits files, runs shell commands, and calls MCP tools to get the job done, all inside your terminal, in your repository.
 
 OpenBox does not change any of that. It observes and governs through Claude Code's own [hooks system](https://docs.claude.com/en/docs/claude-code/hooks), the same extension point Claude Code exposes for any external tool.

@@ -10,10 +10,6 @@ tags:
 
 # Sandbox Execution
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 :::info Alpha
 Sandbox Execution is in Alpha. Configuration is SDK/environment-based today; there is no dashboard toggle for it yet.
 :::

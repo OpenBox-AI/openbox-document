@@ -11,10 +11,6 @@ tags:
 
 # Proof Engine
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 The Proof Engine produces a second, linked record for designated operations, on top of the single-record attestation every session already gets from [Attestation & Cryptographic Proof](/administration/attestation-and-cryptographic-proof).
 
 ## Two Records, Not One

@@ -19,7 +19,7 @@ Access from the sidebar by clicking **Approvals**. The badge shows the number of
 
 ## Real-Time Updates
 
-The page updates in real-time. A green indicator shows "Real-time Updates" / "Live" status. Click **Refresh** to manually reload.
+The page is socket-driven: new, decided, and expired approvals appear without reloading (events `approval.created`, `approval.decided`, `approval.expired`), and there is no polling fallback. A green indicator shows "Real-time Updates" / "Live". The agent's **Adapt → Approvals** tab updates the same way. **Refresh** is still available to reload the list manually.
 
 ## Stats Cards
 
@@ -63,10 +63,10 @@ Each pending approval shows:
 |-------|-------------|
 | **Agent** | Agent name, icon, and Trust Tier badge |
 | **Operation** | What the agent is attempting |
-| **Session** | Link to session for context |
+| **Rule** | The behavioral rule that required approval |
+| **Reason** | Why approval was required |
 | **Time Pending** | How long it's been waiting |
 | **SLA Status** | Within SLA, At Risk, or Breached |
-| **Priority** | Low, Medium, High, or Critical |
 
 ### SLA Indicators
 
@@ -82,10 +82,12 @@ For each pending request:
 
 | Action | Description |
 |--------|-------------|
-| **View Agent** | Open the agent detail page in a new tab |
+| **View Agent** | Open the agent's **Adapt → Approvals** tab |
 | **Details** | View full details of the approval request |
-| **Reject** | Block operation (requires reason) |
+| **Reject** | Reject the operation. Optionally ask the agent to retry with a patched input |
 | **Approve** | Allow operation to proceed |
+
+The same decisions are available over the API; see [Decide an Approval (API)](/approvals/decide-api).
 
 ## Processing Approvals
 
@@ -93,7 +95,7 @@ For each pending request:
 
 1. Review the operation details
 2. Click **Approve**
-3. Optionally add a comment
+3. Confirm
 4. The operation resumes
 
 **Result:**
@@ -105,11 +107,11 @@ For each pending request:
 
 1. Review the operation details
 2. Click **Reject**
-3. Enter a rejection reason (required)
-4. Confirm rejection
+3. Optionally tick the patch option and supply a replacement input as JSON (leave it `null` to patch with the original input)
+4. Confirm
 
 **Result:**
-- Operation is rejected
+- Operation is rejected (with the patch option, the agent is asked to retry with your input instead)
 - Trust score decreases (-2)
 - Event logged in audit trail
 
@@ -126,10 +128,10 @@ If no action is taken:
 
 Filter the queue by:
 
-- **Priority** - Low, Medium, High, Critical
+- **Search** - Free text over the agent name and request reason
+- **Status** - Pending, Approved, Rejected, Expired
+- **Tier** - The agent's Trust Tier at request time
 - **Agent** - Specific agent
-- **Team** - Owning team
-- **SLA Status** - Within, At Risk, Breached
 
 ## Next Steps
 

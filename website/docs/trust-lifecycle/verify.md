@@ -113,7 +113,7 @@ TSA: timestamp.openbox.ai
 The session signature is OpenBox's attestation over the session, not the agent's per-request identity signature.
 :::
 
-Use for compliance audits and legal evidence. <mark className="diff-mark">For designated operations, the [Proof Engine](/trust-lifecycle/proof-engine) links a second, independently signed record of the actual Executor request/response alongside the governance decision, before this certificate is sealed.</mark>
+Use for compliance audits and legal evidence. For designated operations, the [Proof Engine](/trust-lifecycle/proof-engine) links a second, independently signed record of the actual Executor request/response alongside the governance decision, before this certificate is sealed.
 
 #### Workflow Metadata
 
@@ -150,9 +150,9 @@ Use Tree View when you need execution-path reasoning:
 
 Opens [Session Replay](/trust-lifecycle/session-replay) so you can walk through session execution step by step.
 
-### <mark className="diff-mark">Forensics On A Misbehaving Session</mark>
+### Forensics On A Misbehaving Session
 
-<mark className="diff-mark">When a session halted or shows repeated drift, the [Cognitive Debugger](/trust-lifecycle/cognitive-debugger) reconstructs the cause from this same sealed evidence and proposes a targeted intervention, rather than requiring a manual walk through the event log.</mark>
+When a session halted or shows repeated drift, the [Cognitive Debugger](/trust-lifecycle/cognitive-debugger) reconstructs the cause from this same sealed evidence and proposes a targeted intervention, rather than requiring a manual walk through the event log.
 
 ## Integration with Other Phases
 

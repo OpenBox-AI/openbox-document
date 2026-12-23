@@ -14,6 +14,14 @@ This page provides definitions of key terms and concepts used throughout the Ope
 
 ---
 
+## Access Grant
+
+An assignment that gives a person or an agent a role or a resource permission, optionally until an end date. Every grant and revocation is recorded in the identity audit log; a direct grant to an agent requires a reason. API keys are the exception: their permissions are set on the key itself.
+
+**Learn more:** [Identity & Access](/administration/identity-and-access#granting-access)
+
+---
+
 ## Activity
 
 A single unit of work inside a [Workflow](#workflow): calling an LLM, querying a database, invoking a tool, or making an HTTP request. Activities are where side effects happen in Temporal.
@@ -130,19 +138,27 @@ A 0–100 runtime compliance metric that starts at 100 for new agents and decrea
 
 ---
 
+## Evaluation
+
+One governance check of an operation, billed against a plan's monthly **Evaluations** quota. A check that needs an AI model (such as an AI guardrail) is also counted as an AI check against a separate quota.
+
+**Learn more:** [Billing & Plans](/administration/billing-and-plans#evaluations-and-ai-checks)
+
+---
+
 ## Governance Decision
 
-The outcome produced when OpenBox evaluates an agent operation. There are <mark className="diff-mark">five</mark> possible decisions, listed in precedence order:
+The outcome produced when OpenBox evaluates an agent operation. There are five possible decisions, listed in precedence order:
 
 | Decision | Effect | Impact |
 |----------|--------|--------|
 | **HALT** | Terminates the entire agent session | Significant negative |
 | **BLOCK** | Action rejected, agent continues | Negative |
 | **REQUIRE_APPROVAL** | Operation paused for [HITL](#hitl-human-in-the-loop) review | Neutral (pending) |
-| <mark className="diff-mark">**CONSTRAIN**</mark> | <mark className="diff-mark">Operation proceeds under recorded constraints</mark> | <mark className="diff-mark">Neutral (constrained)</mark> |
+| **CONSTRAIN** | Operation proceeds under recorded constraints | Neutral (constrained) |
 | **ALLOW** | Operation proceeds normally | Positive |
 
-**Precedence:** HALT > BLOCK > REQUIRE_APPROVAL <mark className="diff-mark">> CONSTRAIN</mark> > ALLOW
+**Precedence:** HALT > BLOCK > REQUIRE_APPROVAL > CONSTRAIN > ALLOW
 
 **Learn more:** [Governance Decisions](/core-concepts/governance-decisions)
 
@@ -205,6 +221,14 @@ A repository, branch, runtime-link, or governance event that changes the lineage
 A cryptographic data structure used to combine individual event hashes into a single session root hash. Uses SHA-256 with sorted-pair hashing to ensure consistent tree construction regardless of processing order. Enables tamper-proof verification of governance events.
 
 **Learn more:** [Attestation & Cryptographic Proof](/administration/attestation-and-cryptographic-proof)
+
+---
+
+## Plan
+
+An organization's subscription level: **Free**, **Growth**, or **Enterprise**. The plan sets the monthly Evaluations, developer seats, and which features (for example AI guardrails) are available.
+
+**Learn more:** [Billing & Plans](/administration/billing-and-plans)
 
 ---
 

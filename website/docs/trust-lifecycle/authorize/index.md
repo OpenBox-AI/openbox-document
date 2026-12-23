@@ -17,7 +17,7 @@ Access via **Agent Detail → Authorize** tab.
 
 ## Authorization Pipeline
 
-<mark className="diff-mark">Before any of the three configurable layers run, the [Agent IAM Gate](./agent-iam-gate) checks the operation's target against the Resource Catalog and denies anything unmatched. Operations that pass the gate then flow through three layers:</mark>
+Before any of the three configurable layers run, the [Agent IAM Gate](./agent-iam-gate) checks the operation's target against the Resource Catalog and denies anything unmatched. Operations that pass the gate then flow through three layers:
 
 ```mermaid
 flowchart TD
@@ -31,7 +31,7 @@ flowchart TD
     incoming --> iam --> guardrails --> opa --> behavioral --> decision
 ```
 
-<mark className="diff-mark">The IAM gate is org-wide and always evaluated; unlike the three layers below, it isn't something you configure per use case.</mark>
+The IAM gate is org-wide and always evaluated; unlike the three layers below, it isn't something you configure per use case.
 
 ### Choosing the Right Layer
 
@@ -65,29 +65,29 @@ Guardrails, Policies, and Behavioral Rules can all have multiple rules active at
 
 ## Governance Decisions
 
-The authorization pipeline produces one of <mark className="diff-mark">five</mark> decisions:
+The authorization pipeline produces one of five decisions:
 
 | Decision | Effect | Trust Impact |
 |----------|--------|--------------|
 | **HALT** | Terminates entire agent session | Significant negative |
 | **BLOCK** | Action rejected, agent continues | Negative |
 | **REQUIRE_APPROVAL** | Pauses for HITL | Neutral (pending) |
-| <mark className="diff-mark">**CONSTRAIN**</mark> | <mark className="diff-mark">Operation proceeds under recorded constraints</mark> | <mark className="diff-mark">Neutral (constrained)</mark> |
+| **CONSTRAIN** | Operation proceeds under recorded constraints | Neutral (constrained) |
 | **ALLOW** | Operation proceeds | Positive (compliance) |
 
-<mark className="diff-mark">See **[Governance Decisions](/core-concepts/governance-decisions)** for the full definition of each, including precedence order.</mark>
+See **[Governance Decisions](/core-concepts/governance-decisions)** for the full definition of each, including precedence order.
 
-## <mark className="diff-mark">Fail-Safe By Design</mark>
+## Fail-Safe By Design
 
-<mark className="diff-mark">Each layer behaves differently when the service backing it is unreachable:</mark>
+Each layer behaves differently when the service backing it is unreachable:
 
 | Layer | On outage |
 |-------|-----------|
-| <mark className="diff-mark">**Policy evaluation (OPA)**</mark> | <mark className="diff-mark">Fails closed: operations are blocked until the policy service is reachable again</mark> |
-| <mark className="diff-mark">**Guardrail evaluation**</mark> | <mark className="diff-mark">Hard fails: the operation errors rather than proceeding unvalidated</mark> |
-| <mark className="diff-mark">**Behavioral-analytics evaluation**</mark> | <mark className="diff-mark">Fails open with a circuit breaker: operations proceed without that check, and the SDK stops calling the unreachable service until it recovers</mark> |
+| **Policy evaluation (OPA)** | Fails closed: operations are blocked until the policy service is reachable again |
+| **Guardrail evaluation** | Hard fails: the operation errors rather than proceeding unvalidated |
+| **Behavioral-analytics evaluation** | Fails open with a circuit breaker: operations proceed without that check, and the SDK stops calling the unreachable service until it recovers |
 
-<mark className="diff-mark">Every response flags whether a fallback path was used, so a period of degraded evaluation is visible in the event log rather than indistinguishable from normal enforcement.</mark>
+Every response flags whether a fallback path was used, so a period of degraded evaluation is visible in the event log rather than indistinguishable from normal enforcement.
 
 ## Trust Tier-Based Defaults
 

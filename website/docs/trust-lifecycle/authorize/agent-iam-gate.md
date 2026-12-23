@@ -11,10 +11,6 @@ tags:
 
 # Agent IAM Gate
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 The IAM gate is a default-deny access check that runs before the three Authorize layers. You declare business resources (an API, a database, a queue) in the [Resource Catalog](/dashboard/resource-catalog); the gate matches each governed operation against the catalog and denies anything unmatched, independent of whether a guardrail, policy, or behavioral rule would otherwise allow it.
 
 Configure resources under **Organization → Resource Catalog**. Assign agent roles on each resource from the same page.

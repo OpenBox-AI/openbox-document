@@ -11,10 +11,6 @@ tags:
 
 # Configuration
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 Configure the integration through `.claude/settings.json` hook entries and environment variables. In production, load secrets from your existing secret manager rather than committing them.
 
 ## Environment Variables
