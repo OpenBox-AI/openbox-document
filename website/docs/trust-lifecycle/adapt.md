@@ -103,9 +103,8 @@ Shows how the agent's trust penalties are clearing. Recovery is **session-based,
 
 Typical indicators include:
 
-- Overall recovery progress
 - The active penalties, each with its component, amount, and impact
-- Sessions until the next penalty clears and until the agent is fully clean (`next_clearance_in`, `fully_clean_in`)
+- Sessions until the next penalty clears and until the agent is fully clean
 
 #### Policy Suggestions
 

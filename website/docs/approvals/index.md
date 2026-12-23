@@ -121,7 +121,6 @@ If no action is taken:
 
 - Default timeout: 5 minutes per approval request (configurable per behavioral rule, 5-60 min range)
 - Request expires and the operation does not proceed
-- The decision itself does not change the Trust Score
 - Appears in "Expired Today" stat
 
 ## Filtering

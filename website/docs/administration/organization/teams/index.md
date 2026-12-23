@@ -44,7 +44,7 @@ Click the **eye** icon on a team row to open its detail page. The header shows t
 
 Lists every user assigned to the team. A search box filters by name or email.
 
-Per-member actions sit behind the **⋯** menu in the Actions column: **Edit** (opens the same modal as Organization → Members → Edit, where team assignments are managed) and **Delete**.
+Per-member actions sit behind the **⋯** menu in the Actions column: **Edit** (opens the same modal as Identity & Access → Directory → People → Edit, where team assignments are managed) and **Delete**.
 
 <img src="/img/teams/edit-member-modal.webp" alt="Edit Member modal showing role selector and team assignments" style={{maxWidth: 400, height: 'auto'}} />
 
@@ -52,7 +52,7 @@ Per-member actions sit behind the **⋯** menu in the Actions column: **Edit** (
 The Delete button on a team member removes the user from the **entire organization**, not just from this team. To remove a user only from this team, use **Edit** and uncheck this team in the member's team list.
 :::
 
-To add a user to a team, go to **Organization → Members**, then either invite a new member or edit an existing one and assign the team there. There is no "add member" button on the team detail page itself.
+To add a user to a team, go to **Identity & Access → Directory → People**, then either invite a new member or edit an existing one and assign the team there. There is no "add member" button on the team detail page itself.
 
 When the role on the Edit Member modal is set to **Admin**, the **Team Assignments** section is hidden — administrators have access to every team without needing per-team assignment.
 
@@ -69,7 +69,7 @@ Lists every agent assigned to the team and renders [Multi-Agent Sessions](./mult
 3. Fill in **Name**, optional **Description**, and pick an **Icon**
 4. Save
 
-The team is created empty. Assign members to it from **Organization → Members** (invite a new member or edit an existing one and add the team). Assign agents to it from each agent's **General Settings**.
+The team is created empty. Assign members to it from **Identity & Access → Directory → People** (invite a new member or edit an existing one and add the team). Assign agents to it from each agent's **General Settings**.
 
 ## Editing a team
 
