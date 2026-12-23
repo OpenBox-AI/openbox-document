@@ -15,7 +15,7 @@ Everything Catalyst records is also available from the terminal, and to your age
 | Task | Command |
 |---|---|
 | Version and health | `openbox version --json`, `openbox status --json`, `openbox doctor` |
-| Set up without the app | Personal: `openbox init --provider <claude-code\|codex\|muse> --standalone`. Organization: `openbox auth`, then `openbox init --provider <tool>`. |
+| Set up without the app | Personal: `openbox init --provider <claude-code\|codex> --standalone`. Organization: `openbox auth`, then `openbox init --provider <tool>`. |
 | Sessions and timeline | `openbox session show --session-ref <ref> --json`, `openbox timeline --session-ref <ref> --json` |
 | Decisions and activity | `openbox attention --state waiting --json`, `openbox activity --since 7d --json`, `openbox today --json`, `openbox review --since 7d --json` |
 | Rules and safety | `openbox rules show --json`, `openbox safety show --json`, `openbox scan --json`, `openbox checks report` |

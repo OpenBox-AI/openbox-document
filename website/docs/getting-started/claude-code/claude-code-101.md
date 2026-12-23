@@ -59,9 +59,10 @@ A new rule that would block or require approval normally starts in **probation**
 | | Claude Code | Codex |
 |---|---|---|
 | Where hooks live | Administrator-managed settings | Administrator-owned requirements file |
-| Approval pause | A native ask shows its own question | Cannot pause a call for approval. An unresolved request **blocks that call** |
-| Tool outcome | Separate success and failure hooks | Post-tool output alone does not establish success. Hook payloads omit tool output |
-| Halt | A halted session needs a new session | A tool-call halt refuses that call. A prompt halt stops the session |
+| Organization approval | Holds the call until an approver decides, and denies it if nobody answers | Same hold and same denial |
+| Local Ask rule | Claude Code shows its native question | Codex has no ask prompt, so the call is **blocked** with the question as the reason |
+| Tool outcome | Separate success and failure hooks | Hook payloads carry the tool output but no exit code or error flag, so OpenBox cannot tell success from failure |
+| Halt | Stops the session at once and refuses later calls in that run. Start a new session, or resume it: `--resume` starts a fresh run that is checked again | A tool-call halt refuses that call. A prompt halt stops the session. Later gated calls in that session are refused too |
 | Notice on a gated call | Pre-tool warnings and refusals in the transcript | Notices in the terminal or app hook details. A halt appears as a block |
 | API error event | Reported | Not reported |
 | Reply and usage at turn end | Reported | Reported |

@@ -13,7 +13,7 @@ tags:
 
 # Configuration
 
-Catalyst is configured in the app (**Settings**) or with the CLI from your own terminal. There are no hook commands to edit and no mode environment variable.
+Catalyst is configured in the app (**Settings**) or with the CLI from your own terminal. There are no hook commands to edit.
 
 ```sh
 openbox config schema --json
@@ -28,7 +28,7 @@ openbox rules show --local --json
 | **Personal** | `openbox init --provider <tool> --standalone`, or **Just Me** in the app | Records stay local. No account |
 | **Organization** | `openbox auth`, then `openbox init --provider <tool>`, or **My Organization** | Needs the Developer role |
 
-An organization can lock `mode` to `cloud` in managed settings. A locked mode takes precedence over local configuration, environment overrides, and `--standalone`.
+An organization can lock `mode` to `cloud` in managed settings. A locked mode takes precedence over local configuration, environment overrides, and `--standalone`. The `OPENBOX_MODE` environment variable can only tighten: on a registered Organization install, `OPENBOX_MODE=standalone` is ignored. Leaving Organization mode takes `openbox init --standalone`.
 
 ## Safety Checks
 
@@ -54,12 +54,7 @@ To preview a repository's instruction files as rule candidates, run `openbox rul
 
 ## Where the Hooks Go
 
-Hooks and their engine live in administrator-owned locations. Your own hooks keep working beside them.
-
-| Tool | macOS | Windows |
-|---|---|---|
-| Claude Code | `/Library/Application Support/ClaudeCode/managed-settings.json` | `Program Files\ClaudeCode\managed-settings.json` |
-| Codex | `/etc/codex/requirements.toml` | `ProgramData\OpenAI\Codex\requirements.toml` |
+Hooks and their engine live in administrator-owned locations that the agent cannot edit, and your own hooks keep working beside them. The per-tool paths for macOS, Linux and Windows are in [How it works](/catalyst#how-it-works).
 
 Catalyst enforces only on machines where it is installed. To require it on every machine, your administrators deploy managed settings to those devices through their device-management tooling.
 

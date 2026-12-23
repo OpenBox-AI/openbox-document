@@ -15,7 +15,7 @@ tags:
 OpenBox Catalyst governs Claude Code and Codex through each tool's own hooks. There is no SDK to install and no hook command to write: `openbox init` installs the hooks, registers the tool as an agent (Organization mode), and verifies them.
 
 :::note Pre-release
-Catalyst ships as pre-release builds on the public [releases page](https://github.com/OpenBox-AI/catalyst/releases). Commands and screens can change between release candidates.
+Catalyst ships as pre-release builds on the public [releases page](https://github.com/OpenBox-AI/catalyst/releases). Commands and screens can change between builds.
 :::
 
 | Guide | Description |
@@ -39,9 +39,9 @@ flowchart LR
 ```
 
 - The **engine and hooks** live in administrator-owned locations the agent cannot edit, so it cannot switch the checks off.
-- **Local checks** run first and work offline. They include a local model that scores rules and goal alignment on your device.
+- **Local checks** run first, on your machine. They run on your machine, including a local model that scores rules and goal alignment. Some features, such as goal extraction and rule compilation, use your configured model provider.
 - In **Organization mode** each gated prompt or tool call also needs a platform verdict. Only a platform HALT latches later calls in the run, and the next run starts with a fresh check.
-- Events are delivered in order, a transient failure is retried once, and a 401 can refresh the token once. A call whose delivery still fails is denied.
+- A call whose delivery to the platform fails is denied.
 
 ## Philosophy
 

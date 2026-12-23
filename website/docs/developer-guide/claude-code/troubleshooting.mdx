@@ -39,7 +39,7 @@ In Organization mode every gated prompt or tool call needs a verdict. When none 
 
 1. Run `openbox doctor` in your own terminal and read the remediation for each tool.
 2. Check the usual causes: the platform or your network is unreachable, sign-in expired (`openbox auth`), or the Developer role was removed.
-3. Start a new session once it is fixed. A halted session needs a new session.
+3. Start a new session once it is fixed. A halt stops a Claude Code session at once and refuses later calls in that run, and Codex refuses later gated calls in a halted session. `--resume` in Claude Code starts a fresh, re-checked run.
 4. If you need the agents unprotected, remove Catalyst:
 
 ```sh

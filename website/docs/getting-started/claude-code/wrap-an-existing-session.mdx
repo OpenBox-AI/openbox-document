@@ -23,12 +23,12 @@ Setup installs hooks into administrator-managed settings and asks for your admin
 - Sign in to Claude Code or Codex.
 - Have an administrator available to approve the managed hooks.
 - **Personal mode** needs no OpenBox account.
-- **Organization mode** needs the **Developer role**, your organization name, and the platform URLs. Ask an OpenBox administrator to assign the role and to initialize your organization's identity provider. See [Identity & Access](/administration/identity-and-access).
+- **Organization mode** needs the **Developer role**, your organization name, and the platform URLs. Ask an OpenBox administrator to assign the role and to initialize your organization's identity provider. The Developer role uses a developer seat. See [Identity & Access](/administration/identity-and-access).
 
 ## Route 1: Desktop App
 
 1. Download the desktop app for your OS and CPU from the releases page. A CLI archive does not contain the app.
-2. Open **OpenBox**. Choose **Just Me** (Personal) or **My Organization**. On a self-hosted platform, enter **both** the backend and core URLs.
+2. Open **OpenBox**. Choose **Just Me** (Personal) or **My Organization**. On a self-hosted platform, tick **Self-hosted** and enter both the **Control plane URL** and the **Data plane URL**.
 3. Select **Claude Code**, **Codex**, or both, and **Connect** each. If a tool is missing, let OpenBox download and verify its copy. If Claude asks for a code, copy it from the sign-in page into **Submit Code**.
 4. Choose the default model, review notifications and analytics, then **Protect My Agents**. Approve the administrator prompt. In Organization mode, finish sign-in in the browser.
 5. Open **Protection → Agents → Verify Protection**, start a bundled session, and wait for **Protection verified**.
@@ -40,13 +40,14 @@ Full walkthrough with every screen: [Install and Set Up](/catalyst/install-and-s
 Use this on Linux, or when you prefer a terminal.
 
 ```sh
-# Linux: release installer from the public releases
-curl -fsSL https://github.com/OpenBox-AI/catalyst/releases/latest/download/install.sh | bash
+# Linux: take the newest tag from the releases page (example shown)
+TAG=v0.3.0-rc.11
+curl -fsSL "https://github.com/OpenBox-AI/catalyst/releases/download/$TAG/install.sh" | OPENBOX_VERSION="$TAG" bash
 export PATH="$HOME/.local/bin:$PATH"
 openbox version
 ```
 
-On macOS and Windows, desktop setup installs the CLI. On macOS it lives at `~/.local/bin/openbox`.
+Every Catalyst build is currently a pre-release, and GitHub's `releases/latest` link skips pre-releases, so pin the tag as shown. On macOS and Windows, desktop setup installs the CLI. On macOS it lives at `~/.local/bin/openbox`.
 
 ### Personal mode
 
@@ -65,7 +66,7 @@ openbox init --provider claude-code
 openbox init --provider codex
 ```
 
-1. `openbox auth` asks you to confirm **both** API URLs (keep the hosted defaults only for the hosted platform) and your organization name, then shows a device-login URL and code. Open the URL and verify the code.
+1. `openbox auth` asks you to confirm **both** platform URLs (control plane and data plane) (keep the hosted defaults only for the hosted platform) and your organization name, then shows a device-login URL and code. Open the URL and verify the code.
 2. `openbox init --provider <tool>` registers that tool as an agent of your organization, creates its workload credentials, and installs the hooks. Complete the administrator prompt, and the extra browser login if your organization requires MFA.
 
 The CLI does all of this itself. You do not copy an agent identifier or key from the dashboard. An existing tool identity is reused. To move a registered agent from another machine, use the adoption prompt in your own terminal and keep the credentials out of chat.

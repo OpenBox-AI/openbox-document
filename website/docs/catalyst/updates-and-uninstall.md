@@ -23,7 +23,7 @@ Use **Help → Send Feedback…** to send a message and up to 5 screenshots.
 - On macOS, use **Settings → General → Uninstall…** and confirm with Touch ID or your password.
 - On Windows, use the app menu's **Uninstall OpenBox…** or the Windows uninstaller.
 
-Uninstalling removes the hooks from all three tools, the model-call recorders, the relay and its certificate, all of `~/.openbox`, and the app's preferences.
+Uninstalling removes the hooks from Claude Code and Codex, the model-call recorders, the relay and its certificate, all of `~/.openbox`, and the app's preferences.
 
 :::warning
 The desktop uninstall deletes your local history. [Export a backup](./data-and-privacy.md#backup-and-restore) first if you want to keep it, or run `openbox uninstall --keep-data` from your own terminal instead.

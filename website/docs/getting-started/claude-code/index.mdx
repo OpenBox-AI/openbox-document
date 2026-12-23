@@ -17,7 +17,7 @@ tags:
 This is a different door from the rest of Getting Started. The other integrations add governance to a **runtime agent** (a deployed workflow or graph). Claude Code and Codex are the tools a developer uses to write code. Here OpenBox governs the **dev session itself**.
 
 :::note Pre-release
-Catalyst is published as pre-release builds on the public [OpenBox Catalyst releases](https://github.com/OpenBox-AI/catalyst/releases) page (0.3.0-rc.11 at the time of writing). Expect screens and commands to change between release candidates. Match this guide to the build you install.
+Catalyst is published as pre-release builds on the public [OpenBox Catalyst releases](https://github.com/OpenBox-AI/catalyst/releases) page. Builds are released often, so screens and commands can change. Match this guide to the build you install.
 :::
 
 ## Pick a Mode
@@ -67,7 +67,7 @@ In Organization mode, a gated prompt or tool call needs a verdict from OpenBox. 
 
 - **Content capture is on by default.** In Organization mode, eligible prompts, replies, commands, and tool output are reported after redaction, and redaction can miss a secret. Either mode can send context to your configured model provider. See [Data and Privacy](/catalyst/data-and-privacy).
 - **Local history and saved CLI credentials are plaintext files.** Any process running as you can read them. Keep them out of chat, tickets, and logs.
-- **Hook behavior varies by tool.** Codex cannot pause a call for approval and omits tool output from its hook payloads. See [What Catalyst checks](/getting-started/claude-code/claude-code-101#claude-code-and-codex-differences).
+- **Hook behavior varies by tool.** Codex has no ask prompt, so a local Ask rule blocks the call, and its hook payloads carry no exit code or error flag. See [What Catalyst checks](/getting-started/claude-code/claude-code-101#claude-code-and-codex-differences).
 - **An organization-wide mandate needs device management.** Catalyst enforces on machines where it is installed. To require it everywhere, your administrators deploy managed settings to those machines.
 
 ## Where Decisions Show Up
@@ -80,7 +80,7 @@ In Organization mode, a gated prompt or tool call needs a verdict from OpenBox. 
 
 - A fresh install **warns but does not block** on the built-in safety checks, until you or your organization choose stricter settings.
 - A rule that would block or require approval normally starts in **probation**, recording what it would have held until you arm it.
-- Commits made in a governed session can carry an `OpenBox-Session` trailer for [lineage](/core-concepts/agent-lineage#shift-left-governance), once commit stamping is set up (**Rules → Stamp commits with their session**).
+- Commits made in a governed session get an `OpenBox-Session` trailer automatically, for [lineage](/core-concepts/agent-lineage#shift-left-governance). Catalyst installs the repository's Git hooks when a session starts there. If **Rules → Commit Stamping** offers **Set Up** (for example with a custom `core.hooksPath`), use it.
 
 ## Next Steps
 

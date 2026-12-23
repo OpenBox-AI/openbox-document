@@ -39,4 +39,4 @@ In Organization mode, Rules also shows locked **Organization** and **Your Groups
 
 ## Commit stamping
 
-Under Rules, **Stamp commits with their session** (**Set Up** if offered) installs git hooks. They add an `OpenBox-Session` trailer to commits your agents make, which lets [FinOps](./finops.md) tie commits to tasks.
+Commit stamping is automatic. Catalyst installs git hooks when a session starts in a repository, and before an agent's git command. They add an `OpenBox-Session` trailer to commits your agents make, which lets [FinOps](./finops.md) tie commits to tasks. Under Rules, **Commit Stamping** shows **Set Up** only when the hooks are missing, for example with a custom `core.hooksPath`.
