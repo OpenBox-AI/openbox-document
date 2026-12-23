@@ -18,7 +18,11 @@ Use this page to diagnose the most common startup, runtime, and UI interpretatio
 
 Typical causes:
 
-- `OPENBOX_URL` is missing
+:::note Agents created before workload identity
+The DID checks below apply to agents created before workload identity. For a new agent, verify that `OPENBOX_WORKLOAD_PRIVATE_KEY` is set and belongs to the same agent as the API key. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
+- `OPENBOX_API_URL` is missing
 - `OPENBOX_API_KEY` is missing or malformed
 - the URL is not HTTPS outside localhost development
 - only one of `OPENBOX_AGENT_DID` or `OPENBOX_AGENT_PRIVATE_KEY` is set
@@ -26,8 +30,8 @@ Typical causes:
 
 What to do:
 
-1. Verify `OPENBOX_URL` and `OPENBOX_API_KEY`.
-2. If **Require signing** is enabled, verify both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
+1. Verify `OPENBOX_API_URL` and `OPENBOX_API_KEY`.
+If the agent uses workload identity, verify `OPENBOX_WORKLOAD_PRIVATE_KEY` is set. For agents created before workload identity, verify both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
 3. Confirm the service can reach OpenBox Core.
 4. Use `validate=False` only for local mocks or tests.
 
@@ -47,7 +51,7 @@ What to verify:
 
 Check these first:
 
-1. The service can reach `OPENBOX_URL` from its runtime environment.
+1. The service can reach `OPENBOX_API_URL` from its runtime environment.
 2. The agent API key is valid for the intended OpenBox agent.
 3. The service invokes the governed handler returned by `create_openbox_graph_handler()`, not the raw compiled graph.
 4. The process was restarted after configuration changes.

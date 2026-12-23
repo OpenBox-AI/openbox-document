@@ -1,6 +1,6 @@
 ---
 title: Deep Agents SDK (Python)
-description: "Developer reference for governing DeepAgents workflows with OpenBox: DID signing, approvals, tool classification, telemetry, and configuration."
+description: "Developer reference for governing DeepAgents workflows with OpenBox: workload identity, approvals, tool classification, telemetry, and configuration."
 llms_description: DeepAgents Python SDK reference and architecture
 sidebar_position: 1
 tags:
@@ -93,7 +93,7 @@ See **[Configuration](/developer-guide/deep-agents/configuration)** for the full
 
 Governance decisions (`ALLOW`, `BLOCK`, `HALT`, `REQUIRE_APPROVAL`) are evaluated inside `wrap_tool_call`. A `BLOCK` decision raises `GovernanceBlockedError` before the tool runs.
 
-Newly created OpenBox agents require DID signing by default. Pass `agent_did` and `agent_private_key`, or set `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`, unless **Require signing** is disabled for the registered agent.
+New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
 
 ## What the SDK Captures
 

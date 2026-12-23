@@ -50,7 +50,7 @@ from openbox_langgraph import GovernanceBlockedError, create_openbox_graph_handl
 
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
 )
 
@@ -159,13 +159,12 @@ from openbox_langgraph import (
 try:
     governed = create_openbox_graph_handler(
         graph=app,
-        api_url=os.getenv("OPENBOX_URL"),
+        api_url=os.getenv("OPENBOX_API_URL"),
         api_key=os.getenv("OPENBOX_API_KEY"),
-        agent_did=os.getenv("OPENBOX_AGENT_DID"),
-        agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+        workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     )
 except OpenBoxInsecureURLError:
-    raise RuntimeError("OPENBOX_URL must use HTTPS in production")
+    raise RuntimeError("OPENBOX_API_URL must use HTTPS in production")
 except OpenBoxConfigError as e:
     raise RuntimeError(f"Invalid OpenBox SDK configuration: {e}")
 except OpenBoxAuthError:
@@ -179,6 +178,10 @@ except OpenBoxNetworkError as e:
 This usually means API-key authentication succeeded far enough to reach OpenBox, but the agent identity material did not match the registered agent.
 
 What to verify:
+
+:::note Agents created before workload identity
+The DID checks below apply to agents created before workload identity. For a new agent, verify that `OPENBOX_WORKLOAD_PRIVATE_KEY` is set and belongs to the same agent as the API key. See [Agent Identity](/core-concepts/agent-identity).
+:::
 
 1. The API key belongs to the same OpenBox agent as `OPENBOX_AGENT_DID`.
 2. `OPENBOX_AGENT_DID` uses the `did:aip:<uuid>` format.

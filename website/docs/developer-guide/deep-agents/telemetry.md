@@ -27,19 +27,15 @@ The DeepAgents SDK uses the OpenBox LangGraph telemetry layer and adds DeepAgent
 
 ## DID-Signed Telemetry
 
-When **Require signing** is enabled for the registered OpenBox agent, governance and telemetry requests are signed with the agent DID identity.
+Governance and telemetry requests authenticate with the agent's workload identity (or, for agents created before it, are signed with the agent DID).
 
 ```python
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
 )
 ```
-
-If signing is disabled for the agent, omit both DID values.
 
 ## HTTP Telemetry
 
@@ -69,10 +65,8 @@ from sqlalchemy import create_engine
 engine = create_engine(os.getenv("DATABASE_URL"))
 
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
     sqlalchemy_engine=engine,
 )
@@ -84,7 +78,7 @@ Tool classification makes policy and dashboard filtering easier:
 
 ```python
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
     agent_name="ResearchBot",
     known_subagents=["researcher", "writer", "general-purpose"],
@@ -104,7 +98,7 @@ You can reduce event volume with lifecycle flags:
 
 ```python
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
     agent_name="ResearchBot",
     send_llm_start_event=False,

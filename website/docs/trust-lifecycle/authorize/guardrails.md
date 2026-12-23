@@ -29,7 +29,7 @@ The platform supports **eight guardrail types**. In API configurations, `guardra
 
 The catalog's **PII Protection** template creates type **7**, not basic PII type **1**. The **Secrets Detection** template creates type **6**.
 
-Create guardrails under **Agent → Authorize → Guardrails**. To cover both input and output, create a guardrail for each processing stage; a single guardrail has one stage.
+Create guardrails once in the [Control Library](/core-concepts/control-library) and attach them to agents under **Agent → Authorize → Guardrails**. Organizations not yet moved to the Control Library create them directly on the agent. To cover both input and output, create a guardrail for each processing stage; a single guardrail has one stage.
 
 ## Create Guardrail
 

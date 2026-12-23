@@ -14,6 +14,10 @@ import TabItem from '@theme/TabItem';
 
 # Getting Started with OpenRouter
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 OpenBox integrates with the [OpenRouter Agent SDK](https://openrouter.ai/docs/agent-sdk) by wrapping `callModel` and your tools. Your agent stays as it is; OpenBox adds policy evaluation before each call runs, approvals, telemetry, and [Proof of Routing](/developer-guide/openrouter/proof-of-routing) — the record of which upstream provider actually served each prompt.
 
 ## Install
@@ -81,8 +85,6 @@ Always `await openbox.close()`. It drains in-flight telemetry and the routing re
 ```bash
 OPENBOX_API_KEY=obx_...
 OPENBOX_API_URL=https://core.openbox.ai
-OPENBOX_AGENT_DID=did:aip:...
-OPENBOX_AGENT_PRIVATE_KEY=...
 OPENROUTER_API_KEY=sk-or-...
 ```
 

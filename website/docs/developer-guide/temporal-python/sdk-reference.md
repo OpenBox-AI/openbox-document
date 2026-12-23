@@ -70,8 +70,9 @@ worker = Worker(
     workflows=[MyWorkflow],
     activities=[my_activity],
     plugins=[OpenBoxPlugin(
-        openbox_url=os.getenv("OPENBOX_URL"),
+        openbox_url=os.getenv("OPENBOX_API_URL"),
         openbox_api_key=os.getenv("OPENBOX_API_KEY"),
+        workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     )],
 )
 ```

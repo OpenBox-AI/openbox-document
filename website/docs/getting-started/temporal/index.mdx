@@ -70,8 +70,9 @@ async def main():
         activities=[your_activity],
         # Add OpenBox plugin
         plugins=[OpenBoxPlugin(
-            openbox_url=os.getenv("OPENBOX_URL"),
+            openbox_url=os.getenv("OPENBOX_API_URL"),
             openbox_api_key=os.getenv("OPENBOX_API_KEY"),
+            workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
         )],
     )
 

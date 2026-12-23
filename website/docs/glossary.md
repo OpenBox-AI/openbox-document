@@ -34,7 +34,7 @@ A single unit of work inside a [Workflow](#workflow): calling an LLM, querying a
 
 ## Agent DID
 
-The Decentralized Identifier assigned to every OpenBox agent, of the form `did:aip:<uuidv5>`. Derived deterministically from the agent's internal ID using UUIDv5 with the AIP namespace. The same agent always resolves to the same DID, and rotating the signing key does not change it. The DID appears in every signed governance request and on the agent's Settings page.
+The Decentralized Identifier of agents created before workload identity, of the form `did:aip:<uuidv5>`. Derived deterministically from the agent's internal ID using UUIDv5 with the AIP namespace. The same agent always resolves to the same DID, and rotating the signing key does not change it. The DID appears in every signed governance request and on the agent's Settings page.
 
 **Learn more:** [Agent Identity (AIP)](/core-concepts/agent-identity)
 
@@ -135,6 +135,22 @@ A 0–100 runtime compliance metric that starts at 100 for new agents and decrea
 | Critical | -25 pts | -8.75 pts |
 
 **Learn more:** [Trust Scores](/core-concepts/trust-scores)
+
+---
+
+## Constraint
+
+A written rule for developer agents, scoped to the organization, a group, or a repository, with a status (`draft`, `active`, `advisory`, `probation`, `disabled`). Not the same as the `CONSTRAIN` verdict.
+
+**Learn more:** [Constraints](/trust-lifecycle/authorize/constraints)
+
+---
+
+## Control Library
+
+The organization-wide list of guardrails, policies, and behavioral rules. Agents and agent roles attach controls from it instead of owning rules.
+
+**Learn more:** [Control Library](/core-concepts/control-library)
 
 ---
 
@@ -304,7 +320,7 @@ An interactive dashboard view showing the complete execution timeline of an agen
 
 ## Signing Required
 
-A per-agent setting that controls whether OpenBox rejects unsigned governance requests. When **On**, requests that aren't signed by the agent's [AIP](#aip-agent-identity-protocol) identity are rejected; when **Off**, unsigned requests are still accepted. Operators toggle it from [Agent Settings → API Access](/dashboard/agents/agent-settings#require-signed-requests).
+A per-agent setting on agents created before workload identity that controls whether OpenBox rejects unsigned governance requests. New agents use [workload identity](/core-concepts/agent-identity) instead. When **On**, requests that aren't signed by the agent's [AIP](#aip-agent-identity-protocol) identity are rejected; when **Off**, unsigned requests are still accepted. Operators toggle it from [Agent Settings → API Access](/dashboard/agents/agent-settings#require-signed-requests).
 
 The toggle becomes available once an agent has a provisioned identity. Agents that predate the Agent Identity Protocol need to be provisioned first before the setting is available.
 

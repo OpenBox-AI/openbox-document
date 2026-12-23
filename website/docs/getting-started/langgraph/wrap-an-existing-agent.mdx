@@ -20,7 +20,7 @@ Use this guide when you already have a compiled LangGraph graph and want to add 
 
 - an existing compiled LangGraph graph
 - Python `3.11+`
-- an OpenBox API key, agent DID, and private key unless **Require signing** is disabled for the agent
+- an OpenBox API key and workload private key (printed when you create the agent)
 
 ## Step 1: Install The SDK
 
@@ -34,15 +34,13 @@ pip install openbox-langgraph-sdk-python
 ## Step 2: Configure Environment
 
 ```bash title=".env"
-OPENBOX_URL=https://core.openbox.ai
+OPENBOX_API_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_your_api_key_here
 
-# Required by default for newly created agents unless Require signing is disabled.
-OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
-OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
+OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
 ```
 
-Keep the DID private key in your secret manager or runtime environment. Do not commit it or reuse it across agents. If **Require signing** is disabled for the agent, omit both DID values.
+Keep the workload private key in your secret manager or runtime environment. Do not commit it or reuse it across agents.
 
 ## Step 3: Wrap The Compiled Graph
 
@@ -82,10 +80,9 @@ app = graph.compile()
 
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+    workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     agent_name="MyAgent",
 )
 
@@ -118,10 +115,9 @@ def resolve_subagent_name(event: LangGraphStreamEvent) -> str | None:
 
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+    workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     resolve_subagent_name=resolve_subagent_name,
 )
 ```

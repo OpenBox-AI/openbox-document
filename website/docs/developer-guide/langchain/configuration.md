@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: "All configuration options for the OpenBox LangChain SDK: environment variables, DID signing, middleware parameters, and tool type mapping."
+description: "All configuration options for the OpenBox LangChain SDK: environment variables, workload identity, middleware parameters, and tool type mapping."
 llms_description: All LangChain SDK configuration options
 sidebar_position: 3
 tags:
@@ -24,20 +24,20 @@ Configuration is resolved in this order:
 3. SDK defaults for optional fields
 
 `api_url` and `api_key` are always required as function parameters. Most
-applications pass them from `OPENBOX_URL` and `OPENBOX_API_KEY`.
+applications pass them from `OPENBOX_API_URL` and `OPENBOX_API_KEY`.
 
 ## Environment Variables
 
 | Variable | Required | Default | Purpose |
 |----------|----------|---------|---------|
-| `OPENBOX_URL` | Yes | - | OpenBox Core base URL, passed as `api_url` |
+| `OPENBOX_API_URL` | Yes | - | OpenBox Core base URL, passed as `api_url` |
 | `OPENBOX_API_KEY` | Yes | - | OpenBox API key, passed as `api_key` |
-| `OPENBOX_AGENT_DID` | Yes, unless disabled | - | DID assigned to this OpenBox agent |
-| `OPENBOX_AGENT_PRIVATE_KEY` | Yes, unless disabled | - | Base64 raw Ed25519 seed returned during identity provision or rotation |
+| `OPENBOX_WORKLOAD_PRIVATE_KEY` | Yes, for new agents | — | Workload private key printed when you create the agent |
+| `OPENBOX_AGENT_DID`, `OPENBOX_AGENT_PRIVATE_KEY` | Only for agents created before workload identity | — | DID and base64 Ed25519 seed of a DID agent |
 | `OPENBOX_DEBUG` | No | `false` | Enable verbose SDK logging |
 
-:::note DID signing defaults
-DID signing is enabled by default for newly registered agents in OpenBox. If it
+:::note workload identity defaults
+workload identity is enabled by default for newly registered agents in OpenBox. If it
 has been explicitly disabled for the agent, `OPENBOX_AGENT_DID` and
 `OPENBOX_AGENT_PRIVATE_KEY` can be omitted. Otherwise, provide both values
 together.
@@ -72,10 +72,8 @@ Agent identity used to sign governance requests. These values default to
 
 ```python
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_URL"],
+    api_url=os.environ["OPENBOX_API_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
-    agent_did=os.environ["OPENBOX_AGENT_DID"],
-    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
 )
 ```
 
@@ -190,10 +188,8 @@ from sqlalchemy import create_engine
 engine = create_engine(os.environ["DATABASE_URL"])
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_URL"],
+    api_url=os.environ["OPENBOX_API_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
-    agent_did=os.environ["OPENBOX_AGENT_DID"],
-    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     sqlalchemy_engine=engine,
 )
 ```
@@ -208,10 +204,8 @@ from openbox_langchain import create_openbox_langchain_middleware
 from sqlalchemy import create_engine
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_URL"],
+    api_url=os.environ["OPENBOX_API_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
-    agent_did=os.environ["OPENBOX_AGENT_DID"],
-    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     agent_name="SupportAgent",
     on_api_error="fail_closed",
     governance_timeout=45.0,

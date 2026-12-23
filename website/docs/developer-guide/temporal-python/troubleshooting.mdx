@@ -22,13 +22,13 @@ Common issues and solutions when integrating with OpenBox.
 Check that your environment variables are set:
 
 ```bash
-[ -n "$OPENBOX_URL" ] && echo "OPENBOX_URL is set" || echo "OPENBOX_URL is NOT set"
+[ -n "$OPENBOX_API_URL" ] && echo "OPENBOX_API_URL is set" || echo "OPENBOX_API_URL is NOT set"
 [ -n "$OPENBOX_API_KEY" ] && echo "OPENBOX_API_KEY is set" || echo "OPENBOX_API_KEY is NOT set"
 ```
 
 Verify step by step:
 
-1. Confirm `OPENBOX_URL` and `OPENBOX_API_KEY` are set in the worker environment
+1. Confirm `OPENBOX_API_URL` and `OPENBOX_API_KEY` are set in the worker environment
 2. Start the worker and check logs for OpenBox initialization errors
 3. Trigger a workflow and confirm a session appears in the OpenBox dashboard
 

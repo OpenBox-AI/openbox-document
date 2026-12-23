@@ -14,6 +14,10 @@ import TabItem from '@theme/TabItem';
 
 # Getting Started with n8n
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 OpenBox integrates with [n8n](https://n8n.io/) through **n8n-nodes-openbox-hook**, a
 community node that wraps n8n's AI Agent node with governance. Your Chat
 Model, Memory, and Tool connections stay in place while OpenBox adds policy
@@ -61,11 +65,7 @@ evaluation, approvals, guardrails, and operational telemetry.
 Everything downstream — the Chat Model, Memory, and Tool sub-nodes, and
 whatever consumes the agent's output — is untouched.
 
-Newly created OpenBox agents require DID signing by default. If **Require
-signing** is disabled for the agent, leave the credential's Agent DID and
-Agent Private Key fields blank. See
-[Agent DID and Agent Private Key](/developer-guide/n8n/configuration#agent-did-and-agent-private-key)
-for the required credential fields.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ## Choose Your Path
 

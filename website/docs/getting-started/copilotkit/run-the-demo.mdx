@@ -58,7 +58,7 @@ For basic CopilotKit governance, register one OpenBox agent for the CopilotKit p
 
 1. [Register or open an OpenBox agent](/dashboard/agents/registering-agents).
 2. Generate an agent runtime key.
-3. Copy the agent DID and private key unless **Require signing** is disabled.
+3. Copy the agent DID and private key unless the agent has no DID.
 4. Configure guardrails, policies, and behavior rules in [Authorize](/trust-lifecycle/authorize).
 
 For multi-agent testing, register a second distinct OpenBox agent for the Mastra child/subagent. Do not reuse the same DID for the CopilotKit parent and the Mastra child. OpenBox Core resolves the handoff's receiving agent from the authenticated child request.

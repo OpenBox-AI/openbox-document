@@ -10,6 +10,10 @@ tags:
 
 # Configuration
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 ## `create_openbox_engine()`
 
 | Option | Default | Purpose |

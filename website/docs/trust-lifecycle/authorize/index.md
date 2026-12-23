@@ -11,7 +11,7 @@ tags:
 
 # Authorize (Phase 2)
 
-The Authorize phase defines what the agent is allowed to perform. Configure guardrails, policies, and behavioral rules to enforce governance.
+The Authorize phase defines what the agent is allowed to perform. Write guardrails, policies, and behavioral rules once in the [Control Library](/core-concepts/control-library) and attach them to agents. Organizations not yet moved to the Control Library configure them per agent.
 
 Access via **Agent Detail → Authorize** tab.
 

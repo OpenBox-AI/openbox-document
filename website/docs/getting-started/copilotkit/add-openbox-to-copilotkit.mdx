@@ -35,7 +35,7 @@ Before changing CopilotKit code, prepare the OpenBox agent that will receive thi
 
 1. [Register or open an OpenBox agent](/dashboard/agents/registering-agents).
 2. Generate an agent runtime key.
-3. Copy the generated DID and private key unless **Require signing** is disabled.
+3. Copy the generated DID and private key unless the agent has no DID.
 4. Configure OpenBox-side controls in [Authorize](/trust-lifecycle/authorize): [guardrails](/trust-lifecycle/authorize/guardrails), [policies](/trust-lifecycle/authorize/policies), and [behavior rules](/trust-lifecycle/authorize/behaviors).
 
 The CopilotKit SDK sends runtime events to OpenBox. It does not create or store those controls inside CopilotKit.
@@ -61,8 +61,6 @@ OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_or_obx_test_agent_runtime_key
 
 # Required when the OpenBox agent has signing enabled.
-OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
-OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_private_key
 ```
 
 For parent and child multi-agent setups, prefer explicit names such as `OPENBOX_COPILOTKIT_API_KEY` and `OPENBOX_MASTRA_API_KEY` in your application code. The SDK itself reads `OPENBOX_API_KEY`, `OPENBOX_URL`, `OPENBOX_AGENT_DID`, and `OPENBOX_AGENT_PRIVATE_KEY` by default.

@@ -211,6 +211,7 @@ const sidebars = {
           id: 'core-concepts/governance-decisions',
         },
         'core-concepts/agent-identity',
+        'core-concepts/control-library',
         {
           type: 'doc',
           id: 'core-concepts/agent-lineage',
@@ -249,6 +250,7 @@ const sidebars = {
             },
             'trust-lifecycle/authorize/policies',
             'trust-lifecycle/authorize/behaviors',
+            'trust-lifecycle/authorize/constraints',
             {
               type: 'doc',
               id: 'trust-lifecycle/authorize/patch-and-retry',
@@ -540,6 +542,7 @@ const sidebars = {
         },
         'dashboard/today',
         'dashboard/protection',
+        'dashboard/control-library',
         'dashboard/trust-overview',
         'dashboard/alerts',
       ],

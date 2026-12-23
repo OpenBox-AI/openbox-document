@@ -21,7 +21,7 @@ Published package: `openbox-langchain-sdk-python`
 
 | Guide | Description |
 |-------|-------------|
-| **[Integration Walkthrough](/developer-guide/langchain/integration-walkthrough)** | End-to-end guide for wiring `create_openbox_langchain_middleware()`, tool classification, DID signing, and telemetry into a LangChain agent |
+| **[Integration Walkthrough](/developer-guide/langchain/integration-walkthrough)** | End-to-end guide for wiring `create_openbox_langchain_middleware()`, tool classification, workload identity, and telemetry into a LangChain agent |
 | **[Configuration](/developer-guide/langchain/configuration)** | Environment variables, middleware options, defaults, and production guidance |
 | **[Error Handling](/developer-guide/langchain/error-handling)** | Runtime errors, approval outcomes, guardrail failures, and startup validation issues |
 | **[Event Model](/developer-guide/langchain/event-model)** | Understand agent runs, model calls, tool calls, signals, and how LangChain events appear in OpenBox |
@@ -55,10 +55,8 @@ from langchain.agents import create_agent
 from openbox_langchain import create_openbox_langchain_middleware
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_URL"],
+    api_url=os.environ["OPENBOX_API_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
-    agent_did=os.environ["OPENBOX_AGENT_DID"],
-    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     agent_name="SupportAgent",
 )
 
@@ -69,10 +67,7 @@ agent = create_agent(
 )
 ```
 
-Newly created OpenBox agents require DID signing by default. Configure
-`agent_did` and `agent_private_key` together unless **Require signing** is
-disabled for the registered agent, and store the private key as a per-agent
-secret.
+New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
 
 ## Public API Summary
 

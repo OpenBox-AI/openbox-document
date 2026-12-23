@@ -1,6 +1,6 @@
 ---
 title: Registering Agents
-description: "Register AI agents in under 2 minutes: Assign cryptographic identity, set initial trust tier, apply policies - start monitoring immediately."
+description: "Register AI agents in under 2 minutes: Create a workload identity, set initial trust tier, apply policies - start monitoring immediately."
 llms_description: How to register a new agent
 sidebar_position: 2
 tags:
@@ -25,10 +25,10 @@ Every AI agent you want to govern with OpenBox needs to be registered first. Reg
 4. Configure **Initial Risk Assessment** and **Attestation** (see details below)
 5. Optionally link the runtime to a [Project](/dashboard/projects) for repository lineage
 6. Click **Add Agent**
-7. In the **Save Your Agent Credentials** dialog that opens, copy the API key, DID, and private key (or the pre-formatted env-var block) into your secrets manager. All three are shown only once.
+7. In the **Save Your Agent Credentials** dialog that opens, copy the API key and workload private key (or the pre-formatted env-var block) into your secrets manager. They are shown only once.
 
 :::tip
-The API key (`obx_live_xxxxxxxxxxxx`) and the agent's Ed25519 private key are shown only once. Lose either and you'll need to rotate from [Agent Settings → API Access](/dashboard/agents/agent-settings#api-access).
+The API key (`obx_live_xxxxxxxxxxxx`) and the workload private key are shown only once. Lose either and you'll need to replace it from the agent's settings.
 :::
 
 ## Detailed Configuration
@@ -71,24 +71,29 @@ This link lets OpenBox show the runtime in the agent's **Lineage** tab and conne
 You can skip project lineage during registration and link the runtime later from [Agent Settings → Lineage](/dashboard/agents/agent-settings#lineage).
 :::
 
+### Agent Identity
+
+The form always asks for an **Agent Identity**. Choose **New Agent Identity** to have your browser generate the key pair, or, if your organization's identity provider is Okta or Microsoft Entra ID, pick an unassigned synchronized identity to link. OpenBox registers only the public half. See [Agent Identity](/core-concepts/agent-identity) for how it works.
+
 ### Agent Credentials
 
 When you finish registering a new agent, OpenBox opens a **Save Your Agent Credentials** dialog containing everything the agent needs to authenticate:
 
-![Save Your Agent Credentials dialog](/img/agents/agent-credentials-dialog.webp)
-
 | Credential | What it does |
 | --- | --- |
-| **API Key** (`obx_live_*` / `obx_test_*`) | Bearer token the SDK uses to authenticate the HTTP call. |
-| **Agent DID** (`did:aip:<uuidv5>`) | The agent's cryptographic [identifier](/core-concepts/agent-identity). |
-| **Agent DID Private Key** (Ed25519) | Used by the SDK to sign governance requests so OpenBox can prove they came from this agent. |
-| **SDK Environment Variables** | `OPENBOX_API_KEY`, `OPENBOX_AGENT_DID`, and `OPENBOX_AGENT_PRIVATE_KEY` pre-formatted for copy-paste into your secret store. |
+| **API Key** (`obx_live_*` / `obx_test_*`) | Bearer token the SDK uses to authenticate the HTTP call |
+| **Workload private key** | Lets the SDK prove it is this agent. Shown once; OpenBox never stores it |
+| **Environment block** | The three lines below, pre-formatted for your secret store |
+
+```bash
+OPENBOX_API_URL=...
+OPENBOX_API_KEY=...
+OPENBOX_WORKLOAD_PRIVATE_KEY="..."
+```
 
 :::warning
-The API key and private key are shown **once** in this dialog and are not stored by OpenBox. Copy them — or the env-var block — into your secrets manager before clicking **I've Saved the Credentials**. If you lose the private key you'll need to [rotate](/dashboard/agents/agent-settings#rotate-private-key) it.
+The API key and private key are shown **once** and cannot be recovered. Copy the block into your secrets manager before closing the dialog. If you lose them, rotate the API key from [Agent Settings → API Access](/dashboard/agents/agent-settings#api-access) and create a new identity from the agent's settings.
 :::
-
-New agents default to **Require signed requests = on**, so the SDK must present a valid signature on every governance request from the moment the agent goes live. You can toggle this from [Agent Settings → API Access](/dashboard/agents/agent-settings#require-signed-requests) at any time; with it off, the SDK authenticates with the API key only.
 
 ### Initial Risk Assessment
 

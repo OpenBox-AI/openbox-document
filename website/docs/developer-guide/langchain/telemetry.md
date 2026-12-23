@@ -43,10 +43,8 @@ governance for queries executed through that engine.
 from sqlalchemy import create_engine
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_URL"],
+    api_url=os.environ["OPENBOX_API_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
-    agent_did=os.environ["OPENBOX_AGENT_DID"],
-    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     sqlalchemy_engine=create_engine(os.environ["DATABASE_URL"]),
 )
 ```

@@ -34,7 +34,7 @@ Runtime governance requires an OpenBox Core URL and an agent runtime key.
 | `OPENBOX_AGENT_DID` | When signing is enabled | - | DID assigned to this OpenBox agent |
 | `OPENBOX_AGENT_PRIVATE_KEY` | When signing is enabled | - | Base64 raw Ed25519 private key |
 
-Newly created OpenBox agents require DID signing by default. If **Require signing** is disabled for the registered agent, omit both DID values.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ```bash title=".env.local"
 OPENBOX_URL=https://core.openbox.ai

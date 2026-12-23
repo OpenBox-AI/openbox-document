@@ -12,7 +12,7 @@ tags:
 
 Policies are stateless permission checks written in [OPA](https://www.openpolicyagent.org/) Rego. Each policy evaluates a single input document at runtime and returns a governance decision. Policies evaluate each operation independently: they don't track prior actions or session history.
 
-Create and manage policies under **Agent → Authorize → Policies**.
+Write policies once in the [Control Library](/core-concepts/control-library) and attach them to agents under **Agent → Authorize → Policies**. Organizations not yet moved to the Control Library create them directly on the agent.
 
 ### When to use policies
 
@@ -24,7 +24,7 @@ If the policy engine is ever unreachable, OpenBox fails closed: an unknown polic
 
 ## Create Policy
 
-If an agent has no policy yet, the Policies sub-tab shows an empty state message and a **Create Policy** button. Use the **Create Policy** action to get started.
+If no policy exists yet, the page shows an empty state and a **Create Policy** button. Use it to get started.
 
 Policies can be authored either through a visual builder or by writing raw Rego directly. The rest of this page documents the Rego authoring path.
 

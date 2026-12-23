@@ -30,7 +30,7 @@ This POC demonstrates:
 - an E2B API key
 - an OpenAI API key
 - an OpenBox Core URL and API key
-- an OpenBox agent DID and private key unless **Require signing** is disabled for the agent
+- an OpenBox API key and workload private key (printed when you create the agent)
 
 ## Clone The Repository
 
@@ -63,10 +63,9 @@ Required values:
 | --- | --- |
 | `E2B_API_KEY` | access to E2B sandbox execution |
 | `OPENAI_API_KEY` | model access for the coding agent |
-| `OPENBOX_URL` | OpenBox Core base URL |
+| `OPENBOX_API_URL` | OpenBox Core base URL |
 | `OPENBOX_API_KEY` | OpenBox API key |
-| `OPENBOX_AGENT_DID` | agent DID, required by default unless **Require signing** is disabled |
-| `OPENBOX_AGENT_PRIVATE_KEY` | base64 raw Ed25519 seed, required by default unless **Require signing** is disabled |
+| `OPENBOX_WORKLOAD_PRIVATE_KEY` | workload private key, printed when you create the agent |
 
 Common runtime options:
 
@@ -121,9 +120,9 @@ Check that the runtime is loading `.env.local` and that the key is valid for you
 
 Verify:
 
-- `OPENBOX_URL` is reachable from your machine
+- `OPENBOX_API_URL` is reachable from your machine
 - `OPENBOX_API_KEY` is correct
-- if **Require signing** is enabled, `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` are both set for the same registered agent
+- `OPENBOX_WORKLOAD_PRIVATE_KEY` belongs to the same registered agent as the API key
 - `OPENBOX_VALIDATE` is set appropriately for the environment
 
 ## Next Steps

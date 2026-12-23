@@ -16,8 +16,9 @@ The plugin can be configured via environment variables or constructor parameters
 
 | Variable                            | Required | Default     | Description                                               |
 | ----------------------------------- | -------- | ----------- | --------------------------------------------------------- |
-| `OPENBOX_URL`                       | Yes      | -           | OpenBox Core API URL (HTTPS required for non-localhost)   |
+| `OPENBOX_API_URL`                       | Yes      | -           | OpenBox Core API URL (HTTPS required for non-localhost)   |
 | `OPENBOX_API_KEY`                   | Yes      | -           | API key for authentication (`obx_live_*` or `obx_test_*`) |
+| `OPENBOX_WORKLOAD_PRIVATE_KEY`      | Yes, for new agents | - | Workload private key printed when you create the agent; pass it as `workload_private_key=` |
 | `OPENBOX_ENABLED`                   | No       | `true`      | Enable/disable governance                                 |
 | `OPENBOX_GOVERNANCE_TIMEOUT`        | No       | `30.0`      | Seconds to wait for governance evaluation                 |
 | `OPENBOX_GOVERNANCE_POLICY`         | No       | `fail_open` | Behavior when API unreachable                             |
@@ -188,8 +189,9 @@ worker = Worker(
     task_queue="my-queue",
     workflows=[MyWorkflow],
     plugins=[OpenBoxPlugin(
-        openbox_url=os.environ.get("OPENBOX_URL"),
+        openbox_url=os.environ.get("OPENBOX_API_URL"),
         openbox_api_key=os.environ.get("OPENBOX_API_KEY"),
+        workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
         sandbox=SandboxConfig(registry=my_registry),
     )],
 )
@@ -222,8 +224,9 @@ async def main():
         ],
         plugins=[OpenBoxPlugin(
             # OpenBox config from environment
-            openbox_url=os.environ.get("OPENBOX_URL"),
+            openbox_url=os.environ.get("OPENBOX_API_URL"),
             openbox_api_key=os.environ.get("OPENBOX_API_KEY"),
+            workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
 
             # Event filtering
             send_start_event=True,
