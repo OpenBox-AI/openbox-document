@@ -28,13 +28,13 @@ Set it in **Settings → Safety Checks**:
 - **Lockdown**
 - **Custom**, shown when you've changed individual checks.
 
-Each check can be **Off**, **Warn** or **Block**. *Recommended* warns on every check and blocks none. *Relaxed* turns three checks off (credential-shaped tool results, personal data privacy, secret in model request). *Lockdown* blocks every check. Personal mode offers Off and Warn only.
+Each check can be **Off**, **Warn** or **Block**. *Recommended* warns on every check and blocks none. *Relaxed* turns three checks off (Secret in tool result, Personal data, Secret in model request). *Lockdown* blocks every check. Personal mode offers Off and Warn only.
 
 **Changes that lower protection** need your confirmation (Touch ID or password on macOS). An agent can't make them for you.
 
 ## When a check gets it wrong
 
-- On a timeline row, choose **This is wrong → Mark as Wrong** (the reason is optional). A check that is marked wrong often enough steps back to Warn.
+- On a timeline row, choose **This is wrong → Mark as Wrong** (the reason is optional). A check that is marked wrong often enough steps back to Warn after you confirm.
 - On a finding, choose **False alarm**, **Real attack** or **Prevented a mistake**.
 
 ## Activity

@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 - The **engine and hooks** live in administrator-owned locations the agent cannot edit, so it cannot switch the checks off.
-- **Local checks** run first, on your machine. They run on your machine, including a local model that scores rules and goal alignment. Some features, such as goal extraction and rule compilation, use your configured model provider.
+- **Local checks** run first, on your machine, including a local model that scores rules and goal alignment. Some features, such as goal extraction and rule compilation, use your configured model provider.
 - In **Organization mode** each gated prompt or tool call also needs a platform verdict. Only a platform HALT latches later calls in the run, and the next run starts with a fresh check.
 - A call whose delivery to the platform fails is denied.
 

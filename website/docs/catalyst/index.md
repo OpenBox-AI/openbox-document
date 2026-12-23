@@ -18,7 +18,7 @@ Your coding agents never stop. OpenBox Catalyst shows you what they did, lets yo
 |---|---|
 | **See** | Every coding-agent session in one place, with a timeline of every prompt, tool call, model call and file change. |
 | **Control** | A goal and rules for each session, taken from your prompts. When an agent drifts off its goal or breaks a rule, you decide in one click. |
-| **Protect** | Built-in safety checks for dangerous commands, leaked secrets, sensitive files, malicious packages and agent misbehaviour. They run before the action does. |
+| **Protect** | Built-in safety checks for leaked secrets and personal data, threats in prompts, tool calls and tool results, your organization's block list, and tampering with OpenBox itself. They run before the action does. |
 | **Measure** | Estimated cost and tokens per task, what each task produced (commits, lines changed), and how efficient it was. |
 
 **Works with:** Claude Code and Codex.

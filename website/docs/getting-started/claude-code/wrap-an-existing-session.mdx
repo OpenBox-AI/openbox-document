@@ -66,7 +66,7 @@ openbox init --provider claude-code
 openbox init --provider codex
 ```
 
-1. `openbox auth` asks you to confirm **both** platform URLs (control plane and data plane) (keep the hosted defaults only for the hosted platform) and your organization name, then shows a device-login URL and code. Open the URL and verify the code.
+1. `openbox auth` asks you to confirm **both** platform URLs, control plane and data plane (keep the hosted defaults only for the hosted platform), and your organization name, then shows a device-login URL and code. Open the URL and verify the code.
 2. `openbox init --provider <tool>` registers that tool as an agent of your organization, creates its workload credentials, and installs the hooks. Complete the administrator prompt, and the extra browser login if your organization requires MFA.
 
 The CLI does all of this itself. You do not copy an agent identifier or key from the dashboard. An existing tool identity is reused. To move a registered agent from another machine, use the adoption prompt in your own terminal and keep the credentials out of chat.
