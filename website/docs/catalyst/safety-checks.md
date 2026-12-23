@@ -14,9 +14,10 @@ Built-in checks run on every gated action, before it runs.
 
 | Group | Checks |
 |---|---|
-| **Secrets and personal data** | Credential-shaped prompt content · Credential-shaped tool arguments · Credential-shaped tool results · Secret in model request · Personal data privacy · Personal data leaving the project |
+| **Secrets & Data** | Secret in prompt · Secret in tool call · Secret in tool result · Secret in model request · Personal data · Personal data leaving the project |
 | **Threats** | Threat in prompt · Threat in tool call · Threat in tool result |
-| **Organization and self-protection** | Organization block list · OpenBox self-protection |
+| **Organization** | Organization block list |
+| **OpenBox Protection** | OpenBox self-protection |
 
 ## Strictness
 
