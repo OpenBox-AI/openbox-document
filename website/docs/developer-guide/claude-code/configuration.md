@@ -1,89 +1,84 @@
 ---
 title: Configuration
-description: "Configure the OpenBox Claude Code integration: hook commands, environment variables, observe vs. enforce modes, and per-developer privacy controls."
-llms_description: All Claude Code integration configuration options
+description: "How do I configure OpenBox Catalyst for Claude Code and Codex: modes, safety checks, organization locks, hook locations, and credentials?"
+llms_description: "Catalyst modes, safety checks, hook locations and credential files"
 sidebar_position: 2
 tags:
   - sdk
   - reference
   - claude-code
+  - codex
+  - catalyst
 ---
 
 # Configuration
 
-Configure the integration through `.claude/settings.json` hook entries and environment variables. In production, load secrets from your existing secret manager rather than committing them.
+Catalyst is configured in the app (**Settings**) or with the CLI from your own terminal. There are no hook commands to edit and no mode environment variable.
 
-## Environment Variables
-
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `OPENBOX_URL` | Recommended | None | OpenBox Core API URL |
-| `OPENBOX_API_KEY` | Recommended | None | API key (`obx_live_*` or `obx_test_*`) |
-| `OPENBOX_AGENT_DID` | Yes, unless disabled | None | DID assigned to this dev-session agent |
-| `OPENBOX_AGENT_PRIVATE_KEY` | Yes, unless disabled | None | Base64 raw Ed25519 seed |
-| `OPENBOX_CLAUDE_CODE_MODE` | No | `observe` | `observe` or `enforce`; see [Observe vs. Enforce](#observe-vs-enforce) |
-| `OPENBOX_DEBUG` | No | `false` | Enable verbose hook logging |
-
-## Hook Configuration
-
-```json title=".claude/settings.json"
-{
-  "hooks": {
-    "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook user-prompt-submit" }] }
-    ],
-    "PreToolUse": [
-      { "matcher": "*", "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook pre-tool-use" }] }
-    ],
-    "PostToolUse": [
-      { "matcher": "*", "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook post-tool-use" }] }
-    ]
-  }
-}
+```sh
+openbox config schema --json
+openbox safety show --json
+openbox rules show --local --json
 ```
 
-The `matcher` field follows Claude Code's own hook-matching syntax. `"*"` governs every tool; narrow it (for example to `Bash` or `Write`) if you only want OpenBox in the loop for specific tool types.
+## Modes
 
-### Excluding Tools
+| Mode | Set by | Notes |
+|---|---|---|
+| **Personal** | `openbox init --provider <tool> --standalone`, or **Just Me** in the app | Records stay local. No account |
+| **Organization** | `openbox auth`, then `openbox init --provider <tool>`, or **My Organization** | Needs the Developer role |
 
-```json
-{ "matcher": "Read", "hooks": [] }
+An organization can lock `mode` to `cloud` in managed settings. A locked mode takes precedence over local configuration, environment overrides, and `--standalone`.
+
+## Safety Checks
+
+**Settings → Safety Checks** lists every check that can stop an agent. Each is **Off**, **Warn**, or **Block**. Presets: **Recommended** (warns on everything, blocks nothing), **Relaxed**, **Lockdown**. Personal mode offers Off and Warn only.
+
+```sh
+openbox safety set threat_in_prompt enforce
 ```
 
-Give a tool an empty hooks array to exclude it from governance entirely (useful for high-volume, low-risk tools like file reads).
+A threat or credential found in a **tool result** arrives after the tool has run. At Block, Claude Code and Codex answer the hook with `decision: block` and the reason, so the model is told not to use the result.
 
-## Observe vs. Enforce
+Changes that lower protection need confirmation in a system prompt: Touch ID or password on macOS, the OpenBox approval service on Windows. Linux has no equivalent prompt.
 
-| Mode | Behavior |
-|------|----------|
-| `observe` (default) | Every prompt and tool call is recorded and scored. Nothing is ever blocked, regardless of what a policy would otherwise decide. |
-| `enforce` | Governance decisions are enforced at the hook boundary: `PreToolUse` can exit non-zero to block a tool call, per Claude Code's own hook exit-code contract. |
+## Rules
 
-Set globally via `OPENBOX_CLAUDE_CODE_MODE`, or override per developer:
+Rules are plain-language expectations scoped to a repository or to you. A rule that would block or require approval starts in **probation**. Replay a draft against recorded history before saving:
 
-```bash title=".env.local (not committed)"
-OPENBOX_CLAUDE_CODE_MODE=observe
+```sh
+openbox rules test --draft "Do not edit generated files" --since 7d
 ```
 
-### Per-Developer Privacy Controls
+To preview a repository's instruction files as rule candidates, run `openbox rules candidates --provider <claude-code|codex> --repo <absolute-working-directory>`. Enrolling a candidate needs `--confirm <candidate-id>` from your own terminal and a native confirmation. The source files are never edited.
 
-Because a Claude Code session can include local file contents and shell output, individual developers can restrict what their own hooks send without changing the project's shared configuration:
+## Where the Hooks Go
 
-| Variable | Effect |
-|----------|--------|
-| `OPENBOX_CLAUDE_CODE_REDACT_FILE_CONTENTS` | Send file paths and diff stats without full file contents |
-| `OPENBOX_CLAUDE_CODE_REDACT_SHELL_OUTPUT` | Send the command that ran without its stdout/stderr |
+Hooks and their engine live in administrator-owned locations. Your own hooks keep working beside them.
 
-These are read from the developer's own shell environment, not `.claude/settings.json`, so one developer's privacy setting doesn't change what the hooks send for the rest of the team.
+| Tool | macOS | Windows |
+|---|---|---|
+| Claude Code | `/Library/Application Support/ClaudeCode/managed-settings.json` | `Program Files\ClaudeCode\managed-settings.json` |
+| Codex | `/etc/codex/requirements.toml` | `ProgramData\OpenAI\Codex\requirements.toml` |
 
-## Configuration Resolution
+Catalyst enforces only on machines where it is installed. To require it on every machine, your administrators deploy managed settings to those devices through their device-management tooling.
 
-1. `OPENBOX_URL` and `OPENBOX_API_KEY` must be set for the hook commands to reach OpenBox.
-2. `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` are required together unless **Require signing** is disabled for the agent.
-3. `OPENBOX_CLAUDE_CODE_MODE` defaults to `observe` when unset.
-4. Per-developer redaction variables apply on top of whatever the project's hooks otherwise send.
+## Files and Credentials
+
+| Location under OpenBox home | Contents |
+|---|---|
+| `.env` | Your saved organization login refresh token |
+| `<tool>/.env` | That tool's agent API key and workload private key |
+| `<tool>/workload-token.json` | Short-lived access token cache |
+| `dev.json` and `<tool>/dev.json` | Organization, endpoint, and agent settings |
+
+These files are **plaintext**. On macOS and Linux they have owner-only permissions, but any process running as you, including your coding agent, can read them. Agent credentials set in environment variables override per-tool files and affect **every** connected tool, so scope CI identities to one job. Never paste a credential into chat, a command, an issue, or a diagnostic report. If one reaches a prompt or transcript, rotate it at its issuer.
+
+## Privacy
+
+Content capture and usage reporting default to on. In Organization mode, eligible prompts, replies, commands, tool output, and file content go to the platform after local redaction, which can miss a secret. Turn capture off under **Settings → Privacy**. See [Data and Privacy](/catalyst/data-and-privacy).
 
 ## Next Steps
 
-1. **[Integration Walkthrough](/developer-guide/claude-code/integration-walkthrough)**: Wire this into a real project
-2. **[Troubleshooting](/developer-guide/claude-code/troubleshooting)**: Diagnose configuration issues
+1. [Integration walkthrough](/developer-guide/claude-code/integration-walkthrough)
+2. [Troubleshooting](/developer-guide/claude-code/troubleshooting)

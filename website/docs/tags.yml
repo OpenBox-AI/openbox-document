@@ -144,6 +144,11 @@ claude-code:
   permalink: /claude-code
   description: Claude Code dev-session governance integration
 
+codex:
+  label: Codex
+  permalink: /codex
+  description: Codex coding-agent governance through OpenBox Catalyst
+
 hooks:
   label: Hooks
   permalink: /hooks

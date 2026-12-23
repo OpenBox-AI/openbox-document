@@ -1,92 +1,89 @@
 ---
-title: Getting Started with Claude Code
-description: "Add OpenBox governance to Claude Code dev sessions: every prompt, tool call, file edit, and shell command governed through Claude Code's hooks system."
-llms_description: "Claude Code coding-agent governance via hooks: quickstart and setup"
+title: Getting Started with Claude Code and Codex
+description: "How do I govern Claude Code and Codex sessions with OpenBox Catalyst: what it checks, how to set it up, and what to do when it blocks an action?"
+llms_description: "Catalyst governance for Claude Code and Codex: overview and setup"
 sidebar_position: 4
 tags:
   - getting-started
   - claude-code
-  - hooks
+  - codex
+  - catalyst
 ---
 
-# Getting Started with Claude Code
+# Getting Started with Claude Code and Codex
 
-OpenBox integrates with [Claude Code](https://claude.com/claude-code) through its built-in [hooks system](https://docs.claude.com/en/docs/claude-code/hooks), with no changes to how you use Claude Code, while every prompt, tool call, file edit, and shell command is governed, scored, and auditable.
+**OpenBox Catalyst** governs the coding agents developers use every day. It installs hooks into [Claude Code](https://claude.com/claude-code) and Codex, so before an agent runs a tool call or sends a prompt, the tool asks Catalyst first. Catalyst checks the action and answers allow, warn, ask you, block, or halt.
 
-This is a different door than the rest of Getting Started: the other integrations add governance to a **runtime agent** (a deployed workflow or graph). Claude Code isn't a runtime; it's the coding tool a developer uses. Here, OpenBox governs the **dev session itself**, the one writing and shipping the code that runtime agent will eventually run.
+This is a different door from the rest of Getting Started. The other integrations add governance to a **runtime agent** (a deployed workflow or graph). Claude Code and Codex are the tools a developer uses to write code. Here OpenBox governs the **dev session itself**.
 
-## One Config Change
+:::note Pre-release
+Catalyst is published as pre-release builds on the public [OpenBox Catalyst releases](https://github.com/OpenBox-AI/catalyst/releases) page (0.3.0-rc.11 at the time of writing). Expect screens and commands to change between release candidates. Match this guide to the build you install.
+:::
 
-Add OpenBox's hooks to your project's `.claude/settings.json`:
+## Pick a Mode
 
-```json title=".claude/settings.json"
-{
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook user-prompt-submit" }]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "*",
-        "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook pre-tool-use" }]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "*",
-        "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook post-tool-use" }]
-      }
-    ]
-  }
-}
-```
+| Mode | Shown in the app as | Where records go |
+|---|---|---|
+| **Personal** | **Just Me** | Stay on your machine. No OpenBox account needed. |
+| **Organization** | **My Organization** | Each coding tool is registered as an agent of your organization. Events, organization policy, and approvals go to the OpenBox platform. |
 
-No changes to how you invoke Claude Code: start a session normally and the hooks run automatically.
+There is no hand-edited hook configuration and no per-session mode switch. Setup writes the hooks for you, and an organization can lock a machine to Organization mode.
 
 ## Choose Your Path
 
 <div className="row">
 <div className="col col--4">
 
-### [Claude Code 101](/getting-started/claude-code/claude-code-101)
+### [What Catalyst checks](/getting-started/claude-code/claude-code-101)
 
-Get the Claude Code concepts that matter for OpenBox (how a dev session maps to a governed agent) before wiring in governance.
-
-</div>
-<div className="col col--4">
-
-### [I already use Claude Code](/getting-started/claude-code/wrap-an-existing-session)
-
-Add governance to your existing project in a few minutes: install the hooks, start in observe mode, then turn on enforcement.
+What runs before each action, how Claude Code and Codex differ, and who can answer a hold.
 
 </div>
 <div className="col col--4">
 
-### [Show me the SDK reference](/developer-guide/claude-code)
+### [Set up Catalyst](/getting-started/claude-code/wrap-an-existing-session)
 
-Explore hook configuration, the event model, and troubleshooting.
+Install the desktop app or the `openbox` CLI, connect your tool, and verify a fresh session.
+
+</div>
+<div className="col col--4">
+
+### [Developer guide](/developer-guide/claude-code)
+
+Configuration, an end-to-end walkthrough, and troubleshooting.
 
 </div>
 </div>
 
-## What OpenBox Captures
+## Read This Before You Initialize
 
-- Every user prompt submitted to the session
-- Every tool call Claude Code makes (file reads/writes, shell commands, MCP tool calls) before and after execution
-- Governance decisions per tool call: ALLOW, CONSTRAIN, BLOCK, REQUIRE_APPROVAL, or HALT
-- Commits produced during the session, tagged with an `OpenBox-Session` trailer for [lineage](/core-concepts/agent-lineage#shift-left-governance)
+:::warning Setup protects the whole machine
+Catalyst writes its hooks to each tool's **administrator-managed settings**, so they apply to every Claude Code and Codex session on the machine, not one project. That is why setup asks for your administrator password once.
 
-## What To Expect In The UI
+In Organization mode, a gated prompt or tool call needs a verdict from OpenBox. If delivery fails, **that call is denied** instead of running ungoverned. If Claude Code or Codex starts refusing actions, run `openbox doctor`, then see [Troubleshooting](/developer-guide/claude-code/troubleshooting#when-actions-are-blocked-and-you-need-to-recover). To remove Catalyst, run `openbox uninstall` from your own terminal.
+:::
 
-- The dev session appears as a governed agent session, the same way a runtime agent session does
-- Tool calls show up as activities, same as any other integration
-- File writes and shell commands can be blocked, require approval, or proceed under a guardrail constraint, same as any governed operation
-- [Session Replay](/trust-lifecycle/session-replay) works the same way for a dev session as for a runtime session
+## Know the Boundaries
+
+- **Content capture is on by default.** In Organization mode, eligible prompts, replies, commands, and tool output are reported after redaction, and redaction can miss a secret. Either mode can send context to your configured model provider. See [Data and Privacy](/catalyst/data-and-privacy).
+- **Local history and saved CLI credentials are plaintext files.** Any process running as you can read them. Keep them out of chat, tickets, and logs.
+- **Hook behavior varies by tool.** Codex cannot pause a call for approval and omits tool output from its hook payloads. See [What Catalyst checks](/getting-started/claude-code/claude-code-101#claude-code-and-codex-differences).
+- **An organization-wide mandate needs device management.** Catalyst enforces on machines where it is installed. To require it everywhere, your administrators deploy managed settings to those machines.
+
+## Where Decisions Show Up
+
+- **In the coding tool.** A warning or refusal appears in the transcript (Claude Code) or in the terminal or app hook details (Codex), with the reason.
+- **In the Catalyst app.** Sessions, a timeline of every action with its decision, and a **Decisions** queue for held actions. See [Decisions](/catalyst/decisions) and [Sessions](/catalyst/sessions).
+- **In the OpenBox platform (Organization mode).** The tool appears as an agent of your organization and its sessions are recorded like any governed agent. Approvals wait for an authorized approver in [Approvals](/approvals).
+
+## What To Expect
+
+- A fresh install **warns but does not block** on the built-in safety checks, until you or your organization choose stricter settings.
+- A rule that would block or require approval normally starts in **probation**, recording what it would have held until you arm it.
+- Commits made in a governed session can carry an `OpenBox-Session` trailer for [lineage](/core-concepts/agent-lineage#shift-left-governance), once commit stamping is set up (**Rules → Stamp commits with their session**).
 
 ## Next Steps
 
-1. Read [Claude Code 101](/getting-started/claude-code/claude-code-101) if you want the conceptual model first.
-2. Use [Wrap an Existing Session](/getting-started/claude-code/wrap-an-existing-session) if you already use Claude Code day-to-day.
-3. Continue to the [Claude Code Developer Guide](/developer-guide/claude-code) for hook configuration, event semantics, and troubleshooting.
+1. Read [What Catalyst checks](/getting-started/claude-code/claude-code-101) for the model.
+2. Follow [Set up Catalyst](/getting-started/claude-code/wrap-an-existing-session).
+3. Continue to the [Developer Guide](/developer-guide/claude-code).

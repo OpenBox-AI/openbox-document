@@ -49,7 +49,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Claude Code',
+          label: 'Claude Code and Codex',
           link: {
             type: 'doc',
             id: 'getting-started/claude-code/index',
@@ -294,7 +294,7 @@ const sidebars = {
       items: [
         {
           type: 'category',
-          label: 'Claude Code',
+          label: 'Claude Code and Codex',
           link: {
             type: 'doc',
             id: 'developer-guide/claude-code/index',

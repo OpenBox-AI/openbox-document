@@ -1,104 +1,101 @@
 ---
-title: Wrap an Existing Session
-description: "Add OpenBox governance to a project you're already using Claude Code on, without changing how you work."
-llms_description: Wrap an existing Claude Code project with OpenBox hooks
+title: Set Up Catalyst
+description: "How do I install OpenBox Catalyst and connect Claude Code or Codex, with the desktop app or the openbox CLI, in Personal or Organization mode?"
+llms_description: "Install Catalyst and connect Claude Code or Codex: desktop and CLI"
 sidebar_position: 2
 tags:
   - getting-started
   - claude-code
+  - codex
+  - catalyst
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+# Set Up Catalyst
 
-# Wrap an Existing Session
+Connect one tool first, verify a fresh session, then add the other. Catalyst is a pre-release: download builds from the public [OpenBox Catalyst releases](https://github.com/OpenBox-AI/catalyst/releases).
 
-Use this guide when you already use Claude Code on a project and want to add OpenBox governance, monitoring, and compliance evidence without changing your workflow.
+:::warning Initialization is machine-wide
+Setup installs hooks into administrator-managed settings and asks for your administrator password once. Every Claude Code and Codex session on the machine is governed afterwards. In Organization mode, a call that cannot get a verdict from OpenBox is denied. Read [Troubleshooting](/developer-guide/claude-code/troubleshooting#when-actions-are-blocked-and-you-need-to-recover) before you start.
+:::
 
-## Prerequisites
+## Before You Start
 
-- An existing project you use Claude Code on
-- Node.js `18+` (to run the hook via `npx`)
-- An OpenBox API key, agent DID, and private key unless **Require signing** is disabled for the agent
+- Sign in to Claude Code or Codex.
+- Have an administrator available to approve the managed hooks.
+- **Personal mode** needs no OpenBox account.
+- **Organization mode** needs the **Developer role**, your organization name, and the platform URLs. Ask an OpenBox administrator to assign the role and to initialize your organization's identity provider. See [Identity & Access](/administration/identity-and-access).
 
-## Step 1: Register a Dev-Session Agent
+## Route 1: Desktop App
 
-1. Open the [OpenBox Dashboard](https://platform.openbox.ai)
-2. Go to **Agents** → **Add Agent**
-3. Choose **Claude Code** as the integration
-4. Copy the API key, DID, and private key from the **Save Your Agent Credentials** dialog
+1. Download the desktop app for your OS and CPU from the releases page. A CLI archive does not contain the app.
+2. Open **OpenBox**. Choose **Just Me** (Personal) or **My Organization**. On a self-hosted platform, enter **both** the backend and core URLs.
+3. Select **Claude Code**, **Codex**, or both, and **Connect** each. If a tool is missing, let OpenBox download and verify its copy. If Claude asks for a code, copy it from the sign-in page into **Submit Code**.
+4. Choose the default model, review notifications and analytics, then **Protect My Agents**. Approve the administrator prompt. In Organization mode, finish sign-in in the browser.
+5. Open **Protection → Agents → Verify Protection**, start a bundled session, and wait for **Protection verified**.
 
-## Step 2: Configure Environment
+Full walkthrough with every screen: [Install and Set Up](/catalyst/install-and-set-up).
 
-```bash title=".env"
-OPENBOX_URL=https://core.openbox.ai
-OPENBOX_API_KEY=obx_live_your_api_key_here
+## Route 2: `openbox` CLI
 
-# Required by default for newly created agents unless Require signing is disabled.
-OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
-OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
+Use this on Linux, or when you prefer a terminal.
+
+```sh
+# Linux: release installer from the public releases
+curl -fsSL https://github.com/OpenBox-AI/catalyst/releases/latest/download/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+openbox version
 ```
 
-Claude Code hook commands read these from your shell environment; keep them wherever you already keep project secrets, not committed to the repo.
+On macOS and Windows, desktop setup installs the CLI. On macOS it lives at `~/.local/bin/openbox`.
 
-## Step 3: Add the Hooks
+### Personal mode
 
-<Tabs>
-<TabItem value="before" label="Claude Code">
-
-```json title=".claude/settings.json"
-{}
+```sh
+openbox init --provider claude-code --standalone
+openbox init --provider codex --standalone
 ```
 
-</TabItem>
-<TabItem value="after" label="OpenBox" default>
+Run only the tools you use. Complete the administrator prompt.
 
-```json title=".claude/settings.json"
-{
-  "hooks": {
-    "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook user-prompt-submit" }] }
-    ],
-    "PreToolUse": [
-      { "matcher": "*", "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook pre-tool-use" }] }
-    ],
-    "PostToolUse": [
-      { "matcher": "*", "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook post-tool-use" }] }
-    ]
-  }
-}
+### Organization mode
+
+```sh
+openbox auth
+openbox init --provider claude-code
+openbox init --provider codex
 ```
 
-</TabItem>
-</Tabs>
+1. `openbox auth` asks you to confirm **both** API URLs (keep the hosted defaults only for the hosted platform) and your organization name, then shows a device-login URL and code. Open the URL and verify the code.
+2. `openbox init --provider <tool>` registers that tool as an agent of your organization, creates its workload credentials, and installs the hooks. Complete the administrator prompt, and the extra browser login if your organization requires MFA.
 
-## Step 4: Observe, Then Enforce
+The CLI does all of this itself. You do not copy an agent identifier or key from the dashboard. An existing tool identity is reused. To move a registered agent from another machine, use the adoption prompt in your own terminal and keep the credentials out of chat.
 
-New hooks default to **observe** mode: every prompt and tool call is recorded and scored, but nothing is ever blocked. Confirm the session appears in OpenBox before turning on enforcement.
+Run `auth` and `init` from your **own terminal**. Catalyst refuses these commands inside a governed agent session.
 
-```bash title=".env"
-OPENBOX_CLAUDE_CODE_MODE=observe   # Default: record only
-OPENBOX_CLAUDE_CODE_MODE=enforce   # Blocks, constrains, and requires approval per your policies
+## Verify
+
+```sh
+openbox doctor
+openbox status --summary --json
 ```
 
-Switch to `enforce` once you've confirmed governance decisions look right in observe mode. See [Configuration](/developer-guide/claude-code/configuration#observe-vs-enforce) for per-developer overrides.
+Check each tool's identity, hook status, and recording services, and follow any remediation `doctor` prints. Then start a **new** Claude Code or Codex session in a project and run `openbox session show --json` from that directory. If nothing appears, open **Protection → Diagnostics** in the app or see [Troubleshooting](/developer-guide/claude-code/troubleshooting).
 
-## Step 5: Run A Session
+In Organization mode, the tool should also show up as an agent of your organization on the platform.
 
-Start Claude Code normally on the project:
+## Uninstall
 
-```bash
-claude
+From your own terminal:
+
+```sh
+openbox uninstall              # removes hooks and services, then wipes OpenBox home
+openbox uninstall --keep-data  # keeps the local store for a later install
 ```
 
-Work as usual. After the session ends:
-
-1. Open the [OpenBox Dashboard](https://platform.openbox.ai)
-2. Navigate to **Agents**
-3. Open the registered dev-session agent
-4. Confirm the session appears with prompt, tool-call, and telemetry events
+Review the list and confirm. If an administrator step fails, follow the report and run it again. In the app, use **Settings → General → Uninstall**. Repository Git history and installed Git hooks can survive. See [Updates, Feedback and Uninstall](/catalyst/updates-and-uninstall).
 
 ## Next Steps
 
-- [Integration Walkthrough](/developer-guide/claude-code/integration-walkthrough)
-- [Troubleshooting](/developer-guide/claude-code/troubleshooting)
+- [What Catalyst checks](/getting-started/claude-code/claude-code-101)
+- [Configuration](/developer-guide/claude-code/configuration)
+- [Integration walkthrough](/developer-guide/claude-code/integration-walkthrough)

@@ -1,119 +1,66 @@
 ---
 title: Integration Walkthrough
-sidebar_label: Claude Code
-description: "Govern a Claude Code project with OpenBox: register a dev-session agent, configure hooks, and verify a live session."
-llms_description: Claude Code-specific integration walkthrough
+sidebar_label: Claude Code and Codex
+description: "How do I govern Claude Code and Codex with OpenBox in Organization mode, from sign-in to a verified session and a decision on the platform?"
+llms_description: "End-to-end Organization setup of Catalyst for Claude Code and Codex"
 sidebar_position: 3
 tags:
   - sdk
   - claude-code
+  - codex
   - integration
+  - catalyst
 ---
 
 # Integration Walkthrough
 
-This is the end-to-end guide for integrating OpenBox with a project you use Claude Code on. It covers registration, hook configuration, mode selection, and what should appear in OpenBox once the integration is live.
+This walks one developer machine from nothing to a governed Claude Code or Codex session in **Organization mode**. For Personal mode, skip steps 1 and 2 and add `--standalone` to `init`.
 
-:::tip Skip ahead
-- **Already added the hooks?** Jump to [Verify A Live Session](#verify-a-live-session).
-- **Need the short path?** Start with [Getting Started with Claude Code](/getting-started/claude-code).
-:::
+## 1. Get the Developer Role
 
-## Prerequisites
+Ask an OpenBox administrator to assign you the **Developer** role and to initialize your organization's identity provider. Sign in as yourself. If the role is later removed, the tool's agent is disabled and `openbox doctor` reports **DISABLED**. See [Identity & Access](/administration/identity-and-access).
 
-- Node.js `18+`
-- An existing project you use Claude Code on
-- An OpenBox account and agent API key
-- An OpenBox agent DID and private key unless **Require signing** is disabled for the agent
+## 2. Sign In
 
-## Part 1: Register The Dev-Session Agent
-
-1. Open the [OpenBox Dashboard](https://platform.openbox.ai)
-2. Go to **Agents** → **Add Agent**
-3. Choose **Claude Code** as the integration
-4. Copy the generated API key, DID, and private key
-
-See [Registering Agents](/dashboard/agents/registering-agents) for the full dashboard flow.
-
-## Part 2: Configure Environment
-
-```bash title=".env"
-OPENBOX_URL=https://core.openbox.ai
-OPENBOX_API_KEY=obx_live_your_api_key
-
-# Required by default for newly created agents unless Require signing is disabled.
-OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
-OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
-
-OPENBOX_CLAUDE_CODE_MODE=observe
+```sh
+openbox auth
 ```
 
-## Part 3: Add The Hooks
+Confirm both API URLs and your organization name, then open the displayed device-login URL and verify its code. The saved login is a plaintext file readable by processes running as you.
 
-```json title=".claude/settings.json"
-{
-  "hooks": {
-    "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook user-prompt-submit" }] }
-    ],
-    "PreToolUse": [
-      { "matcher": "*", "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook pre-tool-use" }] }
-    ],
-    "PostToolUse": [
-      { "matcher": "*", "hooks": [{ "type": "command", "command": "npx openbox-claude-code hook post-tool-use" }] }
-    ]
-  }
-}
+## 3. Govern a Tool
+
+```sh
+openbox init --provider claude-code
+openbox init --provider codex
 ```
 
-## Part 4: Run A Session In Observe Mode
+Run the tool you use, and the other only if you want it. Approve the administrator prompt. `init` registers the tool as an agent of your organization, creates its workload credentials, and installs the hooks. You copy nothing from the dashboard.
 
-```bash
-claude
+## 4. Verify
+
+```sh
+openbox doctor
+openbox status --summary --json
 ```
 
-Work normally. Every prompt and tool call is recorded and scored in OpenBox, but nothing is blocked while `OPENBOX_CLAUDE_CODE_MODE=observe`.
+Each tool should show a healthy identity, installed hooks, and running recording services. Start a **new** session in a project. Ask the agent to read the README and say how to run the tests. Then from that directory:
 
-## Part 5: Switch To Enforce
-
-Once governance decisions look right in the dashboard, flip the mode:
-
-```bash title=".env"
-OPENBOX_CLAUDE_CODE_MODE=enforce
+```sh
+openbox session show --json
 ```
 
-`PreToolUse` hook invocations now exit non-zero when OpenBox returns `BLOCK` or `HALT`, per Claude Code's hook exit-code contract; the tool call does not run.
+## 5. See a Decision
 
-## Verify A Live Session
+Ask the agent to do something your settings will check, for example run a harmless command that a rule or safety check covers. Catalyst answers with a warning, a held action, or a block. In the session's **Timeline** expand the action to compare the decision with the execution result, and use **Raw Trace** for the underlying record.
 
-Trigger one real Claude Code session, then check OpenBox for:
+If the action is held, who answers depends on the case. See [Who answers a hold](/getting-started/claude-code/claude-code-101#who-answers-a-hold). Under an organization policy that requires approval, the request waits in [Approvals](/approvals) for an authorized approver, and if the wait expires the action is denied and includes an approval ID to follow up on.
 
-- a session under your registered dev-session agent
-- the initiating user-prompt event
-- tool-call activities for each file edit, shell command, or MCP call
-- successful request authentication when **Require signing** is enabled
+## 6. Check the Platform
 
-## What The Integration Captures
-
-### User Prompts
-
-Each prompt submitted to the session is evaluated on `UserPromptSubmit` before Claude Code acts on it.
-
-### Tool Calls
-
-Each tool call becomes a governed activity: evaluated pre-execution on `PreToolUse`, completed with results on `PostToolUse`.
-
-### Commits
-
-If the session's changes are committed, the commit carries an `OpenBox-Session` trailer linking it back to this session; see [Agent Lineage → Shift-Left](/core-concepts/agent-lineage#shift-left-governance).
-
-## What To Expect In The UI
-
-- The dev session appears as a governed agent session, same as a runtime agent
-- Tool calls show up as activities with pre/post-execution governance decisions
-- [Session Replay](/trust-lifecycle/session-replay) works the same way it does for any other integration
+The tool appears as an agent of your organization, and its sessions and governance events are recorded there like any governed agent. Commits made in a governed session can carry an `OpenBox-Session` trailer that links them back, see [Agent Lineage](/core-concepts/agent-lineage#shift-left-governance).
 
 ## Next Steps
 
-- [Configuration](/developer-guide/claude-code/configuration)
 - [Troubleshooting](/developer-guide/claude-code/troubleshooting)
+- [Configuration](/developer-guide/claude-code/configuration)
