@@ -1,6 +1,6 @@
 ---
 title: Telemetry
-description: "OpenTelemetry capture behavior for the OpenBox Deep Agents SDK: model calls, tools, HTTP, file I/O, database operations, and DID-signed requests."
+description: "OpenTelemetry capture behavior for the OpenBox Deep Agents SDK: model calls, tools, HTTP, file I/O, database operations, and authenticated requests."
 llms_description: DeepAgents SDK telemetry and instrumentation behavior
 sidebar_position: 7
 tags:
@@ -25,7 +25,7 @@ The DeepAgents SDK uses the OpenBox LangGraph telemetry layer and adds DeepAgent
 | File spans | OpenTelemetry file instrumentation | Enabled by the DeepAgents middleware because DeepAgents commonly reads/writes workspace files |
 | Database spans | Database instrumentation | Pass `sqlalchemy_engine` for SQLAlchemy engines created before middleware initialization |
 
-## DID-Signed Telemetry
+## Authenticated Telemetry
 
 Governance and telemetry requests authenticate with the agent's workload identity (or, for agents created before it, are signed with the agent DID).
 
@@ -116,4 +116,4 @@ Use these flags carefully. Disabling LLM events also removes prompt and model-ca
 | Tool health empty | Agent did not execute tools | Run a prompt that calls at least one tool |
 | Database spans missing | Engine created before instrumentation | Pass `sqlalchemy_engine` |
 | Subagent name missing | `task` call did not include `subagent_type` | Configure subagents normally and include `"general-purpose"` as fallback |
-| 401 on telemetry requests | DID/key mismatch or rotated private key | Verify API key, DID, and private key belong to the same registered agent |
+| 401 on telemetry requests | Workload key mismatch or recreated identity | Verify the API key and `OPENBOX_WORKLOAD_PRIVATE_KEY` belong to the same registered agent (older agents: DID and private key) |

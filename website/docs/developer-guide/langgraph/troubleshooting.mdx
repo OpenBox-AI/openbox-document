@@ -18,20 +18,16 @@ Use this page to diagnose the most common startup, runtime, and UI interpretatio
 
 Typical causes:
 
-:::note Agents created before workload identity
-The DID checks below apply to agents created before workload identity. For a new agent, verify that `OPENBOX_WORKLOAD_PRIVATE_KEY` is set and belongs to the same agent as the API key. See [Agent Identity](/core-concepts/agent-identity).
-:::
-
 - `OPENBOX_API_URL` is missing
 - `OPENBOX_API_KEY` is missing or malformed
 - the URL is not HTTPS outside localhost development
-- only one of `OPENBOX_AGENT_DID` or `OPENBOX_AGENT_PRIVATE_KEY` is set
+- `OPENBOX_WORKLOAD_PRIVATE_KEY` is missing (agents created before workload identity: only one of `OPENBOX_AGENT_DID` or `OPENBOX_AGENT_PRIVATE_KEY` is set)
 - the API key validation call fails
 
 What to do:
 
-1. Verify `OPENBOX_API_URL` and `OPENBOX_API_KEY`.
-If the agent uses workload identity, verify `OPENBOX_WORKLOAD_PRIVATE_KEY` is set. For agents created before workload identity, verify both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
+1. Verify `OPENBOX_API_URL`, `OPENBOX_API_KEY` and `OPENBOX_WORKLOAD_PRIVATE_KEY` (agents created before workload identity: both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`).
+2. Confirm the key belongs to the agent that owns the API key.
 3. Confirm the service can reach OpenBox Core.
 4. Use `validate=False` only for local mocks or tests.
 
@@ -40,6 +36,10 @@ If the agent uses workload identity, verify `OPENBOX_WORKLOAD_PRIVATE_KEY` is se
 This usually means API-key authentication succeeded far enough to reach OpenBox, but the agent identity material did not match the registered agent.
 
 What to verify:
+
+1. `OPENBOX_WORKLOAD_PRIVATE_KEY` is set and belongs to the same OpenBox agent as `OPENBOX_API_KEY`.
+
+#### Agents created before workload identity
 
 1. The API key belongs to the same OpenBox agent as `OPENBOX_AGENT_DID`.
 2. `OPENBOX_AGENT_DID` uses the `did:aip:<uuid>` format.

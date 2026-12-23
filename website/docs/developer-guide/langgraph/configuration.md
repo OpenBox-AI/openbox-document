@@ -25,7 +25,7 @@ Configure the SDK through parameters passed to `create_openbox_graph_handler()`.
 
 ## Handler Parameters
 
-`api_url` and `api_key` are required handler parameters. `agent_did` and `agent_private_key` are optional parameters because the SDK falls back to `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
+`api_url` and `api_key` are required handler parameters. `workload_private_key` is optional because the SDK falls back to `OPENBOX_WORKLOAD_PRIVATE_KEY`.
 
 ### Connection
 
@@ -45,20 +45,12 @@ Your API key (`obx_live_*` or `obx_test_*`). Always use environment variables in
 api_key=os.getenv("OPENBOX_API_KEY")
 ```
 
-#### agent_did (agents created before workload identity)
+#### workload_private_key
 
-The DID assigned to the registered OpenBox agent. The SDK falls back to `OPENBOX_AGENT_DID` when this parameter is omitted.
-
-```python
-agent_did=os.getenv("OPENBOX_AGENT_DID")
-```
-
-#### agent_private_key (agents created before workload identity)
-
-Base64 raw Ed25519 seed returned by OpenBox during identity provision or rotation. The SDK falls back to `OPENBOX_AGENT_PRIVATE_KEY` when this parameter is omitted.
+Workload private key printed once when you create the agent. The SDK falls back to `OPENBOX_LANGGRAPH_WORKLOAD_PRIVATE_KEY`, then `OPENBOX_WORKLOAD_PRIVATE_KEY`, when this parameter is omitted.
 
 ```python
-agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY")
+workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY")
 ```
 
 #### agent_name
@@ -197,7 +189,7 @@ governed = create_openbox_graph_handler(
 ## Configuration Resolution
 
 1. `api_url` and `api_key` must be passed to `create_openbox_graph_handler()`.
-2. `agent_did` and `agent_private_key` use explicit parameters first, then fall back to `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
+2. `workload_private_key` uses the explicit parameter first, then falls back to the environment.
 3. Optional handler settings use explicit parameters first, then SDK defaults.
 
 ## Example: Full Configuration
@@ -252,15 +244,15 @@ governed = create_openbox_graph_handler(
 
 New agents use workload identity: pass `workload_private_key` (or set `OPENBOX_WORKLOAD_PRIVATE_KEY`, printed with the API key when you create the agent). See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
 
-Set both values together:
+Set the workload private key:
 
 ```bash title=".env"
 OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
 ```
 
-Rules:
+#### Agents created before workload identity
 
-For agents created before workload identity:
+These agents pass `agent_did` and `agent_private_key` (or set the two environment variables) together:
 
 - `OPENBOX_AGENT_DID` must use the `did:aip:<uuid>` format.
 - `OPENBOX_AGENT_PRIVATE_KEY` must be the base64 raw 32-byte Ed25519 seed returned by OpenBox.
@@ -275,7 +267,7 @@ Startup validation checks:
 
 - API key format
 - OpenBox URL format
-- DID identity pair consistency when workload identity values are present
+- DID and private key are set together, for agents created before workload identity
 - live API key validation unless `validate=False`
 
 Use `validate=False` only for tests, local mocks, or fixture servers.

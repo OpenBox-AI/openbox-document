@@ -134,9 +134,7 @@ except OpenBoxNetworkError as error:
 
 New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
 
-Supplying only one value fails during SDK configuration. This prevents sending
-unsigned or partially identified governance requests for agents that require
-cryptographic identity.
+For agents created before workload identity, supplying only one of the DID and private key fails during SDK configuration.
 
 ## Best Practices
 

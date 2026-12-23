@@ -95,7 +95,7 @@ These are raised during `create_openbox_middleware()` initialization — not dur
 | Exception | Cause |
 |-----------|-------|
 | `OpenBoxError` | Base class for all SDK configuration errors |
-| `OpenBoxConfigError` | Malformed DID, malformed private key, or only one workload identity value set; import from `openbox_langgraph` or catch `OpenBoxError` |
+| `OpenBoxConfigError` | Missing or malformed workload key (older agents: malformed DID or private key, or only one DID value set); import from `openbox_langgraph` or catch `OpenBoxError` |
 | `OpenBoxAuthError` | Invalid API key or server rejected the credential/identity combination |
 | `OpenBoxNetworkError` | Cannot reach OpenBox Core at startup |
 | `OpenBoxInsecureURLError` | HTTP URL used for a non-localhost address |
@@ -115,10 +115,10 @@ try:
         api_key=os.getenv("OPENBOX_API_KEY"),
     )
 except OpenBoxAuthError:
-    logger.error("Invalid OpenBox credentials — check API key, DID, and private key")
+    logger.error("Invalid OpenBox credentials — check API key and workload private key")
     raise
 except OpenBoxConfigError:
-    logger.error("Invalid OpenBox DID configuration")
+    logger.error("Invalid OpenBox identity configuration")
     raise
 except OpenBoxInsecureURLError:
     logger.error("OPENBOX_API_URL must use HTTPS for non-localhost URLs")

@@ -20,7 +20,7 @@ identity values from environment variables in your application code.
 Configuration is resolved in this order:
 
 1. Explicit options passed in code
-2. `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` environment fallback when identity options are omitted
+2. `OPENBOX_LANGCHAIN_WORKLOAD_PRIVATE_KEY`, then `OPENBOX_WORKLOAD_PRIVATE_KEY`, environment fallback when identity options are omitted
 3. SDK defaults for optional fields
 
 `api_url` and `api_key` are always required as function parameters. Most
@@ -36,12 +36,6 @@ applications pass them from `OPENBOX_API_URL` and `OPENBOX_API_KEY`.
 | `OPENBOX_AGENT_DID`, `OPENBOX_AGENT_PRIVATE_KEY` | Only for agents created before workload identity | — | DID and base64 Ed25519 seed of a DID agent |
 | `OPENBOX_DEBUG` | No | `false` | Enable verbose SDK logging |
 
-:::note workload identity defaults
-workload identity is enabled by default for newly registered agents in OpenBox. If it
-has been explicitly disabled for the agent, `OPENBOX_AGENT_DID` and
-`OPENBOX_AGENT_PRIVATE_KEY` can be omitted. Otherwise, provide both values
-together.
-:::
 
 ## Middleware Parameters
 
@@ -65,20 +59,13 @@ Agent API key issued by OpenBox. Load it from the environment in production:
 api_key=os.environ["OPENBOX_API_KEY"]
 ```
 
-### agent_did and agent_private_key
+### Workload private key
 
-Agent identity used to sign governance requests. These values default to
-`OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
+There is no parameter for the workload private key. The SDK reads `OPENBOX_LANGCHAIN_WORKLOAD_PRIVATE_KEY`, then `OPENBOX_WORKLOAD_PRIVATE_KEY`, from the environment. This needs the base SDK 1.3.0 or later.
 
-```python
-middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
-    api_key=os.environ["OPENBOX_API_KEY"],
-)
-```
+#### Agents created before workload identity
 
-Provide both values together. Passing only one of them fails during SDK
-configuration.
+These agents use `agent_did` and `agent_private_key`, which default to `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`. Provide both values together; passing only one fails during SDK configuration.
 
 ### agent_name
 

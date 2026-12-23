@@ -105,15 +105,15 @@ await withOpenBox(mastra, {
 
 New agents use workload identity: set `workloadPrivateKey` from `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent). See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agentDid` and `agentPrivateKey`.
 
-Set both values together:
+Set the workload private key:
 
 ```bash title=".env"
 OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
 ```
 
-Rules:
+#### Agents created before workload identity
 
-For agents created before workload identity:
+These agents pass `agentDid` and `agentPrivateKey` (or set the two environment variables) together:
 
 - `OPENBOX_AGENT_DID` must use the `did:aip:<uuid>` format.
 - `OPENBOX_AGENT_PRIVATE_KEY` must be the base64 raw 32-byte Ed25519 seed returned by OpenBox.
@@ -128,7 +128,7 @@ Startup validation checks:
 
 - API key format
 - OpenBox URL format
-- DID identity pair consistency when workload identity values are present
+- DID and private key are set together, for agents created before workload identity
 - live API key validation unless `validate: false`
 
 Use `validate: false` only for tests, local mocks, or fixture servers.

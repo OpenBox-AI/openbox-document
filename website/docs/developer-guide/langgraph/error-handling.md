@@ -144,7 +144,7 @@ These are raised during `create_openbox_graph_handler()` — at initialization t
 |-----------|-------|
 | `OpenBoxError` | Base class for all SDK errors |
 | `OpenBoxAuthError` | Invalid or missing API key |
-| `OpenBoxConfigError` | Invalid SDK configuration, including incomplete agent DID identity values |
+| `OpenBoxConfigError` | Invalid SDK configuration, including a missing workload key (or incomplete DID values for older agents) |
 | `OpenBoxNetworkError` | Cannot reach OpenBox Core |
 | `OpenBoxInsecureURLError` | HTTP used for a non-localhost URL |
 
@@ -179,9 +179,9 @@ This usually means API-key authentication succeeded far enough to reach OpenBox,
 
 What to verify:
 
-:::note Agents created before workload identity
-The DID checks below apply to agents created before workload identity. For a new agent, verify that `OPENBOX_WORKLOAD_PRIVATE_KEY` is set and belongs to the same agent as the API key. See [Agent Identity](/core-concepts/agent-identity).
-:::
+1. `OPENBOX_WORKLOAD_PRIVATE_KEY` is set and belongs to the same OpenBox agent as `OPENBOX_API_KEY`.
+
+Agents created before workload identity:
 
 1. The API key belongs to the same OpenBox agent as `OPENBOX_AGENT_DID`.
 2. `OPENBOX_AGENT_DID` uses the `did:aip:<uuid>` format.

@@ -122,7 +122,7 @@ When you ran the demo, the OpenBox middleware:
 2. **Governed every tool call** — evaluated governance policies before each tool executed (web search, file writes, image generation)
 3. **Captured subagent dispatches** — the `researcher` subagent's `task` call was treated as a governed tool call with `a2a` classification
 4. **Captured HTTP calls automatically** — OpenTelemetry instrumentation recorded outbound requests to OpenAI, Tavily, and Gemini
-5. **Signed governance requests** — the DID identity tied runtime requests to the registered OpenBox agent when signing is required
+5. **Workload identity** — the workload key tied runtime requests to the registered OpenBox agent
 6. **Recorded a governance decision for every event** — approved, blocked, or flagged — giving you a complete audit trail
 
 ## How the Integration Works

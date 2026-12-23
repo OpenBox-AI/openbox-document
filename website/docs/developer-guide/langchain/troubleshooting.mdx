@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: "Fix common LangChain SDK issues: missing sessions, DID configuration, governance blocks, approval behavior, and telemetry gaps."
+description: "Fix common LangChain SDK issues: missing sessions, identity configuration, governance blocks, approval behavior, and telemetry gaps."
 llms_description: Common issues and fixes for the LangChain SDK
 sidebar_position: 8
 tags:
@@ -50,10 +50,10 @@ OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY
 
 Common causes:
 
-1. Only one of `OPENBOX_AGENT_DID` or `OPENBOX_AGENT_PRIVATE_KEY` is set
-2. The DID/private key belongs to a different OpenBox agent than the API key
-3. The key has been rotated in OpenBox but the runtime still uses the old value
-4. Signing is required in OpenBox but the runtime is configured as if signing is disabled
+1. `OPENBOX_WORKLOAD_PRIVATE_KEY` is missing
+2. The key belongs to a different OpenBox agent than the API key
+3. The identity was recreated in OpenBox but the runtime still uses the old key
+4. Agents created before workload identity: only one of `OPENBOX_AGENT_DID` or `OPENBOX_AGENT_PRIVATE_KEY` is set
 
 ## No Sessions In The Dashboard
 

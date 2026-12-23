@@ -65,7 +65,8 @@ def create_openbox_middleware(
     api_url: str,
     api_key: str,
     agent_name: str | None = None,
-    agent_did: str | None = None,
+    # workload key: read from OPENBOX_WORKLOAD_PRIVATE_KEY
+    agent_did: str | None = None,  # agents created before workload identity
     agent_private_key: str | None = None,
     known_subagents: list[str] | None = None,
     # + governance, instrumentation options
@@ -143,7 +144,7 @@ flowchart TD
 See **[Configuration](/developer-guide/deep-agents/configuration)** for all options including:
 
 - Environment variables
-- Agent DID identity (`OPENBOX_AGENT_DID`, `OPENBOX_AGENT_PRIVATE_KEY`)
+- Workload identity (`OPENBOX_WORKLOAD_PRIVATE_KEY`)
 - Governance timeout and fail policies (`on_api_error`)
 - Tool type mapping (`tool_type_map`, `skip_tool_types`)
 - Event filtering flags

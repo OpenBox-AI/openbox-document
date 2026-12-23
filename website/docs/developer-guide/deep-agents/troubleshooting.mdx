@@ -22,15 +22,10 @@ Common issues and solutions when integrating Deep Agents with OpenBox.
 
 Check that your environment variables are set:
 
-:::note Agents created before workload identity
-The DID checks below apply to agents created before workload identity. For a new agent, verify that `OPENBOX_WORKLOAD_PRIVATE_KEY` is set and belongs to the same agent as the API key. See [Agent Identity](/core-concepts/agent-identity).
-:::
-
 ```bash
 [ -n "$OPENBOX_API_URL" ] && echo "OPENBOX_API_URL is set" || echo "OPENBOX_API_URL is NOT set"
 [ -n "$OPENBOX_API_KEY" ] && echo "OPENBOX_API_KEY is set" || echo "OPENBOX_API_KEY is NOT set"
-[ -n "$OPENBOX_AGENT_DID" ] && echo "OPENBOX_AGENT_DID is set" || echo "OPENBOX_AGENT_DID is NOT set"
-[ -n "$OPENBOX_AGENT_PRIVATE_KEY" ] && echo "OPENBOX_AGENT_PRIVATE_KEY is set" || echo "OPENBOX_AGENT_PRIVATE_KEY is NOT set"
+[ -n "$OPENBOX_WORKLOAD_PRIVATE_KEY" ] && echo "OPENBOX_WORKLOAD_PRIVATE_KEY is set" || echo "OPENBOX_WORKLOAD_PRIVATE_KEY is NOT set"
 ```
 
 Verify step by step:
@@ -58,7 +53,7 @@ If sessions don't appear after running your agent:
 
 1. Ensure the middleware initialized successfully (check for `OpenBox SDK initialized successfully` in logs)
 2. Confirm the agent completed at least one invocation — sessions are created on `abefore_agent`
-3. Verify the API key and DID identity match the agent registered in OpenBox
+3. Verify the API key and workload identity match the agent registered in OpenBox
 4. Check that `validate=True` (default) — this catches bad credentials at startup
 
 ---
@@ -69,9 +64,9 @@ OpenBox validates both the API key and the agent's identity (workload token, or 
 
 Check these common causes:
 
-1. `OPENBOX_AGENT_DID` belongs to a different OpenBox agent than `OPENBOX_API_KEY`
-2. `OPENBOX_AGENT_PRIVATE_KEY` is not the base64 raw Ed25519 seed returned by OpenBox
-3. Only one DID value is set; the SDK requires both or neither
+1. `OPENBOX_WORKLOAD_PRIVATE_KEY` belongs to a different OpenBox agent than `OPENBOX_API_KEY`
+2. `OPENBOX_WORKLOAD_PRIVATE_KEY` is not the key printed when the agent was created
+3. For agents created before workload identity: only one DID value is set; the SDK requires both or neither
 4. The agent identity was rotated in OpenBox but the runtime still uses the old private key
 5. `agent_name` does not match the registered agent, so policy and behavior rules appear to be missing
 

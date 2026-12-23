@@ -56,7 +56,8 @@ def create_openbox_graph_handler(
     *,
     api_url: str,
     api_key: str,
-    agent_did: str | None = None,
+    workload_private_key: str | None = None,
+    agent_did: str | None = None,  # agents created before workload identity
     agent_private_key: str | None = None,
     agent_name: str | None = None,
     # + governance, instrumentation, and handler options
