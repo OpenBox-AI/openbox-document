@@ -52,15 +52,7 @@ Trust Score = (Risk Profile Score × 40%) + (Behavioral × 35%) + (Alignment × 
 
 ## Trust Tiers
 
-The Trust Score maps to Trust Tiers that determine governance strictness:
-
-| Tier | Trust Score | Label | Governance Level |
-|------|-------------|-------|------------------|
-| **Tier 1** | 90 – 100 | Trusted | Minimal constraints, high autonomy |
-| **Tier 2** | 75 – 89 | Confident | Standard policies, normal monitoring |
-| **Tier 3** | 50 – 74 | Monitor | Enhanced controls, frequent checks |
-| **Tier 4** | 25 – 49 | Restrict | Strict governance, HITL required |
-| **Untrusted** | 0 – 24 | Decommission | Agent suspended, cannot operate |
+The Trust Score maps to Trust Tiers that determine governance strictness. Tier 1 is the highest trust. See [Trust Tiers](/core-concepts/trust-tiers) for score ranges and what each tier means.
 
 ## Lifecycle Flow
 

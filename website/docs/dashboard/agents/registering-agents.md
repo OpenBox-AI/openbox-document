@@ -39,11 +39,7 @@ Navigate to **Agents** and click the **Add Agent** button in the top right corne
 
 Select the workflow engine your agent uses:
 
-| Engine | Status |
-|--------|--------|
-| **Temporal** | Available |
-| **n8n** | Coming soon |
-| **LangChain** | Coming soon |
+Choose **Temporal**, **n8n**, or **LangChain**.
 
 ### Agent Information
 

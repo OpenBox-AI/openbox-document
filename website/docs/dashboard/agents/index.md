@@ -62,11 +62,11 @@ The main table displays:
 
 | Tier | Color | Description |
 |------|-------|-------------|
-| **TIER 1** | Green | Tier 1 (90 – 100): Trusted — Minimal oversight, broad permissions |
-| **TIER 2** | Blue | Tier 2 (75 – 89): Confident — Standard controls, approval for sensitive ops |
-| **TIER 3** | Orange | Tier 3 (50 – 74): Monitor — Enhanced controls, monitoring required |
-| **TIER 4** | Red | Tier 4 (25 – 49): Restrict — Minimal permissions, approval for most ops |
-| **UNTRUSTED** | Dark Red | Untrusted (0 – 24): Decommission — Agent suspended, cannot operate |
+| **TIER 1** | Green | Tier 1 (90 – 100): highest trust, minimal constraints |
+| **TIER 2** | Blue | Tier 2 (75 – 89): standard policies |
+| **TIER 3** | Orange | Tier 3 (50 – 74): enhanced controls |
+| **TIER 4** | Red | Tier 4 (25 – 49): strict governance and HITL |
+| **UNTRUSTED** | Dark Red | Untrusted (0 – 24): agent suspended, cannot operate |
 
 ## Agent Actions
 
@@ -85,7 +85,7 @@ Click the **Add Agent** button (top right) to register a new agent. See [Registe
 
 Click any agent to view its detail page with these tabs:
 
-- **[Overview](/trust-lifecycle/overview)** - Active sessions, completed, failed, and halted sessions
+- **[Sessions](/trust-lifecycle/overview)** - Active sessions, completed, failed, and halted sessions
 - **[Assess](/trust-lifecycle/assess)** - Risk profile configuration
 - **[Authorize](/trust-lifecycle/authorize)** - Guardrails, policies, and behavioral rules
 - **[Monitor](/trust-lifecycle/monitor)** - Operational dashboard and telemetry

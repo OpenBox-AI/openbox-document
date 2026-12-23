@@ -372,15 +372,7 @@ A 0–100 metric representing an agent's overall trustworthiness, calculated fro
 
 ## Trust Tier
 
-One of five trust levels derived from the [Trust Score](#trust-score) that determines how strictly an agent is governed:
-
-| Tier | Trust Score | Label | Description |
-|------|-------------|-------|-------------|
-| **Tier 1** | 90 – 100 | Trusted | Minimal oversight, most operations auto-approved |
-| **Tier 2** | 75 – 89 | Confident | Standard controls, approval for sensitive operations |
-| **Tier 3** | 50 – 74 | Monitor | Enhanced monitoring, stricter enforcement |
-| **Tier 4** | 25 – 49 | Restrict | Strict controls, frequent HITL, rate limiting |
-| **Untrusted** | 0 – 24 | Decommission | Agent suspended, cannot operate |
+One of five trust levels (Tier 1 to Tier 4, and Untrusted) derived from the [Trust Score](#trust-score) that determines how strictly an agent is governed. Tier 1 is the highest trust.
 
 **Learn more:** [Trust Tiers](/core-concepts/trust-tiers)
 

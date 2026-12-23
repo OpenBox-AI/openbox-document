@@ -66,11 +66,6 @@ const sidebars = {
           ],
         },
         {
-          type: 'doc',
-          id: 'getting-started/cursor/index',
-          label: 'Cursor',
-        },
-        {
           type: 'category',
           label: 'Deep Agents',
           link: {
@@ -141,11 +136,6 @@ const sidebars = {
           items: [
             'getting-started/openrouter/run-the-demo',
           ],
-        },
-        {
-          type: 'doc',
-          id: 'getting-started/openclaw/index',
-          label: 'OpenClaw',
         },
         {
           type: 'category',

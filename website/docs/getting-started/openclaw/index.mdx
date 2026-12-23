@@ -2,6 +2,7 @@
 title: Getting Started with OpenClaw
 description: "Add OpenBox governance to OpenClaw agents: tool-level policy enforcement, LLM guardrails via a local gateway, and OTel span capture."
 llms_description: OpenClaw plugin installation and setup (coming soon)
+unlisted: true
 sidebar_position: 8
 tags:
   - getting-started
@@ -20,7 +21,7 @@ OpenBox will integrate with OpenClaw by governing your agent through two paths â
 ## What to expect
 
 - Tool-level governance via `before_tool_call` / `after_tool_call` hooks
-- LLM guardrails through a local gateway for PII detection and NSFW text checks
+- LLM guardrails through a local gateway for PII detection and NSFW Text checks
 - OTel span capture for HTTP requests and filesystem operations
 - Fail-open design â€” if OpenBox Core is unreachable, tools and LLM calls execute normally
 

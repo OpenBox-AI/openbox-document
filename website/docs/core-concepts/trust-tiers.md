@@ -15,17 +15,19 @@ Trust Tiers translate the numeric Trust Score (0-100) into trust levels that det
 
 ## Tier Definitions
 
-| Tier | Trust Score | Label | Description |
-|------|-------------|-------|-------------|
-| **Tier 1** | 90 – 100 | Trusted | Long history of compliance, minimal constraints |
-| **Tier 2** | 75 – 89 | Confident | Generally compliant, standard policies |
-| **Tier 3** | 50 – 74 | Monitor | New agents or recovering, enhanced controls |
-| **Tier 4** | 25 – 49 | Restrict | Pattern of non-compliance, strict governance + HITL |
-| **Untrusted** | 0 – 24 | Decommission | Agent suspended, cannot operate |
+Tier 1 is the highest trust.
+
+| Tier | Trust Score | What it means |
+|------|-------------|---------------|
+| **Tier 1** | 90 – 100 | Highest trust: long history of compliance, minimal constraints |
+| **Tier 2** | 75 – 89 | Generally compliant, standard policies |
+| **Tier 3** | 50 – 74 | New or recovering agents, enhanced controls |
+| **Tier 4** | 25 – 49 | Pattern of non-compliance, strict governance and HITL |
+| **Untrusted** | 0 – 24 | Lowest trust: agent suspended, cannot operate |
 
 ## Trust Controls by Tier
 
-### Tier 1: Trusted
+### Tier 1 (90 – 100)
 
 **Characteristics:**
 - Long history of compliant behavior
@@ -40,7 +42,7 @@ Trust Tiers translate the numeric Trust Score (0-100) into trust levels that det
 
 **Example agents:** Production assistants with 6+ months of clean history.
 
-### Tier 2: Confident
+### Tier 2 (75 – 89)
 
 **Characteristics:**
 - Generally compliant
@@ -55,7 +57,7 @@ Trust Tiers translate the numeric Trust Score (0-100) into trust levels that det
 
 **Example agents:** Most production agents after initial period.
 
-### Tier 3: Monitor
+### Tier 3 (50 – 74)
 
 **Characteristics:**
 - New agents (starting tier for most)
@@ -70,7 +72,7 @@ Trust Tiers translate the numeric Trust Score (0-100) into trust levels that det
 
 **Example agents:** New agents, agents recovering from incidents.
 
-### Tier 4: Restrict
+### Tier 4 (25 – 49)
 
 **Characteristics:**
 - Multiple recent violations

@@ -46,7 +46,7 @@ An **AI check** is a protection that runs an AI model. How many AI checks one ev
 |---------------------|-------------------------------------|
 | Permission rules | PII Detection |
 | Human approvals | PII — Advanced |
-| Ban Words | Content Filtering (NSFW) |
+| Ban Words | NSFW Text |
 | Regex Match | Toxicity Detection |
 | Secrets Detection | Goal-drift detection |
 | Web Sanitization | |

@@ -70,13 +70,7 @@ Overall Alignment = weighted_avg(recent_sessions, decay=0.95)
 
 ## Score Ranges
 
-| Trust Score | Trust Tier | Label | Description |
-|-------------|-----------|-------|-------------|
-| **90 – 100** | Tier 1 | Trusted | Long history of compliance, minimal constraints |
-| **75 – 89** | Tier 2 | Confident | Generally compliant, standard policies |
-| **50 – 74** | Tier 3 | Monitor | New agents or recovering, enhanced controls |
-| **25 – 49** | Tier 4 | Restrict | Pattern of non-compliance, strict governance + HITL |
-| **0 – 24** | Untrusted | Decommission | Agent suspended, cannot operate |
+The Trust Score maps to a Trust Tier (Tier 1 is the highest trust; Untrusted is 0 – 24). See [Trust Tiers](/core-concepts/trust-tiers) for the full table.
 
 ## Score Display
 
