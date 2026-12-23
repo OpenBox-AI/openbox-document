@@ -10,7 +10,7 @@ tags:
 
 # Organization
 
-Manage your organization's teams, members, and settings. Roles, access grants, and API-key permissions are covered in [Identity & Access](/administration/identity-and-access). Access from the sidebar by clicking **Organization**.
+The Organization page has four tabs: **Settings**, **Audit Log**, **Webhooks**, and **Security** (webhooks, SSO, and MFA appear when your plan includes them). Access it from the sidebar by clicking **Organization**.
 
 ![Organization](/img/Organization.webp)
 
@@ -19,32 +19,9 @@ Manage your organization's teams, members, and settings. Roles, access grants, a
 
 Organize agents and members into teams for access control. See [Teams](./teams) for the full reference.
 
-## Resource Catalog
+## People, Roles, and API Keys
 
-Declare the business resources (APIs, databases, queues) that the [Agent IAM Gate](/trust-lifecycle/authorize/agent-iam-gate) checks operations against, and grant agent roles on each one. See [Resource Catalog](/dashboard/resource-catalog) for the full reference.
-
-## Members
-
-### Adding Members
-
-1. Go to **Organization → Members**
-2. Click **Create User**
-3. Enter user details and select a role
-4. To assign a team, edit the user after creation and select a team
-
-:::note
-Team assignment is only available for non-administrator roles (e.g., Developer, Viewer). Organization-level admins have access across all teams.
-:::
-
-## Permissions
-
-Configure what each role can access and modify within the organization. Go to **Organization → Permissions**.
-
-| Role | Permissions |
-|------|-------------|
-| **Admin** | Can manage all teams, agents, policies, organization settings, and resource catalog grants across every team |
-| **Developer** | Can create and manage agents within assigned teams, and grant agent roles on resources their team owns. Cannot modify organization settings |
-| **Viewer** | Can view agents, logs, reports, and the resource catalog. Cannot make any modifications |
+Members, roles, access grants, and API keys are managed under **Identity & Access → Directory** and **Access**. See [Identity & Access](/administration/identity-and-access). Declared business resources and agent role grants are in the [Resource Catalog](/dashboard/resource-catalog).
 
 ## Platform Operations
 

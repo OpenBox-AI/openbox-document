@@ -117,7 +117,7 @@ Example: Risk Profile Score = 98, Behavioral = 100, Alignment = 100
 
 ### Over Time
 
-The score changes as sessions finish. A violation adds a penalty to the Behavioral component; later clean sessions push that penalty out of the rolling window (see Recovery below), and the score rises again.
+The score changes as sessions finish. A violation adds a penalty to the Behavioral component (goal-drift penalties go to Alignment); later clean sessions push that penalty out of the rolling window (see Recovery below), and the score rises again.
 
 ### Recovery
 
@@ -132,7 +132,7 @@ Each penalty is tied to the session that caused it. OpenBox looks at a rolling w
 
 A new violation inside the window adds a fresh penalty, so recovery is only as fast as the agent stays clean. The recovery status for an agent reports `next_clearance_in` and `fully_clean_in` **in sessions**: how many more sessions until the next penalty clears, and until all penalties have cleared.
 
-Other inputs still matter for the components themselves: approved HITL requests leave the score unchanged, and consistent goal alignment keeps the Alignment component high.
+Other inputs still matter for the components themselves: an approval decision itself does not change the score (any penalty comes from the rule that triggered it), and consistent goal alignment keeps the Alignment component high.
 
 ## Related
 

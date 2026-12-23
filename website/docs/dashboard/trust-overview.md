@@ -15,7 +15,7 @@ The Trust Overview is the trust and enforcement half of the [Dashboard](/dashboa
 
 ## Trust Score
 
-The **Trust Score** card is an org-wide score from 0 to 100 built from the **current trust tier** of each agent, not an average of agent scores: agents in higher tiers count more, and a Tier 4 agent counts nothing. Agents without a tier are left out.
+The **Trust Score** card is an org-wide score from 0 to 100 built from the **current trust tier** of each agent, not an average of agent scores: agents in higher tiers count more, and a Tier 4 agent counts nothing. The card reads at most 50 agents, best tier first, so in an organization with more than 50 agents the lowest-tier agents are not included. An agent with no tier counts as Tier 2.
 
 | Element | What it shows |
 |---------|---------------|

@@ -42,7 +42,6 @@ Use the **All Event Types** dropdown to filter by category:
 | **User Actions** | Member invited, role changed, approval decisions, settings changes |
 | **Security Events** | Login attempts, API key usage, suspicious activity |
 | **System Events** | Automated trust score changes, scheduled jobs, system-level operations |
-| **Compliance Events** | Events recorded by the compliance features |
 
 ---
 

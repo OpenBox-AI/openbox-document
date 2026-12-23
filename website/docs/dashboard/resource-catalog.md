@@ -24,7 +24,7 @@ Resource Catalog access follows the organization's existing roles:
 | **Developer** | View resources; grant or revoke agent roles on resources owned by their team |
 | **Viewer** | Read-only |
 
-See [Organization → Permissions](/administration/organization#permissions) for the full role reference.
+See [Identity & Access → Roles](/administration/identity-and-access#roles) for the full role reference.
 
 ## Create Resource
 

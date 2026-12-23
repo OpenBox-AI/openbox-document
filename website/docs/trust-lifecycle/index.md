@@ -12,7 +12,7 @@ tags:
 
 The Trust Lifecycle is OpenBox's governance model. It provides a structured approach to establishing, maintaining, and evolving trust in AI agents through 5 phases.
 
-Access each phase via the tabs in **Agent Detail**.
+Access each phase via the tabs in **Agent Detail**. The tab bar reads **Overview**, **Sessions**, **Assess**, **Authorize**, **Verify**, **Adapt**, then Provenance and Lineage (when enabled), **Compliance**, and **Settings**.
 
 ```mermaid
 flowchart LR
@@ -88,7 +88,7 @@ In Agent Detail, click the phase tabs:
 
 - **Assess** - View/edit risk configuration
 - **Authorize** - Manage guardrails, policies, behavioral rules
-- **Monitor** - View sessions, metrics, telemetry
+- **Overview** (Monitor phase) - View metrics and telemetry; **Sessions** lists the agent's sessions
 - **Verify** - Check alignment, view attestations
 - **Adapt** - Review suggestions, handle approvals
 

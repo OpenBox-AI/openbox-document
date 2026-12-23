@@ -26,7 +26,7 @@ The route belongs to the platform API, the same host the dashboard calls, not th
 
 ## Authentication and permission
 
-Authenticate with a dashboard session or a platform API key (`X-API-Key: obx_key_…`). The caller needs the `manage:agent_session` permission; a read-only Viewer cannot decide. See [Identity & Access](/administration/identity-and-access#api-key-permissions) for adding it to a key.
+Authenticate with a dashboard session or a platform API key (`X-API-Key: obx_key_…`). The caller needs the `manage:agent_session` permission. Of the built-in roles only Admin and Developer hold it; Viewer, SOC, and Policy Author cannot decide. See [Identity & Access](/administration/identity-and-access#api-key-permissions) for adding it to a key.
 
 A request without an API key must send the `x-openbox-client` header.
 
@@ -42,14 +42,14 @@ Only `patch` takes a body:
 |-------|------|
 | `patch.new_input` | Required for `action=patch`. The only key allowed in `patch`. A string, number, array, object, or `null` (booleans are rejected). `null` reuses the original input |
 
-For `approve` and `reject` the body is ignored.
+`approve` and `reject` need no body.
 
 ## Outcome
 
 | `action` | Verdict returned to the agent | Meaning |
 |----------|-------------------------------|---------|
-| `approve` | `ALLOW` | The operation proceeds. Trust Score unchanged |
-| `reject` | `HALT` | The operation does not proceed. Trust Score decreases (see [Trust Scores](/core-concepts/trust-scores)) |
+| `approve` | `ALLOW` | The operation proceeds |
+| `reject` | `HALT` | The operation does not proceed |
 | `patch` | `BLOCK` | The operation is blocked and the agent is asked to retry with `new_input` |
 
 ## Errors
@@ -57,8 +57,16 @@ For `approve` and `reject` the body is ignored.
 | Status | When |
 |--------|------|
 | 400 | `Approval already decided, expired, or not found`: the approval was already decided, has expired, or the ID is wrong |
+| 400 | `action=patch` without a `patch` body |
 | 401 / 403 | Not authenticated, or missing `manage:agent_session` |
-| 422 | Invalid `action` or an invalid `patch` body |
+| 404 | The agent does not exist or is outside your organization or team |
+| 422 | Invalid `action` or an invalid `patch` shape |
+
+The decision itself does not change the Trust Score; any penalty comes from the rule that triggered the approval, at evaluation time.
+
+:::warning Separation of duties
+Never give `manage:agent_session` to an API key that the governed agent's own runtime can read. Otherwise the agent could approve its own requests.
+:::
 
 Responses use the standard `{ "status", "data" }` envelope.
 

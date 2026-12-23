@@ -36,7 +36,7 @@ A role is a named bundle of permissions assigned to people and groups. **Built-i
 | **Security Approver** (`Security-approver`) | Approve a provider rollout and reset a user's MFA |
 | **Release Operator** (`Release-operator`) | Execute an approved provider rollout |
 
-See [Organization → Permissions](/administration/organization#permissions) for the day-to-day Admin, Developer, and Viewer split.
+Per-resource Reader, Operator, and Owner grants are described in [Resource Catalog](/dashboard/resource-catalog).
 
 ## Granting access
 
@@ -45,8 +45,8 @@ From a person's or an agent's detail page, **Grant access** opens a three-step w
 | Step | What you choose |
 |------|-----------------|
 | **What** | For a person: an access role. For an agent: a resource permission (filter the list by name) |
-| **How long** | No expiry, or an **until** date, which must be in the future |
-| **Review** | Confirm the grant. A **reason** is required for a direct grant to an agent and is kept as an audit note |
+| **How long** | No expiry, or an **until** date, which must be in the future. This step also holds the **reason**, required for a direct grant to an agent and kept as an audit note |
+| **Review** | Confirm the grant |
 
 Every grant and revocation is recorded in the **Audit log**.
 

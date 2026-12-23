@@ -109,7 +109,6 @@ Tier threshold overlays help show when an agent moves between tiers.
 
 A table of score-impacting events, such as:
 
-- Clean-week milestones
 - Policy violations
 - Tier promotions or demotions
 

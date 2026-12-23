@@ -14,7 +14,7 @@ tags:
 
 The Monitor phase provides visibility into agent runtime behavior. Track performance, cost, errors, and goal alignment across sessions.
 
-Access via **Agent Detail → Monitor** tab.
+Access via **Agent Detail → Overview** tab (the Monitor phase; the tab bar labels it "Overview").
 
 ### Time Range Selector
 

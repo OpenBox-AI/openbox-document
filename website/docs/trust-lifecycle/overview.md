@@ -11,9 +11,9 @@ tags:
 
 # Overview
 
-The Overview tab is the landing page for an agent. It lists all workflow sessions grouped by status — Active, Completed, Failed, and Halted.
+The Sessions tab lists all of an agent's workflow sessions grouped by status — Active, Completed, Failed, and Halted.
 
-Access via **Agent Detail → Overview** tab.
+Access via **Agent Detail → Sessions** tab. The tab labelled **Overview** is the agent's landing page; see [Monitor](/trust-lifecycle/monitor).
 
 ### Active Sessions
 

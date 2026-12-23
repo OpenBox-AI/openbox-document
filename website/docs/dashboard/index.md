@@ -26,7 +26,7 @@ The sidebar navigation includes (items depend on your permissions and plan):
 - **[Today](/dashboard/today)** - Last 24 hours of safety blocks across developers' coding agents
 - **[Protection](/dashboard/protection)** - Devices, coverage map, safety settings, and block lists
 - **[Identity & Access](/administration/identity-and-access)** - Roles, access grants, and API-key permissions
-- **Organization** - Teams, members, resource catalog, API keys, settings
+- **Organization** - Settings, audit log, webhooks, and security (teams and members; API keys are under Identity & Access)
 - **[Billing](/administration/billing-and-plans)** - Plan, evaluations, seats, and spending cap
 
 ## Hero Stats

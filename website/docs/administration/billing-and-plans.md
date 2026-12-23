@@ -24,11 +24,11 @@ What each plan includes, as shown on **Compare plans**:
 
 | Capability | Free | Growth | Enterprise |
 |------------|:----:|:------:|:----------:|
-| Evaluations per month, AI checks per month, agents, developer seats, audit-log retention | Limits set by the plan | Limits set by the plan | Negotiated per contract |
+| Evaluations per month, AI checks per month, agents, developer seats, audit-log retention | Limits set by the plan | Limits set by the plan | Evaluations, AI checks, and developer seats negotiated per contract; other limits set by the plan |
 | Multi-agent timeline, webhooks, custom policies | No | Yes | Yes |
 | **AI guardrails** | **No** | Yes | Yes |
 | Goal alignment | No | Yes | Yes |
-| SSO (SAML / OIDC), sandboxed execution, 99.9% uptime SLA, 24x7 premium support | No | No | Yes |
+| SSO (SAML / OIDC), sandboxed execution, uptime SLA, 24x7 premium support | No | No | Yes |
 
 :::note
 **AI guardrails are not available on Free.** Moving to Free switches off AI guardrails and goal alignment. The rule-based guardrails (Ban Words, Regex Match, Secrets Detection, Web Sanitization) are never plan-gated and stay available on every plan.
@@ -58,8 +58,9 @@ Only checks that OpenBox completes count toward the allowance. Applying the same
 | Situation | Result |
 |-----------|--------|
 | Monthly evaluations exhausted | The request is refused until the next period or an upgrade (HTTP 402, `quota_exceeded`) |
-| Monthly AI checks exhausted | Refused until the next period (HTTP 402, `ai_check_quota_exceeded`) |
+| Monthly AI checks exhausted | With pay-as-you-go on, checks past the allowance are billed. Otherwise the evaluation is refused for any agent that uses AI protections until the next period (HTTP 402, `ai_check_quota_exceeded`) |
 | AI guardrails used on a plan without them | Refused (HTTP 403, `ai_checks_not_in_plan`) |
+| Goal alignment on a plan without it | Refused (HTTP 403, `feature_not_licensed`) |
 | Seat or agent ceiling reached | Refused until you change plan or free a seat (HTTP 402, `seat_limit_exceeded`) |
 
 ## Pay-as-you-go and the spending cap

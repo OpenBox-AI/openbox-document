@@ -19,7 +19,7 @@ Access from the sidebar by clicking **Approvals**. The badge shows the number of
 
 ## Real-Time Updates
 
-The page is socket-driven: new, decided, and expired approvals appear without reloading (events `approval.created`, `approval.decided`, `approval.expired`), and there is no polling fallback. A green indicator shows "Real-time Updates" / "Live". The agent's **Adapt → Approvals** tab updates the same way. **Refresh** is still available to reload the list manually.
+The page is socket-driven: new, decided, and expired approvals appear without reloading, and there is no polling fallback. A green indicator shows "Real-time Updates" / "Live". The agent's **Adapt → Approvals** tab updates the same way. **Refresh** is still available to reload the list manually.
 
 ## Stats Cards
 
@@ -63,7 +63,7 @@ Each pending approval shows:
 |-------|-------------|
 | **Agent** | Agent name, icon, and Trust Tier badge |
 | **Operation** | What the agent is attempting |
-| **Rule** | The behavioral rule that required approval |
+| **Rule** | The rule that required approval |
 | **Reason** | Why approval was required |
 | **Time Pending** | How long it's been waiting |
 | **SLA Status** | Within SLA, At Risk, or Breached |
@@ -101,7 +101,7 @@ The same decisions are available over the API; see [Decide an Approval (API)](/a
 **Result:**
 - Activity retries and succeeds
 - Event logged in audit trail
-- Trust score unchanged
+- The decision itself does not change the Trust Score
 
 ### Rejecting
 
@@ -112,7 +112,7 @@ The same decisions are available over the API; see [Decide an Approval (API)](/a
 
 **Result:**
 - Operation is rejected (with the patch option, the agent is asked to retry with your input instead)
-- Trust score decreases (-2)
+- The decision itself does not change the Trust Score; any penalty comes from the triggering rule at evaluation time
 - Event logged in audit trail
 
 ### Timeout
@@ -121,7 +121,7 @@ If no action is taken:
 
 - Default timeout: 5 minutes per approval request (configurable per behavioral rule, 5-60 min range)
 - Request expires and the operation does not proceed
-- Trust score slightly decreases (-1)
+- The decision itself does not change the Trust Score
 - Appears in "Expired Today" stat
 
 ## Filtering
