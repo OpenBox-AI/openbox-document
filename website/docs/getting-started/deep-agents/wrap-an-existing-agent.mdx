@@ -21,7 +21,7 @@ Use this guide when you already have a working DeepAgents agent and want to add 
 - A DeepAgents app created with `create_deep_agent()`
 - An OpenBox agent registered with workflow engine **Deep Agents**
 - The agent API key
-- The workload private key printed when you created the agent
+- The agent DID and private key,  (agents created before workload identity)
 
 ## 1. Install the SDK
 
@@ -42,10 +42,13 @@ pip install "openbox-deepagent-sdk-python[deepagents]"
 ## 2. Configure Runtime Secrets
 
 ```bash title=".env"
-OPENBOX_API_URL=https://core.openbox.ai
+OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_your_api_key_here
-OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
+OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
+OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
 ```
+
+If **Require signed requests** is off for the agent, omit `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
 
 ## 3. Add Middleware
 
@@ -76,8 +79,10 @@ from langchain.chat_models import init_chat_model
 from openbox_deepagent import create_openbox_middleware
 
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
+    agent_did=os.getenv("OPENBOX_AGENT_DID"),
+    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
     known_subagents=["researcher", "writer", "general-purpose"],
     tool_type_map={"search_web": "http", "export_data": "http"},
@@ -130,8 +135,10 @@ from sqlalchemy import create_engine
 engine = create_engine(os.getenv("DATABASE_URL"))
 
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
+    agent_did=os.getenv("OPENBOX_AGENT_DID"),
+    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
     sqlalchemy_engine=engine,
 )

@@ -23,7 +23,7 @@ middleware object passed to `create_agent()`.
 - Python 3.11+
 - `openbox-langchain-sdk-python` 0.2.0+
 - An OpenBox agent API key
-- An OpenBox API key and workload private key (printed when you create the agent)
+- An OpenBox agent DID and private key  (agents created before workload identity)
 
 ## Step 1: Install The SDK
 
@@ -39,14 +39,16 @@ pip install openbox-langchain-sdk-python
 ## Step 2: Add OpenBox Credentials
 
 ```bash title=".env"
-OPENBOX_API_URL=https://core.openbox.ai
+OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_your_api_key
 
-OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
+OPENBOX_AGENT_DID=did:aip:your_agent_did
+OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
 ```
 
 Keep the DID private key in your secret manager or runtime environment. Do not
-commit it or reuse it across agents.
+commit it or reuse it across agents. If **Require signed requests** is off for the
+agent, omit both DID values.
 
 ## Step 3: Add The Middleware
 
@@ -77,8 +79,10 @@ from openbox_langchain import create_openbox_langchain_middleware
 load_dotenv()
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
+    api_url=os.environ["OPENBOX_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     agent_name="SupportAgent",
     on_api_error="fail_open",
     tool_type_map={
@@ -136,8 +140,10 @@ If you want SQL telemetry, pass your SQLAlchemy engine:
 
 ```python
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
+    api_url=os.environ["OPENBOX_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     sqlalchemy_engine=engine,
 )
 ```

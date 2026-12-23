@@ -1,7 +1,7 @@
 ---
 title: Integration Walkthrough
 sidebar_label: Integration Walkthrough
-description: "End-to-end guide for governing LangChain agents with OpenBox: install the SDK, register an agent, add middleware, configure workload identity, and verify live runs."
+description: "End-to-end guide for governing LangChain agents with OpenBox: install the SDK, register an agent, add middleware, configure DID identity, and verify live runs."
 llms_description: LangChain Python integration walkthrough
 sidebar_position: 2
 tags:
@@ -32,7 +32,7 @@ If you only need the shortest setup path, start with
 - LangChain 0.3+ with an agent builder that accepts middleware
 - `openbox-langchain-sdk-python` 0.2.0+
 - an OpenBox agent registration with an API key
-- the OpenBox API key and workload private key (printed when you create the agent)
+- the OpenBox agent DID and private key  (agents created before workload identity)
 
 ## Part 1: Register Your Agent In OpenBox
 
@@ -40,7 +40,7 @@ If you only need the shortest setup path, start with
 2. Navigate to **Agents**
 3. Create or open the agent you want to govern
 4. Generate an API key
-5. Copy the API key and workload private key from the credentials dialog
+5. Copy the generated DID and private key  (agents created before workload identity)
 6. Keep the credentials in your runtime secret store
 
 See **[Registering Agents](/dashboard/agents/registering-agents)** for the
@@ -61,13 +61,14 @@ package depends on `openbox-langgraph-sdk-python >= 0.2.0`.
 ## Part 3: Configure Environment
 
 ```bash title=".env"
-OPENBOX_API_URL=https://core.openbox.ai
+OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_your_api_key
 
-OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
+OPENBOX_AGENT_DID=did:aip:your_agent_did
+OPENBOX_AGENT_PRIVATE_KEY=your_agent_private_key
 ```
 
-`OPENBOX_WORKLOAD_PRIVATE_KEY` is a per-agent secret printed once when you create the agent. Agents created before workload identity use `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` together instead.
+`OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` must be configured together.
 Supplying only one value fails during SDK configuration.
 
 ## Part 4: Add Middleware
@@ -99,8 +100,10 @@ from openbox_langchain import create_openbox_langchain_middleware
 load_dotenv()
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
+    api_url=os.environ["OPENBOX_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     agent_name="SupportAgent",
     tool_type_map={
         "search_web": "http",
@@ -129,7 +132,7 @@ Run one real request through the governed agent, then check OpenBox for:
 - tool call activities with started and completed events
 - hook-level telemetry for HTTP, database, or file I/O when instrumentation is active
 - governance decisions for allowed, blocked, halted, or approval-required operations
-- successful workload-identity authentication
+- signed request authentication when **Require signed requests** is on
 
 Open the [OpenBox Dashboard](https://platform.openbox.ai), navigate to
 **Agents**, open the agent, and inspect the latest run.
@@ -155,8 +158,10 @@ Use `tool_type_map` to classify tools for policy targeting:
 
 ```python
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
+    api_url=os.environ["OPENBOX_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     tool_type_map={
         "search_web": "http",
         "lookup_customer": "database",

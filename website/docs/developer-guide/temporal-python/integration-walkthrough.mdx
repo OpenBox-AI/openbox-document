@@ -85,7 +85,7 @@ LLM_KEY=your-llm-api-key
 TEMPORAL_ADDRESS=localhost:7233
 
 # OpenBox (use the API key from Part 2)
-OPENBOX_API_URL=https://core.openbox.ai
+OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=your-openbox-api-key
 OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
 OPENBOX_GOVERNANCE_ENABLED=true
@@ -93,6 +93,8 @@ OPENBOX_GOVERNANCE_TIMEOUT=30.0
 OPENBOX_GOVERNANCE_MAX_RETRIES=1
 OPENBOX_GOVERNANCE_POLICY=fail_open
 ```
+
+The demo reads `OPENBOX_URL`. The code samples below pass `openbox_url=` explicitly, so they can read any variable name you choose.
 
 ## Part 4: Run the Demo
 

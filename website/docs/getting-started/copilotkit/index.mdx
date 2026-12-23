@@ -89,6 +89,8 @@ const { runtime: copilotRuntime, shutdown } = await withOpenBoxRuntime(
   {
     apiKey: process.env.OPENBOX_API_KEY,
     apiUrl: process.env.OPENBOX_URL,
+    agentDid: process.env.OPENBOX_AGENT_DID,
+    agentPrivateKey: process.env.OPENBOX_AGENT_PRIVATE_KEY,
     middlewareOptions: {
       frontendToolNames: ["setThemeColor"],
       enforceApprovals: false,

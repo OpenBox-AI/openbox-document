@@ -14,9 +14,13 @@ import TabItem from '@theme/TabItem';
 
 # Getting Started with LangChain
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 OpenBox integrates with [LangChain](https://www.langchain.com/) by adding
 middleware to your agent. Your model, tools, prompts, and invocation pattern stay
-in place while OpenBox adds governance, approvals, guardrails, workload identity, and
+in place while OpenBox adds governance, approvals, guardrails, DID identity, and
 operational telemetry.
 
 ## One Middleware Change
@@ -45,8 +49,10 @@ from langchain.agents import create_agent
 from openbox_langchain import create_openbox_langchain_middleware
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
+    api_url=os.environ["OPENBOX_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     agent_name="SupportAgent",
 )
 
@@ -62,7 +68,7 @@ result = agent.invoke({"messages": [("user", "Check this customer issue")]})
 </TabItem>
 </Tabs>
 
-New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ## Choose Your Path
 

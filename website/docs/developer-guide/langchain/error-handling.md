@@ -139,23 +139,27 @@ from openbox_langchain import create_openbox_langchain_middleware
 
 try:
     middleware = create_openbox_langchain_middleware(
-        api_url=os.environ["OPENBOX_API_URL"],
+        api_url=os.environ["OPENBOX_URL"],
         api_key=os.environ["OPENBOX_API_KEY"],
+        agent_did=os.environ["OPENBOX_AGENT_DID"],
+        agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
         agent_name="SupportAgent",
     )
 except OpenBoxInsecureURLError:
-    raise RuntimeError("OPENBOX_API_URL must use HTTPS outside localhost")
+    raise RuntimeError("OPENBOX_URL must use HTTPS outside localhost")
 except OpenBoxAuthError:
     raise RuntimeError("Invalid OPENBOX_API_KEY")
 except OpenBoxNetworkError as error:
     raise RuntimeError(f"Cannot reach OpenBox Core: {error}") from error
 ```
 
-## Identity Configuration Errors
+## DID Configuration Errors
 
-New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
-For agents created before workload identity, supplying only one of the DID and private key fails during SDK configuration.
+Supplying only one value fails during SDK configuration. This prevents sending
+unsigned or partially identified governance requests for agents that require
+cryptographic identity.
 
 ## Best Practices
 

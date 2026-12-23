@@ -27,14 +27,14 @@ Constraints are separate from the `CONSTRAIN` governance verdict used by [polici
 | Owner, reference | Who owns it and an optional link |
 | Status | `draft`, `active`, `advisory`, `probation`, or `disabled` |
 
-Only `active`, `advisory`, and `probation` rules reach an agent. Every status change is recorded in the rule's status history. A rule can be checked by an exact check or a judged (model-evaluated) check. Before a rule is enforced, its measured false-positive rate and sample size are recorded as an eligibility result.
+Only `active`, `advisory`, and `probation` rules reach an agent. Every status change is recorded in the rule's status history. A rule can be checked by an exact check or a judged (model-evaluated) check. For judged rules, the owner can record eligibility evidence (tier, sample size, false-positive rate, source) for the rule.
 
 ## The Constraints page
 
 | Tab | Shows |
 |-----|-------|
 | Rules | All rules, filterable by status and scope; create, edit, change status |
-| Acknowledgements | Replies developers gave when a rule applied: exception or feedback |
+| Acknowledgements | Replies developers gave when a rule applied: exception, wrong, or feedback |
 | Suppressions | Active suppressions; revoking one needs `manage:constraint` |
 | Proposals | Rules proposed by developers, which a manager can promote |
 | Agent effective set | The rules that apply to one developer agent, built from its owner, groups, and repository |

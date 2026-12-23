@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: "All configuration options for the OpenBox LangChain SDK: environment variables, workload identity, middleware parameters, and tool type mapping."
+description: "All configuration options for the OpenBox LangChain SDK: environment variables, DID identity, middleware parameters, and tool type mapping."
 llms_description: All LangChain SDK configuration options
 sidebar_position: 3
 tags:
@@ -11,6 +11,10 @@ tags:
 
 # Configuration
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 The LangChain SDK is configured through explicit options passed to
 `create_openbox_langchain_middleware()`. In production, load connection and
 identity values from environment variables in your application code.
@@ -20,22 +24,21 @@ identity values from environment variables in your application code.
 Configuration is resolved in this order:
 
 1. Explicit options passed in code
-2. `OPENBOX_LANGCHAIN_WORKLOAD_PRIVATE_KEY`, then `OPENBOX_WORKLOAD_PRIVATE_KEY`, environment fallback when identity options are omitted
+2. `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` environment fallback when identity options are omitted
 3. SDK defaults for optional fields
 
 `api_url` and `api_key` are always required as function parameters. Most
-applications pass them from `OPENBOX_API_URL` and `OPENBOX_API_KEY`.
+applications pass them from `OPENBOX_URL` and `OPENBOX_API_KEY`.
 
 ## Environment Variables
 
 | Variable | Required | Default | Purpose |
 |----------|----------|---------|---------|
-| `OPENBOX_API_URL` | Yes | - | OpenBox Core base URL, passed as `api_url` |
+| `OPENBOX_URL` | Yes | - | OpenBox Core base URL, passed as `api_url` |
 | `OPENBOX_API_KEY` | Yes | - | OpenBox API key, passed as `api_key` |
-| `OPENBOX_WORKLOAD_PRIVATE_KEY` | Yes, for new agents | — | Workload private key printed when you create the agent |
-| `OPENBOX_AGENT_DID`, `OPENBOX_AGENT_PRIVATE_KEY` | Only for agents created before workload identity | — | DID and base64 Ed25519 seed of a DID agent |
+| `OPENBOX_AGENT_DID` | Agents created before workload identity | - | DID assigned to this OpenBox agent |
+| `OPENBOX_AGENT_PRIVATE_KEY` | Agents created before workload identity | - | Base64 raw Ed25519 seed returned during identity provision or rotation |
 | `OPENBOX_DEBUG` | No | `false` | Enable verbose SDK logging |
-
 
 ## Middleware Parameters
 
@@ -59,13 +62,22 @@ Agent API key issued by OpenBox. Load it from the environment in production:
 api_key=os.environ["OPENBOX_API_KEY"]
 ```
 
-### Workload private key
+### agent_did and agent_private_key
 
-There is no parameter for the workload private key. The SDK reads `OPENBOX_LANGCHAIN_WORKLOAD_PRIVATE_KEY`, then `OPENBOX_WORKLOAD_PRIVATE_KEY`, from the environment. This needs the base SDK 1.3.0 or later.
+Agent identity used to sign governance requests. These values default to
+`OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
 
-#### Agents created before workload identity
+```python
+middleware = create_openbox_langchain_middleware(
+    api_url=os.environ["OPENBOX_URL"],
+    api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
+)
+```
 
-These agents use `agent_did` and `agent_private_key`, which default to `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`. Provide both values together; passing only one fails during SDK configuration.
+Provide both values together. Passing only one of them fails during SDK
+configuration.
 
 ### agent_name
 
@@ -175,8 +187,10 @@ from sqlalchemy import create_engine
 engine = create_engine(os.environ["DATABASE_URL"])
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
+    api_url=os.environ["OPENBOX_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     sqlalchemy_engine=engine,
 )
 ```
@@ -191,8 +205,10 @@ from openbox_langchain import create_openbox_langchain_middleware
 from sqlalchemy import create_engine
 
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
+    api_url=os.environ["OPENBOX_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     agent_name="SupportAgent",
     on_api_error="fail_closed",
     governance_timeout=45.0,

@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: "Fix common LangChain SDK issues: missing sessions, identity configuration, governance blocks, approval behavior, and telemetry gaps."
+description: "Fix common LangChain SDK issues: missing sessions, DID configuration, governance blocks, approval behavior, and telemetry gaps."
 llms_description: Common issues and fixes for the LangChain SDK
 sidebar_position: 8
 tags:
@@ -19,13 +19,13 @@ Use this page to diagnose the most common LangChain SDK integration issues.
 Check that the required values are present before creating the middleware:
 
 ```bash
-[ -n "$OPENBOX_API_URL" ] && echo "OPENBOX_API_URL is set" || echo "OPENBOX_API_URL is NOT set"
+[ -n "$OPENBOX_URL" ] && echo "OPENBOX_URL is set" || echo "OPENBOX_URL is NOT set"
 [ -n "$OPENBOX_API_KEY" ] && echo "OPENBOX_API_KEY is set" || echo "OPENBOX_API_KEY is NOT set"
 ```
 
 Then verify:
 
-1. `OPENBOX_API_URL` is passed as `api_url`
+1. `OPENBOX_URL` is passed as `api_url`
 2. `OPENBOX_API_KEY` is passed as `api_key`
 3. `.env` is loaded before `create_openbox_langchain_middleware()` if you use `python-dotenv`
 4. `validate=True` is enabled in production so bad credentials fail during startup
@@ -34,26 +34,30 @@ If you get `OpenBoxInsecureURLError`, use HTTPS for non-localhost OpenBox URLs:
 
 ```bash
 # Wrong
-OPENBOX_API_URL=http://core.openbox.ai
+OPENBOX_URL=http://core.openbox.ai
 
 # Correct
-OPENBOX_API_URL=https://core.openbox.ai
+OPENBOX_URL=https://core.openbox.ai
 ```
 
-## Identity Configuration Fails
+## DID Configuration Fails
 
-New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ```bash
-OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
+OPENBOX_AGENT_DID=did:aip:your_agent_did
+OPENBOX_AGENT_PRIVATE_KEY=your_agent_private_key
 ```
 
 Common causes:
 
-1. `OPENBOX_WORKLOAD_PRIVATE_KEY` is missing
-2. The key belongs to a different OpenBox agent than the API key
-3. The identity was recreated in OpenBox but the runtime still uses the old key
-4. Agents created before workload identity: only one of `OPENBOX_AGENT_DID` or `OPENBOX_AGENT_PRIVATE_KEY` is set
+1. Only one of `OPENBOX_AGENT_DID` or `OPENBOX_AGENT_PRIVATE_KEY` is set
+2. The DID/private key belongs to a different OpenBox agent than the API key
+3. The key has been rotated in OpenBox but the runtime still uses the old value
+4. Signing is required in OpenBox but the runtime is configured as if signing is disabled
+
+If **Require signed requests** is off for the agent in OpenBox, you can omit both
+identity values.
 
 ## No Sessions In The Dashboard
 
@@ -63,7 +67,7 @@ If your agent runs but no sessions appear:
 2. Confirm the returned middleware is passed to `create_agent(..., middleware=[middleware])`
 3. Verify the API key belongs to the same agent you are viewing in OpenBox
 4. Run a full agent invocation, not only module import or agent construction
-5. Check network access from the runtime to `OPENBOX_API_URL`
+5. Check network access from the runtime to `OPENBOX_URL`
 
 ## Tool Calls Do Not Show The Expected Type
 
@@ -71,8 +75,10 @@ Tool type is optional and comes from `tool_type_map`.
 
 ```python
 middleware = create_openbox_langchain_middleware(
-    api_url=os.environ["OPENBOX_API_URL"],
+    api_url=os.environ["OPENBOX_URL"],
     api_key=os.environ["OPENBOX_API_KEY"],
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     tool_type_map={
         "search_web": "http",
         "lookup_customer": "database",

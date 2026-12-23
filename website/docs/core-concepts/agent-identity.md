@@ -23,7 +23,7 @@ Every new agent uses **workload identity**. It is the default and the only choic
 |------|--------------|
 | **Create** | In **Agents → Add Agent**, choose **New Agent Identity**. Your browser generates an RSA key pair; OpenBox registers only the public half |
 | **Save** | The **private key is shown once** after registration and cannot be recovered. It is printed with the API key as three environment variables |
-| **Runtime** | The SDK uses the private key to exchange a signed assertion for a short-lived token (RS256, lifetime of 6 minutes or less), then sends it on every governance call in the `X-OpenBox-Workload-Token` header alongside the API key |
+| **Runtime** | The SDK uses the private key to exchange a signed assertion for a short-lived token, then sends it on every governance call in the `X-OpenBox-Workload-Token` header alongside the API key |
 | **Verify** | OpenBox checks the token against the agent's registered identity before evaluating anything. A missing or mismatched token is rejected with `401` |
 
 The three variables the dashboard prints:
@@ -34,7 +34,7 @@ OPENBOX_API_KEY=obx_live_...
 OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
 ```
 
-Use the block exactly as the dashboard shows it; the URL is the one for your organization's environment.
+Save these lines in a `.env` file; the key is printed with `\n` escapes that a `.env` loader expands inside double quotes but a shell `export` does not. Do not paste the key into an interactive shell, where it stays in your history. Use the block exactly as the dashboard shows it; the URL is the one for your organization's environment.
 
 ### Linking an existing provider identity
 
@@ -54,7 +54,7 @@ For a DID agent, **Settings → API Access** still offers provisioning a DID, ro
 
 ## Which SDKs support it
 
-The Python and TypeScript base SDKs and the integrations built on them (Temporal, LangChain, LangGraph, Deep Agents, Mastra) read `OPENBOX_WORKLOAD_PRIVATE_KEY`. Integrations that cannot use workload identity yet work only with agents created before it; their pages say so.
+The Python and TypeScript base SDKs, LangGraph and Mastra read `OPENBOX_WORKLOAD_PRIVATE_KEY`. Temporal does not read the environment: pass the key as `workload_private_key=`. Integrations that cannot use workload identity yet (Deep Agents, LangChain, CrewAI, CopilotKit, n8n, OpenRouter) work only with agents created before it; their pages say so.
 
 ## Your responsibilities
 

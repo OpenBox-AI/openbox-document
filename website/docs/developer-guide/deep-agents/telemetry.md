@@ -1,6 +1,6 @@
 ---
 title: Telemetry
-description: "OpenTelemetry capture behavior for the OpenBox Deep Agents SDK: model calls, tools, HTTP, file I/O, database operations, and authenticated requests."
+description: "OpenTelemetry capture behavior for the OpenBox Deep Agents SDK: model calls, tools, HTTP, file I/O, database operations, and DID-signed requests."
 llms_description: DeepAgents SDK telemetry and instrumentation behavior
 sidebar_position: 7
 tags:
@@ -25,17 +25,21 @@ The DeepAgents SDK uses the OpenBox LangGraph telemetry layer and adds DeepAgent
 | File spans | OpenTelemetry file instrumentation | Enabled by the DeepAgents middleware because DeepAgents commonly reads/writes workspace files |
 | Database spans | Database instrumentation | Pass `sqlalchemy_engine` for SQLAlchemy engines created before middleware initialization |
 
-## Authenticated Telemetry
+## DID-Signed Telemetry
 
-Governance and telemetry requests authenticate with the agent's workload identity (or, for agents created before it, are signed with the agent DID).
+When **Require signed requests** is on for the registered OpenBox agent, governance and telemetry requests are signed with the agent DID identity.
 
 ```python
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
+    agent_did=os.getenv("OPENBOX_AGENT_DID"),
+    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
 )
 ```
+
+If signing is disabled for the agent, omit both DID values.
 
 ## HTTP Telemetry
 
@@ -65,8 +69,10 @@ from sqlalchemy import create_engine
 engine = create_engine(os.getenv("DATABASE_URL"))
 
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
+    agent_did=os.getenv("OPENBOX_AGENT_DID"),
+    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
     sqlalchemy_engine=engine,
 )
@@ -78,7 +84,7 @@ Tool classification makes policy and dashboard filtering easier:
 
 ```python
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
     agent_name="ResearchBot",
     known_subagents=["researcher", "writer", "general-purpose"],
@@ -98,7 +104,7 @@ You can reduce event volume with lifecycle flags:
 
 ```python
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
     agent_name="ResearchBot",
     send_llm_start_event=False,
@@ -116,4 +122,4 @@ Use these flags carefully. Disabling LLM events also removes prompt and model-ca
 | Tool health empty | Agent did not execute tools | Run a prompt that calls at least one tool |
 | Database spans missing | Engine created before instrumentation | Pass `sqlalchemy_engine` |
 | Subagent name missing | `task` call did not include `subagent_type` | Configure subagents normally and include `"general-purpose"` as fallback |
-| 401 on telemetry requests | Workload key mismatch or recreated identity | Verify the API key and `OPENBOX_WORKLOAD_PRIVATE_KEY` belong to the same registered agent (older agents: DID and private key) |
+| 401 on telemetry requests | DID/key mismatch or rotated private key | Verify API key, DID, and private key belong to the same registered agent |

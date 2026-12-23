@@ -55,6 +55,8 @@ Tier changes are pushed to the dashboard in real time. Both directions are symme
 The platform adds `trust_tier` (and `risk_tier`, an alias with the same value) and `trust_score` to the top level of the policy input, when available. The activity name is `input.activity_type`.
 
 ```rego
+package openbox
+
 default result = {"decision": "ALLOW", "reason": null}
 
 # Untrusted agents (tier 0) are blocked.

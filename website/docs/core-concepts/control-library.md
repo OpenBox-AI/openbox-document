@@ -36,7 +36,7 @@ On and off belong to the **attachment**, not the control. The same control can b
 
 | Kind | Order | Effect |
 |------|-------|--------|
-| Policies | Priority | Set by reordering the list |
+| Policies | Priority (higher first) | Set by reordering the list |
 | Behavioral rules | Priority (higher first) | Set by reordering the list |
 | Guardrails | Position within the processing stage (Pre or Post) | Lower runs first |
 
@@ -63,7 +63,7 @@ Each control shows how many roles, direct agents, and distinct agents currently 
 
 ## Organizations not yet moved to the Control Library
 
-Each organization moves to the Control Library in stages. Until yours has moved, per-agent configuration under **Agent → Authorize** keeps working and the **Control Library** page reports that it is not enabled. After the move, the per-agent configuration endpoints return `410 Gone` and you attach controls from the library instead.
+Each organization moves to the Control Library in stages. Until yours has moved, per-agent configuration under **Agent → Authorize** keeps working and the **Control Library** navigation item is hidden (opening the page directly reports that it is not enabled). After the move, the per-agent configuration endpoints return `410 Gone` and you attach controls from the library instead.
 
 ## Next Steps
 

@@ -34,8 +34,10 @@ from langchain.chat_models import init_chat_model
 from openbox_deepagent import create_openbox_middleware
 
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
+    agent_did=os.getenv("OPENBOX_AGENT_DID"),
+    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
     known_subagents=["researcher", "writer", "general-purpose"],
     tool_type_map={"search_web": "http"},
@@ -52,7 +54,7 @@ agent = create_deep_agent(
 )
 ```
 
-Set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent).
+If **Require signed requests** is on for the registered OpenBox agent, provide both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`. If signing is disabled, omit both DID values.
 
 ## What OpenBox Captures
 

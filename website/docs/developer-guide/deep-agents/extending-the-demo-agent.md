@@ -82,6 +82,8 @@ If you want category-level governance policies, add it to `tool_type_map`:
 ```python
 openbox_middleware = create_openbox_middleware(
     # ...
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     tool_type_map={
         "web_search": "http",
         "fetch_page": "http",  # Added — same policy as web_search
@@ -146,6 +148,8 @@ known_subagents = [s["name"] for s in subagent_defs] + ["general-purpose"]
 
 openbox_middleware = create_openbox_middleware(
     # ...
+    agent_did=os.environ["OPENBOX_AGENT_DID"],
+    agent_private_key=os.environ["OPENBOX_AGENT_PRIVATE_KEY"],
     known_subagents=known_subagents,  # Includes your new subagent
 )
 ```

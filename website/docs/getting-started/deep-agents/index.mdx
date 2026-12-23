@@ -1,6 +1,6 @@
 ---
 title: Getting Started with Deep Agents
-description: "Add OpenBox governance to DeepAgents workflows: workload identity, policy enforcement, approvals, telemetry, and built-in tool classification."
+description: "Add OpenBox governance to DeepAgents workflows: DID identity, policy enforcement, approvals, telemetry, and built-in tool classification."
 llms_description: DeepAgents integration quickstart and setup
 sidebar_position: 4
 tags:
@@ -13,6 +13,10 @@ import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
 # Getting Started with Deep Agents
+
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
 
 :::info Docs
 The OpenBox SDK for [DeepAgents](https://github.com/langchain-ai/deepagents) is open source.
@@ -57,8 +61,10 @@ from openbox_deepagent import create_openbox_middleware  # Added import
 
 # Create OpenBox middleware
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
+    agent_did=os.getenv("OPENBOX_AGENT_DID"),
+    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
     known_subagents=["researcher", "writer", "general-purpose"],
 )
@@ -82,7 +88,7 @@ result = await agent.ainvoke(
 </TabItem>
 </Tabs>
 
-New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ## Choose Your Path
 
@@ -105,7 +111,7 @@ Add the trust layer to your existing agent in 5 minutes. Install the SDK, create
 
 ### [Show me the SDK reference](/developer-guide/deep-agents)
 
-Full developer reference: middleware hooks, workload identity, HITL behavior, telemetry, and all configuration options.
+Full developer reference: middleware hooks, DID identity, HITL behavior, telemetry, and all configuration options.
 
 </div>
 </div>
@@ -134,19 +140,16 @@ pip install "openbox-deepagent-sdk-python[deepagents]"
 
 ### Step 2: Configure Environment Variables
 
-```bash
-export OPENBOX_API_URL=https://core.openbox.ai
-export OPENBOX_API_KEY=obx_live_your_api_key_here
-export OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
-```
+Save the credentials in a `.env` file, as in the block below. Do not paste a private key into an interactive shell, where it is saved in your shell history.
 
-<details>
-<summary>Using an .env file?</summary>
+<details open>
+<summary>The .env file</summary>
 
 ```bash title=".env"
-OPENBOX_API_URL=https://core.openbox.ai
+OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_your_api_key_here
-OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
+OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
+OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
 ```
 
 Install `python-dotenv` and load it before creating middleware:
@@ -191,8 +194,10 @@ from langchain.chat_models import init_chat_model
 from openbox_deepagent import create_openbox_middleware
 
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
+    agent_did=os.getenv("OPENBOX_AGENT_DID"),
+    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     agent_name="ResearchBot",
     known_subagents=["researcher", "writer", "general-purpose"],
 )
@@ -246,7 +251,7 @@ Under the hood, the OpenBox middleware:
 - **Governed every tool call** — evaluated your policies before each tool executed, blocking or flagging as needed
 - **Captured HTTP, database, and file I/O** — automatic telemetry via OpenTelemetry instrumentation; pass `sqlalchemy_engine` for database engines created before middleware initialization
 - **Evaluated governance policies** — every action was checked against your trust rules on the OpenBox platform
-- **Workload identity** — authenticated each governance request as the registered agent
+- **DID-signed governance requests** — used the agent DID identity 
 - **Enforced OpenBox approvals** — if policy returns `require_approval`, the SDK waits for the OpenBox decision; avoid also using DeepAgents `interrupt_on` for the same tool
 
 This runs on every agent invocation automatically.

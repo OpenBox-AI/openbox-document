@@ -95,7 +95,7 @@ These are raised during `create_openbox_middleware()` initialization — not dur
 | Exception | Cause |
 |-----------|-------|
 | `OpenBoxError` | Base class for all SDK configuration errors |
-| `OpenBoxConfigError` | Missing or malformed workload key (older agents: malformed DID or private key, or only one DID value set); import from `openbox_langgraph` or catch `OpenBoxError` |
+| `OpenBoxConfigError` | Malformed DID, malformed private key, or only one DID identity value set; import from `openbox_langgraph` or catch `OpenBoxError` |
 | `OpenBoxAuthError` | Invalid API key or server rejected the credential/identity combination |
 | `OpenBoxNetworkError` | Cannot reach OpenBox Core at startup |
 | `OpenBoxInsecureURLError` | HTTP URL used for a non-localhost address |
@@ -111,20 +111,22 @@ from openbox_langgraph import OpenBoxConfigError
 
 try:
     middleware = create_openbox_middleware(
-        api_url=os.getenv("OPENBOX_API_URL"),
+        api_url=os.getenv("OPENBOX_URL"),
         api_key=os.getenv("OPENBOX_API_KEY"),
+        agent_did=os.getenv("OPENBOX_AGENT_DID"),
+        agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
     )
 except OpenBoxAuthError:
-    logger.error("Invalid OpenBox credentials — check API key and workload private key")
+    logger.error("Invalid OpenBox credentials — check API key, DID, and private key")
     raise
 except OpenBoxConfigError:
-    logger.error("Invalid OpenBox identity configuration")
+    logger.error("Invalid OpenBox DID configuration")
     raise
 except OpenBoxInsecureURLError:
-    logger.error("OPENBOX_API_URL must use HTTPS for non-localhost URLs")
+    logger.error("OPENBOX_URL must use HTTPS for non-localhost URLs")
     raise
 except OpenBoxNetworkError:
-    logger.error("Cannot reach OpenBox Core — check OPENBOX_API_URL and network")
+    logger.error("Cannot reach OpenBox Core — check OPENBOX_URL and network")
     raise
 ```
 

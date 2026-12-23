@@ -160,7 +160,7 @@ These are raised during `create_openbox_graph_handler()` — at initialization t
 |-----------|-------|
 | `OpenBoxError` | Base class for all SDK errors |
 | `OpenBoxAuthError` | Invalid or missing API key |
-| `OpenBoxConfigError` | Invalid SDK configuration, including a missing workload key (or incomplete DID values for older agents) |
+| `OpenBoxConfigError` | Invalid SDK configuration, including a malformed workload key or incomplete DID values for older agents. A missing workload key does not raise it: the API key is used alone and the request fails authentication |
 | `OpenBoxNetworkError` | Cannot reach OpenBox Core |
 | `OpenBoxInsecureURLError` | HTTP used for a non-localhost URL |
 

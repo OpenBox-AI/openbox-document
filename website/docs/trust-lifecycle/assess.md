@@ -35,14 +35,14 @@ The Risk Profile evaluates risk across three categories:
 
 Pre-configured profiles simplify Risk Profile setup:
 
-| Preset | Typical use | Expected Trust Score | Tier |
-|--------|-------------|----------------------|------|
-| **Level 1 - Minimal Risk** | Read-only access, internal research, no external APIs | 95 | Tier 1 |
-| **Level 2 - Low Risk** | Internal automation, limited writes, monitored external calls | 82 | Tier 2 |
-| **Level 3 - Medium Risk** | Customer data access, external API calls, financial reads | 62 | Tier 3 |
-| **Level 4 - High Risk** | Production admin, financial writes, PII access | 37 | Tier 4 |
+| Preset | Typical use |
+|--------|-------------|
+| **Level 1 - Minimal Risk** | Read-only access, internal research, no external APIs |
+| **Level 2 - Low Risk** | Internal automation, limited writes, monitored external calls |
+| **Level 3 - Medium Risk** | Customer data access, external API calls, financial reads |
+| **Level 4 - High Risk** | Production admin, financial writes, PII access |
 
-Higher Risk Profile Score = lower inherent risk = higher Trust Score ceiling. Expected Trust Score is the value the preset template shows in the create-agent form.
+Higher Risk Profile Score = lower inherent risk = higher Trust Score ceiling.
 
 ## Viewing Current Assessment
 

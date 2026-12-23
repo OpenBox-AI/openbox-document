@@ -27,10 +27,9 @@ Create this once under **Settings → Credentials → Add Credential**.
 
 ### Agent DID and Agent Private Key
 
-DID signing is enabled by default for newly registered agents. If signing is
-enabled, set both **Agent DID** and **Agent Private Key** on the credential —
-every request is then signed locally with an Ed25519 signature. If
-the agent has no DID for the agent, leave both fields blank.
+For agents created before workload identity, set both **Agent DID** and
+**Agent Private Key** on the credential. Every request is then signed locally
+with an Ed25519 signature. If the agent has no DID, leave both fields blank.
 
 ## OpenBox: Agent Node Parameters
 

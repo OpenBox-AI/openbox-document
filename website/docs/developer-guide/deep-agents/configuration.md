@@ -17,15 +17,15 @@ Configure the SDK through parameters passed to `create_openbox_middleware()`. In
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `OPENBOX_API_URL` | Recommended | — | OpenBox Core API URL to pass as `api_url` |
+| `OPENBOX_URL` | Recommended | — | OpenBox Core API URL to pass as `api_url` |
 | `OPENBOX_API_KEY` | Recommended | — | API key to pass as `api_key` (`obx_live_*` or `obx_test_*`) |
-| `OPENBOX_WORKLOAD_PRIVATE_KEY` | Yes, for new agents | — | Workload private key printed when you create the agent |
-| `OPENBOX_AGENT_DID`, `OPENBOX_AGENT_PRIVATE_KEY` | Only for agents created before workload identity | — | DID and base64 Ed25519 seed of a DID agent |
+| `OPENBOX_AGENT_DID` | Agents created before workload identity | — | DID assigned to this OpenBox agent; used automatically when `agent_did` is omitted |
+| `OPENBOX_AGENT_PRIVATE_KEY` | Agents created before workload identity | — | Base64 raw Ed25519 seed; used automatically when `agent_private_key` is omitted |
 | `OPENBOX_DEBUG` | No | `false` | Enable verbose SDK logging |
 
 ## Middleware Parameters
 
-`api_url` and `api_key` are required middleware parameters. The workload private key is read from `OPENBOX_WORKLOAD_PRIVATE_KEY`.
+`api_url` and `api_key` are required middleware parameters. `agent_did` and `agent_private_key` are optional parameters because the SDK falls back to `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
 
 ### Connection
 
@@ -46,9 +46,21 @@ Your API key. Always load from environment variables in production:
 api_key=os.getenv("OPENBOX_API_KEY")
 ```
 
-#### Workload private key
+#### agent_did
 
-There is no parameter for the workload private key. The SDK reads `OPENBOX_WORKLOAD_PRIVATE_KEY` from the environment.
+The DID assigned to the registered OpenBox agent. The SDK falls back to `OPENBOX_AGENT_DID` when this parameter is omitted.
+
+```python
+agent_did=os.getenv("OPENBOX_AGENT_DID")
+```
+
+#### agent_private_key
+
+Base64 raw Ed25519 seed returned by OpenBox during identity provision or rotation. The SDK falls back to `OPENBOX_AGENT_PRIVATE_KEY` when this parameter is omitted.
+
+```python
+agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY")
+```
 
 #### agent_name
 
@@ -175,7 +187,7 @@ from sqlalchemy import create_engine
 engine = create_engine("postgresql+psycopg2://user:pass@localhost/mydb")
 
 middleware = create_openbox_middleware(
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
     sqlalchemy_engine=engine,
 )
@@ -184,7 +196,7 @@ middleware = create_openbox_middleware(
 ## Configuration Precedence
 
 1. `api_url` and `api_key` must be passed to `create_openbox_middleware()`.
-2. The workload private key is read from `OPENBOX_WORKLOAD_PRIVATE_KEY`.
+2. `agent_did` and `agent_private_key` use explicit parameters first, then fall back to `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
 3. Optional middleware settings use explicit parameters first, then SDK defaults.
 
 ## Full Configuration Example
@@ -196,11 +208,13 @@ from openbox_deepagent import create_openbox_middleware
 
 middleware = create_openbox_middleware(
     # Required
-    api_url=os.getenv("OPENBOX_API_URL"),
+    api_url=os.getenv("OPENBOX_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
 
     # Agent identity
     agent_name="ResearchBot",
+    agent_did=os.getenv("OPENBOX_AGENT_DID"),
+    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
 
     # Governance behavior
     on_api_error="fail_closed",   # High-security: block on API failure
@@ -236,19 +250,18 @@ middleware = create_openbox_middleware(
 
 ## Important Behavioral Notes
 
-### Agent Identity
+### Agent DID Identity
 
-New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
-Set the workload private key:
+Set both values together:
 
 ```bash title=".env"
-OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
+OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
+OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
 ```
 
-#### Agents created before workload identity
-
-These agents pass `agent_did` and `agent_private_key` (or set the two environment variables) together:
+Rules:
 
 - `OPENBOX_AGENT_DID` must use the `did:aip:<uuid>` format.
 - `OPENBOX_AGENT_PRIVATE_KEY` must be the base64 raw 32-byte Ed25519 seed returned by OpenBox.
@@ -257,13 +270,15 @@ These agents pass `agent_did` and `agent_private_key` (or set the two environmen
 
 The private key is returned only when the agent identity is provisioned or rotated. Store it as a per-agent secret and rotate it from OpenBox if it is exposed.
 
+If **Require signed requests** is off for the agent, omit both DID values and authenticate with `OPENBOX_API_KEY` only.
+
 ### Validation
 
 Startup validation checks:
 
 - API key format
 - OpenBox URL format
-- DID and private key are set together, for agents created before workload identity
+- DID identity pair consistency when DID identity values are present
 - live API key validation unless `validate=False`
 
 Use `validate=False` only for tests, local mocks, or fixture servers.

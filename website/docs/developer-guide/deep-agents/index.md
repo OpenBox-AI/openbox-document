@@ -1,6 +1,6 @@
 ---
 title: Deep Agents SDK (Python)
-description: "Developer reference for governing DeepAgents workflows with OpenBox: workload identity, approvals, tool classification, telemetry, and configuration."
+description: "Developer reference for governing DeepAgents workflows with OpenBox: DID identity, approvals, tool classification, telemetry, and configuration."
 llms_description: DeepAgents Python SDK reference and architecture
 sidebar_position: 1
 tags:
@@ -10,6 +10,10 @@ tags:
 ---
 
 # Deep Agents SDK (Python)
+
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
 
 The `openbox-deepagent-sdk-python` package provides real-time governance and observability for [DeepAgents](https://github.com/langchain-ai/deepagents). It builds on [`openbox-langgraph-sdk-python`](/developer-guide/langgraph) with middleware designed for DeepAgents tool dispatch, subagents, and built-in file tools.
 
@@ -65,8 +69,7 @@ def create_openbox_middleware(
     api_url: str,
     api_key: str,
     agent_name: str | None = None,
-    # workload key: read from OPENBOX_WORKLOAD_PRIVATE_KEY
-    agent_did: str | None = None,  # agents created before workload identity
+    agent_did: str | None = None,
     agent_private_key: str | None = None,
     known_subagents: list[str] | None = None,
     # + governance, instrumentation options
@@ -94,7 +97,7 @@ See **[Configuration](/developer-guide/deep-agents/configuration)** for the full
 
 Governance decisions (`ALLOW`, `BLOCK`, `HALT`, `REQUIRE_APPROVAL`) are evaluated inside `wrap_tool_call`. A `BLOCK` decision raises `GovernanceBlockedError` before the tool runs.
 
-New agents use workload identity: set `OPENBOX_WORKLOAD_PRIVATE_KEY` (printed with the API key when you create the agent) and the SDK reads it from the environment. See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ## What the SDK Captures
 
@@ -144,7 +147,7 @@ flowchart TD
 See **[Configuration](/developer-guide/deep-agents/configuration)** for all options including:
 
 - Environment variables
-- Workload identity (`OPENBOX_WORKLOAD_PRIVATE_KEY`)
+- Agent DID identity (`OPENBOX_AGENT_DID`, `OPENBOX_AGENT_PRIVATE_KEY`)
 - Governance timeout and fail policies (`on_api_error`)
 - Tool type mapping (`tool_type_map`, `skip_tool_types`)
 - Event filtering flags
