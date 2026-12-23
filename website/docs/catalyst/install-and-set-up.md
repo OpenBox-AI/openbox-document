@@ -10,10 +10,6 @@ tags:
 
 # Install and Set Up
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 ## Install
 
 Install the Catalyst package for your operating system. On Windows the installer is a per-machine (all-users) install. Setup also installs the `openbox` CLI at `~/.local/bin/openbox` on macOS.

@@ -10,10 +10,6 @@ tags:
 
 # Decisions
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 When an agent needs you, its request lands in **Decisions** (and in a notification, if you left notifications on).
 
 - **Show:** **Waiting** or **Resolved**. Filter by agent. Requests are grouped by project and session.

@@ -191,7 +191,6 @@ const sidebars = {
     {
       type: 'category',
       label: 'OpenBox Catalyst',
-      className: 'sidebar-item--diff',
       link: {
         type: 'doc',
         id: 'catalyst/index',

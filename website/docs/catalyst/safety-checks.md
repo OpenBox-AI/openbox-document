@@ -10,10 +10,6 @@ tags:
 
 # Safety Checks
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 Built-in checks run on every gated action, before it runs.
 
 | Group | Checks |

@@ -11,10 +11,6 @@ tags:
 
 # Sessions
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 ## The session list
 
 - **Show:** All · Waiting on You · On Track · Released
