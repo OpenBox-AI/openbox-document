@@ -144,6 +144,11 @@ claude-code:
   permalink: /claude-code
   description: Claude Code dev-session governance integration
 
+citadel:
+  label: Citadel
+  permalink: /citadel
+  description: Citadel agent engine governance with the OpenBox Python SDK
+
 codex:
   label: Codex
   permalink: /codex

@@ -77,6 +77,7 @@ const sidebars = {
             'getting-started/deep-agents/wrap-an-existing-agent',
           ],
         },
+        'getting-started/citadel',
         {
           type: 'category',
           label: 'LangChain',
@@ -314,6 +315,7 @@ const sidebars = {
             },
           ],
         },
+        'developer-guide/citadel',
         {
           type: 'category',
           label: 'CrewAI SDK (Python)',

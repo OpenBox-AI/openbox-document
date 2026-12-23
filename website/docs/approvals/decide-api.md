@@ -42,7 +42,17 @@ Only `patch` takes a body:
 |-------|------|
 | `patch.new_input` | Required for `action=patch`. The only key allowed in `patch`. A string, number, array, object, or `null` (booleans are rejected). `null` reuses the original input |
 
-`approve` and `reject` need no body.
+`approve` and `reject` need no body. Any action can carry an optional binding to the request you reviewed:
+
+```json
+{ "expected_approval_expired_at": "2026-12-22T10:15:30.123Z" }
+```
+
+| Field | Rule |
+|-------|------|
+| `expected_approval_expired_at` | Optional. The `approval_expired_at` of the approval as returned by the approvals list. An ISO date-time from 1970 to 9999 with a timezone (`Z` or `±hh:mm`); other values are a 422. When set, the decision applies only while the request still has that expiry (compared to the millisecond). Omit it to decide without this check |
+
+The dashboard always sends it. Send it from your own tooling so a decision made on a stale view cannot decide a reopened request.
 
 ## Outcome
 
@@ -60,6 +70,7 @@ Only `patch` takes a body:
 | 400 | `action=patch` without a `patch` body |
 | 401 / 403 | Not authenticated, or missing `manage:agent_session` |
 | 404 | The agent does not exist or is outside your organization or team |
+| 409 | `APPROVAL_REQUEST_CHANGED`: `expected_approval_expired_at` no longer matches the request. Nothing is written. Reload the approval and decide again |
 | 422 | Invalid `action` or an invalid `patch` shape |
 
 The decision itself does not change the Trust Score; any penalty comes from the rule that triggered the approval, at evaluation time.
@@ -67,6 +78,8 @@ The decision itself does not change the Trust Score; any penalty comes from the 
 :::warning Separation of duties
 Never give `manage:agent_session` to an API key that the governed agent's own runtime can read. Otherwise the agent could approve its own requests.
 :::
+
+A 409 body carries `"code": "APPROVAL_REQUEST_CHANGED"` and the message `The approval request changed since it was loaded. Reload it and decide again.` A mismatch is reported in preference to "already decided or expired", because your view is stale either way.
 
 Responses use the standard `{ "status", "data" }` envelope.
 

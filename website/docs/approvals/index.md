@@ -115,6 +115,16 @@ The same decisions are available over the API; see [Decide an Approval (API)](/a
 - The decision itself does not change the Trust Score; any penalty comes from the triggering rule at evaluation time
 - Event logged in audit trail
 
+### When a Request Changes Under You
+
+Your decision applies to the request you were looking at. The dashboard sends the request's expiry time (`approval_expired_at`) back with **Approve**, **Reject**, and a patch. If the request has changed since you opened it, for example the agent asked again and the request was reopened with a new window, nothing is saved and the page shows **"This request changed since you opened it. Review it again."** with a **Dismiss** button. The queue reloads, so review the current request and decide again.
+
+### Decided Requests Stay Decided
+
+A request that has been decided never reappears as **Pending**, and a decided request is not expired afterwards. Decided requests are listed as **Approved** or **Rejected**, and the status filter and the stats cards count each request once, under its own status.
+
+A human approval also holds when the agent reports the second half of the same operation. For example, an agent file write is reported at start and again at completion. If a person approved the start and the same rule would ask again at completion, the approval stands: no second request, no second notification, and the write is not re-approved. A different rule asking at completion opens a new request you can decide. A rejected or expired request is never reopened.
+
 ### Timeout
 
 If no action is taken:
