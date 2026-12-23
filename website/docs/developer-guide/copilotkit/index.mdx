@@ -12,6 +12,10 @@ tags:
 
 # OpenBox CopilotKit SDK
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 [`@openbox-ai/openbox-copilotkit`](https://www.npmjs.com/package/@openbox-ai/openbox-copilotkit) is the standalone OpenBox SDK for CopilotKit Runtime v2. It attaches at the CopilotKit / AG-UI boundary, so your existing CopilotKit runtime route and agents stay in place while OpenBox records workflow events, tool calls, assistant output, governance verdicts, and optional multi-agent handoff markers.
 
 The SDK is server-only. It targets Node.js and CopilotKit Runtime v2; it does not publish React renderers or the older `openbox-sdk/copilotkit` adapter helpers.

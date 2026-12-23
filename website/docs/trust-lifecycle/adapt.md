@@ -99,13 +99,12 @@ Use **View All Rules** to jump back to Authorize and review the rules that are c
 
 #### Trust Recovery Status
 
-Shows whether the agent is currently under a recovery plan after a demotion.
+Shows how the agent's trust penalties are clearing. Recovery is **session-based, not time-based**: each clean terminal session moves a penalty toward the edge of the rolling window and out of it (see [Trust Scores → Recovery](/core-concepts/trust-scores#recovery)).
 
 Typical indicators include:
 
-- Compliance rate
-- Days since last violation
-- Promotion eligibility progress/checklist
+- The active penalties, each with its component, amount, and impact
+- Sessions until the next penalty clears and until the agent is fully clean
 
 #### Policy Suggestions
 

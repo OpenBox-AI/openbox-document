@@ -21,7 +21,7 @@ Use this guide when you already have a working DeepAgents agent and want to add 
 - A DeepAgents app created with `create_deep_agent()`
 - An OpenBox agent registered with workflow engine **Deep Agents**
 - The agent API key
-- The agent DID and private key, unless **Require signing** is disabled for that agent
+- The agent DID and private key (agents created before workload identity)
 
 ## 1. Install the SDK
 
@@ -48,7 +48,7 @@ OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
 OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
 ```
 
-If **Require signing** is disabled for the agent, omit `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
+If signed requests are not enabled for the agent, omit `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
 
 ## 3. Add Middleware
 

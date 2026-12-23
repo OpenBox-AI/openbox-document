@@ -26,7 +26,7 @@ This is the end-to-end guide for integrating OpenBox with a LangGraph applicatio
 - Python `3.11+`
 - a compiled LangGraph graph
 - an OpenBox account and agent API key
-- an OpenBox agent DID and private key unless **Require signing** is disabled for the agent
+- an OpenBox API key and workload private key (printed when you create the agent)
 
 ## Part 1: Register Your Agent In OpenBox
 
@@ -34,7 +34,7 @@ This is the end-to-end guide for integrating OpenBox with a LangGraph applicatio
 2. Go to **Agents**
 3. Create or open the agent you want to govern
 4. Generate an API key
-5. Copy the generated DID and private key unless **Require signing** is disabled
+5. Copy the API key and workload private key from the credentials dialog
 6. Keep those credentials for your LangGraph runtime
 
 See [Registering Agents](/dashboard/agents/registering-agents) for the full dashboard flow.
@@ -53,15 +53,13 @@ pip install openbox-langgraph-sdk-python
 ## Part 3: Configure Environment
 
 ```bash title=".env"
-OPENBOX_URL=https://core.openbox.ai
+OPENBOX_API_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_your_api_key
 
-# Required by default for newly created agents unless Require signing is disabled.
-OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
-OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_seed
+OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
 ```
 
-`OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` must be configured together. The private key is a per-agent secret returned by OpenBox during identity provision or rotation.
+`OPENBOX_WORKLOAD_PRIVATE_KEY` is a per-agent secret printed once when you create the agent. Agents created before workload identity use `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` together instead.
 
 ## Part 4: Wrap Your Compiled Graph
 
@@ -81,10 +79,9 @@ app = graph.compile()
 
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+    workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     agent_name="CustomerSupportAgent",
 )
 ```
@@ -113,10 +110,9 @@ engine = create_engine(os.getenv("DATABASE_URL"))
 
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+    workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     sqlalchemy_engine=engine,
 )
 ```
@@ -141,7 +137,7 @@ Trigger one real request through your LangGraph service, then check OpenBox for:
 - tool or subagent activities where applicable
 - LLM activity and model/token usage where human prompt content is present
 - HTTP, database, or traced-function telemetry if those surfaces ran
-- successful request authentication when **Require signing** is enabled
+- successful workload-identity authentication
 
 ## What The Integration Captures
 

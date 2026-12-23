@@ -25,7 +25,7 @@ Use this section to update the core identity and organizational assignment of th
 | **Agent Name**  | Editable display name shown throughout the dashboard                        |
 | **Description** | Free-text summary of what the agent does                                    |
 | **Teams**       | Multi-select dropdown to assign the agent to one or more teams              |
-| **Agent DID**   | Read-only [decentralized identifier](/core-concepts/agent-identity) (`did:aip:...`). Click to copy. Empty until identity is provisioned in [API Access](#api-access) |
+| **Agent DID**   | Only for agents created before workload identity: the read-only [decentralized identifier](/core-concepts/agent-identity#agents-created-before-workload-identity) (`did:aip:...`). Click to copy. Workload-identity agents have no DID |
 | **Tags**        | Add freeform tags for filtering and organization                            |
 
 Click **Save Changes** to persist any edits.
@@ -84,17 +84,18 @@ Changing the linked branch affects future lineage attribution only. Existing ses
 Manage how the agent authenticates with OpenBox. Two independent credentials live here:
 
 - The **API key** (`obx_live_*` / `obx_test_*`) — the bearer token used on every request
-- The **agent identity** — a [`did:aip:`](/core-concepts/agent-identity) decentralized identifier and Ed25519 private key used to sign governance requests
+- The **agent identity**. New agents use a [workload identity](/core-concepts/agent-identity) (the method shows as **Provider workload identity**); agents created before it use a `did:aip:` DID with an Ed25519 key
 
-The panel shows the API key status and, once provisioned, the agent's DID and signing-enforcement state.
+The panel shows the API key status and the agent's identity method. The DID, key rotation and signed-request controls below appear only for agents that have a DID.
 
 | Detail              | Description                                              |
 | ------------------- | -------------------------------------------------------- |
 | **Primary API Key** | Masked key value with an **Active** status badge         |
 | **Created**         | Date the key was generated                               |
 | **Last used**       | Timestamp of the most recent API call made with this key |
-| **Agent DID**       | `did:aip:<uuidv5>` once identity is provisioned, otherwise empty |
-| **Require signed requests** | Whether OpenBox rejects governance requests for this agent that aren't AIP-signed |
+| **Identity method** | **Provider workload identity** for new agents, or **OpenBox DID** for older agents |
+| **Agent DID**       | `did:aip:<uuidv5>` for DID agents only |
+| **Signed requests** | DID agents only: whether OpenBox rejects governance requests that aren't signed |
 
 ### Rotate Key
 
@@ -110,7 +111,7 @@ Click **Revoke Key** to permanently revoke the API key. This is a destructive ac
 
 ### Provision DID
 
-Visible only when the agent has no identity yet (typically pre-AIP agents).
+For agents created before workload identity. Visible only when such an agent has no DID yet. New agents never need it.
 
 ![Provision DID](/img/agents/settings-api-access-provision.webp)
 
@@ -118,21 +119,21 @@ Click **Provision DID** to generate a new Ed25519 keypair and assign the agent a
 
 ![Save Your Agent Credentials dialog](/img/agents/settings-api-access-credentials-dialog.webp)
 
-[Require signed requests](#require-signed-requests) is turned **on** in the same step — enforcement begins immediately.
+Provisioning does **not** turn on [signed requests](#signed-requests): the agent keeps working on its API key alone until you enable them.
 
 :::warning
-The private key is shown **once** in this dialog and is not stored by OpenBox. Copy it (or the env-var block) before clicking **I've Saved the Credentials**. If you lose it, use [Rotate Private Key](#rotate-private-key).
+The private key is shown **once** in this dialog and is not stored by OpenBox. Copy it (or the env-var block) before clicking **I've Saved the Credentials**. If you lose it, use [Rotate DID Key](#rotate-did-key).
 :::
 
 :::warning
-Enforcement starts the instant provisioning completes. If your agent is taking live traffic, deploy it with the new private key **before** clicking Provision DID, or any in-flight unsigned request will be rejected. For a soft cutover, untick **Require signed requests** straight after provisioning, deploy the key, then tick it again.
+Deploy the new private key to the agent before you click **Enable Signed Requests**. Once enabled, requests that are not correctly signed fail.
 :::
 
-### Rotate Private Key
+### Rotate DID Key
 
-Visible once identity is provisioned.
+Visible once a DID is provisioned (DID agents only).
 
-Click **Rotate Private Key** to issue a fresh Ed25519 keypair for the agent. The DID, API key, and governance history are unchanged. The new private key is shown once.
+Click **Rotate DID Key** to issue a fresh signing key for the agent. The DID, API key, and governance history are unchanged. The new private key is shown once; the current key keeps working until you commit.
 
 | What changes | What stays the same |
 | --- | --- |
@@ -141,19 +142,18 @@ Click **Rotate Private Key** to issue a fresh Ed25519 keypair for the agent. The
 | | Governance history |
 
 :::warning
-Signatures produced with the old key stop verifying as soon as the rotation completes. Update the agent's environment and redeploy before triggering rotation in production.
+Deploy the new private key to the agent before you commit. Commit becomes available only after the running agent proves it holds the new key; after commit, the old key stops working.
 :::
 
-### Require signed requests
+### Signed requests
 
-A checkbox that appears once the agent has a DID, controlling whether OpenBox rejects unsigned governance requests for it.
+A newly provisioned DID key is not enforced: the identity method shows **Unsigned (legacy)**, the card shows that the key is provisioned but signing is not enforced, and OpenBox accepts requests on the API key alone.
 
-| State | Behaviour |
-| --- | --- |
-| **Checked** (default after provisioning) | OpenBox rejects any governance request for this agent that isn't signed or fails signature verification. |
-| **Unchecked** | Explicit exemption — OpenBox accepts unsigned requests. The DID and signing key stay in place so you can re-enable enforcement without re-provisioning. |
+While signing is not enforced, click **Enable Signed Requests**. The dialog first proves that the running agent already holds the key, then requires every later governance request to carry a valid signature. Until you commit, the agent keeps working on its API key alone. The button disappears once signing is enforced.
 
-Agents without a DID don't show this checkbox; they always accept unsigned requests until you provision identity.
+Signing cannot be switched off once enabled. **Revoke Identity Key** (requires the Manage principal permission) disables the key immediately and returns the agent to API-key-only authentication. It cannot be undone: to sign again, provision a new DID key and enable signed requests again.
+
+Agents without a DID don't show these controls.
 
 See [Agent Identity](/core-concepts/agent-identity) for the concept overview.
 

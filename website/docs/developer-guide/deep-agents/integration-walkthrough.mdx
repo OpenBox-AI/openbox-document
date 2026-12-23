@@ -59,7 +59,7 @@ uv sync
 4. **API Key and Identity Generation**:
    - Click **Generate API Key**
    - Copy and store the key (shown only once)
-   - Copy the agent DID and private key if **Require signing** is enabled
+   - Copy the agent DID and private key (agents created before workload identity)
 5. Configure platform settings:
    - **Initial Risk Assessment** (**[Risk Profile](/trust-lifecycle/assess)**) — select a risk profile (Tier 1-4)
    - **Attestation** (**[Execution Evidence](/administration/attestation-and-cryptographic-proof)**) — select an attestation provider
@@ -90,7 +90,7 @@ GOOGLE_API_KEY=AI...
 TAVILY_API_KEY=tvly-...
 ```
 
-If **Require signing** is disabled for this agent in OpenBox, omit `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
+If signed requests are not enabled for this agent in OpenBox, omit `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
 
 ## Part 4: Run the Demo
 
@@ -125,7 +125,7 @@ When you ran the demo, the OpenBox middleware:
 2. **Governed every tool call** — evaluated governance policies before each tool executed (web search, file writes, image generation)
 3. **Captured subagent dispatches** — the `researcher` subagent's `task` call was treated as a governed tool call with `a2a` classification
 4. **Captured HTTP calls automatically** — OpenTelemetry instrumentation recorded outbound requests to OpenAI, Tavily, and Gemini
-5. **Signed governance requests** — the DID identity tied runtime requests to the registered OpenBox agent when signing is required
+5. **DID-signed governance requests** — the DID identity tied runtime requests to the registered OpenBox agent when signing is required
 6. **Recorded a governance decision for every event** — approved, blocked, or flagged — giving you a complete audit trail
 
 ## How the Integration Works

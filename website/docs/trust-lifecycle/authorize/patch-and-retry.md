@@ -10,10 +10,6 @@ tags:
 
 # Patch & Retry
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 A [BLOCK](/core-concepts/governance-decisions#block) verdict can carry a **patch**: a machine-readable fix for the specific problem that caused the block. When a patch is present, the SDK applies it to the operation and retries automatically, instead of simply failing.
 
 ## How It Works

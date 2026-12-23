@@ -1,46 +1,92 @@
 ---
-title: Claude Code 101
-description: "The Claude Code concepts that matter when adding OpenBox governance to a dev session."
-llms_description: Claude Code concepts for OpenBox integration
+title: What Catalyst Checks
+description: "What does OpenBox Catalyst check in Claude Code and Codex, how do the two tools differ, and who can answer when an action is held?"
+llms_description: "What Catalyst checks in Claude Code and Codex, and who answers holds"
 sidebar_position: 1
 tags:
   - getting-started
   - claude-code
+  - codex
+  - catalyst
 ---
 
-# Claude Code 101
+# What Catalyst Checks
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
+Claude Code and Codex plan, read and edit files, run shell commands, and call MCP tools. Catalyst does not change that. It hooks each tool's own extension points, so the tool asks Catalyst before it acts.
 
-Claude Code is Anthropic's CLI coding agent. You give it a prompt, it plans, reads and edits files, runs shell commands, and calls MCP tools to get the job done, all inside your terminal, in your repository.
+## The Check Order
 
-OpenBox does not change any of that. It observes and governs through Claude Code's own [hooks system](https://docs.claude.com/en/docs/claude-code/hooks), the same extension point Claude Code exposes for any external tool.
+Before an eligible prompt or tool call, Catalyst runs the local checks first, then asks the platform in Organization mode:
 
-## Concepts That Matter
+```mermaid
+flowchart LR
+    A["Prompt or tool call"] --> B["Safety checks"]
+    B --> C["Session goal and rules"]
+    C --> D["Repository and personal rules"]
+    D --> E{"Organization mode?"}
+    E -->|Yes| F["Organization policy verdict"]
+    E -->|No| G["Decision"]
+    F --> G
+```
 
-| Claude Code concept | OpenBox interpretation |
-| --- | --- |
-| Session | A governed dev-session agent run, tracked the same way a runtime agent session is |
-| User prompt | The stated goal for the session, governed and used for downstream [alignment](/trust-lifecycle/verify) the same way a runtime agent's goal signal is |
-| Tool call (file read/write, shell command, MCP tool) | A governed activity, evaluated before it runs (`PreToolUse`) and after it completes (`PostToolUse`) |
-| Hook | The extension point OpenBox uses to intercept events; you configure hooks once in `.claude/settings.json`, not per session |
-| Commit | If the session's changes are committed, OpenBox tags the commit with an `OpenBox-Session` trailer for [lineage](/core-concepts/agent-lineage#shift-left-governance) |
+| Check | What it covers |
+|---|---|
+| [Safety checks](/catalyst/safety-checks) | Secrets and personal data, threats in prompts, tool calls and tool results, the organization block list, and OpenBox self-protection |
+| [Goal and rules](/catalyst/sessions#goal-and-rules) | The objective and constraints of the session, taken from your prompts |
+| [Rules](/catalyst/rules) | Repository and personal rules you wrote in plain language |
+| Organization policy | In Organization mode, a verdict from the OpenBox platform for each gated prompt or tool call |
 
-## What OpenBox Adds
+The answer is allow, warn, ask you, block, or halt the session. In Organization mode the platform verdicts are ALLOW, BLOCK, REQUIRE_APPROVAL, and HALT. A warning lets the action proceed. A denial returns the reason to the agent before the action runs.
 
-- Prompt-time governance on `UserPromptSubmit`: the stated goal is evaluated before the session starts acting on it
-- Pre-execution governance on `PreToolUse`: a file write, shell command, or MCP call can be blocked, constrained, or require approval before it runs
-- Post-execution telemetry on `PostToolUse`: what actually happened is recorded against the pre-execution decision
-- Dashboard replay and lineage, same as any other governed agent
+## Safety Check Modes
 
-## Observe First, Enforce When Ready
+Each safety check is **Off**, **Warn**, or **Block**.
 
-Every hook can run in **observe** mode (record and score, but never block) before you turn on **enforce** mode. See [Wrap an Existing Session](/getting-started/claude-code/wrap-an-existing-session#step-4-observe-then-enforce) for the switch.
+| Preset | Behavior |
+|---|---|
+| **Recommended** (fresh install) | Warns on every check, blocks nothing |
+| **Relaxed** | Turns three noisy checks off |
+| **Lockdown** | Blocks every check |
+
+Personal mode offers Off and Warn only. An organization lock sets a check for you, and its row shows who set it. This replaces the old observe-then-enforce switch: you start at Warn and tighten from there.
+
+## Rules and Probation
+
+A new rule that would block or require approval normally starts in **probation**. It records what it would have held. Review the evidence, then **Arm Rule** to enforce it. You can replay a draft against recorded history first with `openbox rules test`.
+
+## Claude Code and Codex Differences
+
+| | Claude Code | Codex |
+|---|---|---|
+| Where hooks live | Administrator-managed settings | Administrator-owned requirements file |
+| Organization approval | Holds the call until an approver decides, and denies it if nobody answers | Same hold and same denial |
+| Local Ask rule | Claude Code shows its native question | Codex has no ask prompt, so the call is **blocked** with the question as the reason |
+| Tool outcome | Separate success and failure hooks | Hook payloads carry the tool output but no exit code or error flag, so OpenBox cannot tell success from failure |
+| Halt | Stops the session at once and refuses later calls in that run. Start a new session, or resume it: `--resume` starts a fresh run that is checked again | A tool-call halt refuses that call. A prompt halt stops the session. Later gated calls in that session are refused too |
+| Notice on a gated call | Pre-tool warnings and refusals in the transcript | Notices in the terminal or app hook details. A halt appears as a block |
+| API error event | Reported | Not reported |
+| Reply and usage at turn end | Reported | Reported |
+
+Codex hosted tools and `write_stdin` can lack a pre-tool hook. A missing hook, model call, or tool result does not prove that nothing happened, and Catalyst never fabricates a success from silence.
+
+## Who Answers a Hold
+
+| Situation | Who can answer |
+|---|---|
+| Eligible rule, goal, personal-data, or threat denial with **Autonomous judging** on | The acting agent reviews the exact action and may revise, stop, or authorize one exact retry |
+| Autonomous judging off | You answer in the coding chat with the numbered question, for example `Action 1: Allow once` or `Action 1: No` |
+| Explicit exact rule blocks | The agent cannot release them. With Autonomous judging off, you release one only after a separate system confirmation outside chat |
+| Protected-file, self-protection, and organization threat-policy denials | Not releasable by the agent. Stop or change the action |
+| Organization approval | An authorized approver on the platform. You cannot approve your own request from the requesting machine |
+
+Native Claude Code and Codex permissions still apply on top of Catalyst's answer. See [Decisions](/catalyst/decisions).
+
+## Identity
+
+In Organization mode the CLI registers each tool as an agent of your organization and creates its workload credentials itself. You never copy an identifier or key out of the dashboard. If you ever handle a credential, for example to move a registered agent to another machine, keep it out of chat.
 
 ## Next Steps
 
-- [Wrap an Existing Session](/getting-started/claude-code/wrap-an-existing-session)
-- [Claude Code Developer Guide](/developer-guide/claude-code)
-- [Configuration](/developer-guide/claude-code/configuration)
+- [Set up Catalyst](/getting-started/claude-code/wrap-an-existing-session)
+- [Safety checks](/catalyst/safety-checks) and [Rules](/catalyst/rules)
+- [Configuration reference](/developer-guide/claude-code/configuration)

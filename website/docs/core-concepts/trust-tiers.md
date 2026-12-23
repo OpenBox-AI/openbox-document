@@ -1,7 +1,7 @@
 ---
 title: Trust Tiers
-description: "What are trust tiers? Learn the 4-level system from restricted to autonomous and how tier changes affect agent permissions."
-llms_description: Tiered classification of agent trust levels
+description: "What are trust tiers, which score ranges do they cover, and how do I use an agent's tier in my policies?"
+llms_description: Trust tier score ranges and using tiers in policies
 sidebar_position: 2
 tags:
   - trust-scoring
@@ -11,79 +11,21 @@ tags:
 
 # Trust Tiers
 
-Trust Tiers translate the numeric Trust Score (0-100) into trust levels that determine how strictly an agent is controlled. Higher Trust Score = higher tier (lower number) = more autonomy.
+Trust Tiers translate the numeric Trust Score (0-100) into five bands. A tier describes the trust level only. What happens to an agent at a given tier is decided by your organization's [policies](/trust-lifecycle/authorize/policies), which can read the tier.
 
 ## Tier Definitions
 
-| Tier | Trust Score | Label | Description |
-|------|-------------|-------|-------------|
-| **Tier 1** | 90 – 100 | Trusted | Long history of compliance, minimal constraints |
-| **Tier 2** | 75 – 89 | Confident | Generally compliant, standard policies |
-| **Tier 3** | 50 – 74 | Monitor | New agents or recovering, enhanced controls |
-| **Tier 4** | 25 – 49 | Restrict | Pattern of non-compliance, strict governance + HITL |
-| **Untrusted** | 0 – 24 | Decommission | Agent suspended, cannot operate |
+Tier 1 is the highest trust.
 
-## Trust Controls by Tier
+| Tier | Trust Score | In policies |
+|------|-------------|-------------|
+| **Tier 1** | 90 – 100 | `input.trust_tier == 1` |
+| **Tier 2** | 75 – 89 | `input.trust_tier == 2` |
+| **Tier 3** | 50 – 74 | `input.trust_tier == 3` |
+| **Tier 4** | 25 – 49 | `input.trust_tier == 4` |
+| **Untrusted** | 0 – 24 | `input.trust_tier == 0` |
 
-### Tier 1: Trusted
-
-**Characteristics:**
-- Long history of compliant behavior
-- No recent violations
-- High goal alignment
-
-**Trust controls:**
-- Most operations auto-approved
-- Logging only for standard actions
-- HITL only for highest-risk operations
-- Minimal latency impact
-
-**Example agents:** Production assistants with 6+ months of clean history.
-
-### Tier 2: Confident
-
-**Characteristics:**
-- Generally compliant
-- Minor or infrequent violations
-- Good alignment
-
-**Trust controls:**
-- Standard policy enforcement
-- Normal monitoring
-- HITL for medium-risk operations
-- Typical trust overhead
-
-**Example agents:** Most production agents after initial period.
-
-### Tier 3: Monitor
-
-**Characteristics:**
-- New agents (starting tier for most)
-- Recent violations being addressed
-- Inconsistent alignment
-
-**Trust controls:**
-- Enhanced monitoring
-- Stricter policy enforcement
-- HITL for more operation types
-- Trust recovery tracking
-
-**Example agents:** New agents, agents recovering from incidents.
-
-### Tier 4: Restrict
-
-**Characteristics:**
-- Multiple recent violations
-- Pattern of non-compliance
-- Significant goal drift
-
-**Trust controls:**
-- Strict controls on all operations
-- Frequent HITL requirements
-- Rate limiting
-- Elevated logging
-
-**Example agents:** Agents under investigation, after major violations.
+Untrusted is tier `0`, so a check such as `input.trust_tier <= 2` also matches Untrusted agents. Handle it explicitly.
 
 ## Tier Transitions
 
@@ -94,39 +36,43 @@ Agents are immediately downgraded when Trust Score crosses lower bound:
 ```
 Trust Score drops from 76 to 74
 → Immediate downgrade: Tier 2 → Tier 3
-→ Alert generated
-→ Stricter policies applied
+→ The agent's tier in policy input changes to 3
 ```
 
 ### Upgrade (Immediate)
 
-Agents are immediately upgraded when Trust Score crosses upper bound. Tier 1 upgrades additionally require admin approval.
+Agents are immediately upgraded when Trust Score crosses upper bound.
 
 ```
 Trust Score rises from 74 to 76
 → Immediate upgrade: Tier 3 → Tier 2
-→ Notification sent
 ```
 
-Both directions are symmetric — no stabilization periods or cooldowns. Trust recovery is earned through clean sessions pushing penalties out of the rolling window, not granted by idle time.
+Tier changes are pushed to the dashboard in real time. Both directions are symmetric — no stabilization periods or cooldowns. Trust recovery is earned through clean sessions pushing penalties out of the rolling window, not granted by idle time.
 
-## Tier-Based Policy Defaults
+## Using Tiers in Policies
 
-Policies can reference Trust Tier:
+The platform adds `trust_tier` (and `risk_tier`, an alias with the same value) and `trust_score` to the top level of the policy input, when available. The activity name is `input.activity_type`.
 
 ```rego
-# Allow database writes only for Tier 1-2
-allow {
-    input.operation.type == "DATABASE_WRITE"
-    input.agent.trust_tier <= 2
+package openbox
+
+default result = {"decision": "ALLOW", "reason": null}
+
+# Untrusted agents (tier 0) are blocked.
+result := {"decision": "BLOCK", "reason": "Untrusted agent"} if {
+  input.trust_tier == 0
 }
 
-# Require approval for Tier 3+ agents
-require_approval {
-    input.operation.type == "EXTERNAL_API_CALL"
-    input.agent.trust_tier >= 3
+# Tier 3 and Tier 4 agents need approval for this activity.
+# Replace send_payment with your own activity name.
+result := {"decision": "REQUIRE_APPROVAL", "reason": "Tier 3-4 need approval"} if {
+  input.activity_type == "send_payment"
+  input.trust_tier >= 3
 }
 ```
+
+See [Policies](/trust-lifecycle/authorize/policies#policy-input-fields) for every input field.
 
 ## Visual Indicators
 
@@ -141,5 +87,5 @@ require_approval {
 ## Related
 
 - **[Trust Scores](/core-concepts/trust-scores)** - How the 0-100 score is calculated
-- **[Governance Decisions](/core-concepts/governance-decisions)** - What happens at each tier
+- **[Governance Decisions](/core-concepts/governance-decisions)** - The verdicts a policy can return
 - **[Dashboard](/dashboard)** - View organization-wide tier distribution

@@ -1,6 +1,6 @@
 ---
-title: Overview
-description: "Understand the trust lifecycle: The 5-stage process for governing AI agents from identity verification to continuous adaptation."
+title: Sessions
+description: "How do I see an agent's active, completed, failed, and halted sessions, and terminate a running one?"
 llms_description: Sessions and agent behavior overview
 sidebar_position: 1
 tags:
@@ -9,11 +9,11 @@ tags:
   - observability
 ---
 
-# Overview
+# Sessions
 
-The Overview tab is the landing page for an agent. It lists all workflow sessions grouped by status — Active, Completed, Failed, and Halted.
+The Sessions tab lists all of an agent's workflow sessions grouped by status — Active, Completed, Failed, and Halted.
 
-Access via **Agent Detail → Overview** tab.
+Access via **Agent Detail → Sessions** tab. The tab labelled **Overview** is the agent's landing page; see [Monitor](/trust-lifecycle/monitor).
 
 ### Active Sessions
 
@@ -66,7 +66,7 @@ Before confirming, you must acknowledge a checkbox confirming that terminating t
 - **Halt all in-progress operations immediately**
 - **Be logged for audit purposes**
 
-Click **Terminate Session** to proceed, or **Cancel** to return to the Overview page. Once terminated, the session moves to the [Halted Sessions](#halted-sessions) section.
+Click **Terminate Session** to proceed, or **Cancel** to return to the Sessions page. Once terminated, the session moves to the [Halted Sessions](#halted-sessions) section.
 
 ### Next Steps
 

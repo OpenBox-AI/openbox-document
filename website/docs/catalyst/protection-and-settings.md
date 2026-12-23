@@ -10,10 +10,6 @@ tags:
 
 # Protection and Settings
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 ## Protection
 
 | Tab | What it's for |
@@ -34,7 +30,7 @@ Pausing asks for Touch ID or your password (macOS) or a confirmation dialog (Win
 |---|---|
 | **General** | **Account:** mode, organization, **Connect…** / **Sign In…**, **Switch to Personal…** (events stop going to your organization). **Appearance** (System, Light, Dark). **Notifications**. **Default Model** and effort, used for FinOps, Work Receipts and rule checks. **Pause / Resume OpenBox**. **Encrypted backup → Export Backup**, **Restore from backup → Restore Backup**. **Uninstall OpenBox**. |
 | **One tab per agent** | **Sent to OpenBox** (Organization mode): *Send prompts and command text* (secrets are removed first), *Send activity to OpenBox*, *Send token usage*. **Goal & Session Rules:** *Keep the agent on its goal*; *When the agent goes off its goal* (Warn or Block); the goal-check model. **Advanced:** *Show findings in the session*, *Detect secrets*, *Send without delay*, *Apply organization rules*, *Deny if no one answers in* (seconds). |
-| **Safety Checks** | Strictness preset, and per-check Off / Watch Only / Block. See [Safety Checks](./safety-checks.md). |
+| **Safety Checks** | Strictness preset, and per-check Off / Warn / Block. See [Safety Checks](./safety-checks.md). |
 | **Browser Chats** | *Watch Claude and ChatGPT in browsers and desktop apps* routes those chats through a local relay. Turning it on sets the system proxy and trusts the relay's certificate, so it needs your administrator password. |
 | **Privacy** | *Keep detailed records for* 1 Week, 1 Month, 3 Months or 1 Year. **Clear All…** FinOps data (you type CLEAR to confirm). **What Leaves This Mac** shows content or metadata only, per agent. **Saved Evidence**. *Share app analytics*. See [Data and Privacy](./data-and-privacy.md). |
 

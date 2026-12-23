@@ -14,6 +14,14 @@ This page provides definitions of key terms and concepts used throughout the Ope
 
 ---
 
+## Access Grant
+
+An assignment that gives a person or an agent a role or a resource permission, optionally until an end date. Every grant and revocation is recorded in the identity audit log; a direct grant to an agent requires a reason. API keys are the exception: their permissions are set on the key itself.
+
+**Learn more:** [Identity & Access](/administration/identity-and-access#granting-access)
+
+---
+
 ## Activity
 
 A single unit of work inside a [Workflow](#workflow): calling an LLM, querying a database, invoking a tool, or making an HTTP request. Activities are where side effects happen in Temporal.
@@ -26,7 +34,7 @@ A single unit of work inside a [Workflow](#workflow): calling an LLM, querying a
 
 ## Agent DID
 
-The Decentralized Identifier assigned to every OpenBox agent, of the form `did:aip:<uuidv5>`. Derived deterministically from the agent's internal ID using UUIDv5 with the AIP namespace. The same agent always resolves to the same DID, and rotating the signing key does not change it. The DID appears in every signed governance request and on the agent's Settings page.
+The Decentralized Identifier of agents created before workload identity, of the form `did:aip:<uuidv5>`. Derived deterministically from the agent's internal ID using UUIDv5 with the AIP namespace. The same agent always resolves to the same DID, and rotating the signing key does not change it. The DID appears in every signed governance request and on the agent's Settings page.
 
 **Learn more:** [Agent Identity (AIP)](/core-concepts/agent-identity)
 
@@ -130,19 +138,43 @@ A 0–100 runtime compliance metric that starts at 100 for new agents and decrea
 
 ---
 
+## Constraint
+
+A written rule for developer agents, scoped to the organization, a group, or a repository, with a status (`draft`, `active`, `advisory`, `probation`, `disabled`). Not the same as the `CONSTRAIN` verdict.
+
+**Learn more:** [Constraints](/trust-lifecycle/authorize/constraints)
+
+---
+
+## Control Library
+
+The organization-wide list of guardrails, policies, and behavioral rules. Agents and agent roles attach controls from it instead of owning rules.
+
+**Learn more:** [Control Library](/core-concepts/control-library)
+
+---
+
+## Evaluation
+
+One governance check of an operation, billed against a plan's monthly **Evaluations** quota. A check that needs an AI model (such as an AI guardrail) is also counted as an AI check against a separate quota.
+
+**Learn more:** [Billing & Plans](/administration/billing-and-plans#evaluations-and-ai-checks)
+
+---
+
 ## Governance Decision
 
-The outcome produced when OpenBox evaluates an agent operation. There are <mark className="diff-mark">five</mark> possible decisions, listed in precedence order:
+The outcome produced when OpenBox evaluates an agent operation. There are five possible decisions, listed in precedence order:
 
 | Decision | Effect | Impact |
 |----------|--------|--------|
 | **HALT** | Terminates the entire agent session | Significant negative |
 | **BLOCK** | Action rejected, agent continues | Negative |
 | **REQUIRE_APPROVAL** | Operation paused for [HITL](#hitl-human-in-the-loop) review | Neutral (pending) |
-| <mark className="diff-mark">**CONSTRAIN**</mark> | <mark className="diff-mark">Operation proceeds under recorded constraints</mark> | <mark className="diff-mark">Neutral (constrained)</mark> |
+| **CONSTRAIN** | Operation proceeds under recorded constraints | Neutral (constrained) |
 | **ALLOW** | Operation proceeds normally | Positive |
 
-**Precedence:** HALT > BLOCK > REQUIRE_APPROVAL <mark className="diff-mark">> CONSTRAIN</mark> > ALLOW
+**Precedence:** HALT > BLOCK > REQUIRE_APPROVAL > CONSTRAIN > ALLOW
 
 **Learn more:** [Governance Decisions](/core-concepts/governance-decisions)
 
@@ -186,7 +218,7 @@ A workflow pattern where an agent operation is paused pending human approval bef
 |--------|--------|-------------------|
 | **Approve** | Operation proceeds | No change |
 | **Reject** | Operation blocked (reason required) | -2 pts |
-| **Timeout** | Operation blocked after 5 minutes | -1 pt |
+| **Timeout** | Operation blocked when the approval wait passes (the deciding rule's timeout; when a policy decides, the agent's approval wait time) | — |
 
 **Learn more:** [Approvals](/approvals)
 
@@ -205,6 +237,14 @@ A repository, branch, runtime-link, or governance event that changes the lineage
 A cryptographic data structure used to combine individual event hashes into a single session root hash. Uses SHA-256 with sorted-pair hashing to ensure consistent tree construction regardless of processing order. Enables tamper-proof verification of governance events.
 
 **Learn more:** [Attestation & Cryptographic Proof](/administration/attestation-and-cryptographic-proof)
+
+---
+
+## Plan
+
+An organization's subscription level: **Free**, **Growth**, or **Enterprise**. The plan sets the monthly Evaluations, developer seats, and which features (for example AI guardrails) are available.
+
+**Learn more:** [Billing & Plans](/administration/billing-and-plans)
 
 ---
 
@@ -280,9 +320,9 @@ An interactive dashboard view showing the complete execution timeline of an agen
 
 ## Signing Required
 
-A per-agent setting that controls whether OpenBox rejects unsigned governance requests. When **On**, requests that aren't signed by the agent's [AIP](#aip-agent-identity-protocol) identity are rejected; when **Off**, unsigned requests are still accepted. Operators toggle it from [Agent Settings → API Access](/dashboard/agents/agent-settings#require-signed-requests).
+A per-agent setting on agents created before workload identity that controls whether OpenBox rejects unsigned governance requests. New agents use [workload identity](/core-concepts/agent-identity) instead. A newly provisioned DID key is not enforced; once an operator clicks **Enable Signed Requests** in [Agent Settings → API Access](/dashboard/agents/agent-settings#signed-requests), requests that aren't signed by the agent's [AIP](#aip-agent-identity-protocol) identity are rejected.
 
-The toggle becomes available once an agent has a provisioned identity. Agents that predate the Agent Identity Protocol need to be provisioned first before the setting is available.
+**Enable Signed Requests** becomes available once an agent has a provisioned DID key. Signing can then be turned off only by revoking the identity key.
 
 **Learn more:** [Agent Identity (AIP)](/core-concepts/agent-identity)
 
@@ -348,15 +388,7 @@ A 0–100 metric representing an agent's overall trustworthiness, calculated fro
 
 ## Trust Tier
 
-One of five trust levels derived from the [Trust Score](#trust-score) that determines how strictly an agent is governed:
-
-| Tier | Trust Score | Label | Description |
-|------|-------------|-------|-------------|
-| **Tier 1** | 90 – 100 | Trusted | Minimal oversight, most operations auto-approved |
-| **Tier 2** | 75 – 89 | Confident | Standard controls, approval for sensitive operations |
-| **Tier 3** | 50 – 74 | Monitor | Enhanced monitoring, stricter enforcement |
-| **Tier 4** | 25 – 49 | Restrict | Strict controls, frequent HITL, rate limiting |
-| **Untrusted** | 0 – 24 | Decommission | Agent suspended, cannot operate |
+One of five trust levels (Tier 1 to Tier 4, and Untrusted) derived from the [Trust Score](#trust-score) that determines how strictly an agent is governed. Tier 1 is the highest trust.
 
 **Learn more:** [Trust Tiers](/core-concepts/trust-tiers)
 

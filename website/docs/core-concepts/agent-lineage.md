@@ -22,14 +22,14 @@ Lineage is a platform concept. It does not replace SDK telemetry, policy enforce
 
 Use lineage when you need to answer:
 
-- <mark className="diff-mark">Which dev session or coding-agent commit introduced this change?</mark>
+- Which dev session or coding-agent commit introduced this change?
 - Which repository and paths define this agent?
 - Which commits touched the files owned by this agent?
 - Which OpenBox runtime and DID are linked to that code path?
 - Which branch is the runtime associated with?
 - Which policies, guardrails, and behavioral rules were active at a point in time?
 - Which sessions ran after a code or governance change?
-- <mark className="diff-mark">Which deploy shipped that commit to the runtime that's now serving traffic?</mark>
+- Which deploy shipped that commit to the runtime that's now serving traffic?
 
 ## Concept Model
 
@@ -81,9 +81,9 @@ A runtime is a registered OpenBox agent instance. It becomes part of lineage whe
 
 If the linked branch is deleted in the repository, OpenBox keeps the runtime linked but raises a warning so operators can choose a valid branch and continue receiving lifecycle updates.
 
-## <mark className="diff-mark">Shift-Left Governance</mark>
+## Shift-Left Governance
 
-<mark className="diff-mark">When [Claude Code](/getting-started/claude-code) or another governed coding agent is wrapped, lineage extends one hop before a runtime ever starts:</mark>
+When [Claude Code](/getting-started/claude-code) or another governed coding agent is wrapped, lineage extends one hop before a runtime ever starts:
 
 ```
 Dev Session (Claude Code) → Commit (with trailer) → Deploy → Runtime Agent
@@ -91,12 +91,41 @@ Dev Session (Claude Code) → Commit (with trailer) → Deploy → Runtime Agent
 
 | Stage | What OpenBox Records |
 |-------|-----------------------|
-| <mark className="diff-mark">**Dev Session**</mark> | <mark className="diff-mark">The governed coding-agent session that produced a change: its own session ID and governance events, tracked the same way a runtime agent session is, including the same [Merkle-sealed](/administration/attestation-and-cryptographic-proof) session evidence</mark> |
-| <mark className="diff-mark">**Commit Trailer**</mark> | <mark className="diff-mark">OpenBox appends a trailer to commits produced by a governed dev session (for example `OpenBox-Session: ses_...`), linking the commit back to the session that authored it</mark> |
-| <mark className="diff-mark">**Deploy**</mark> | <mark className="diff-mark">A CI action records the deploy event with references to the commit and the dev session that produced it; OpenBox correlates this with the commit's trailer to resolve deploy lineage. Deploy claims can optionally require ownership verification before they're accepted.</mark> |
-| <mark className="diff-mark">**Runtime Agent**</mark> | <mark className="diff-mark">The registered runtime now executing that code, linked via [Runtime Linking](#runtime-linking) as usual</mark> |
+| **Dev Session** | The governed coding-agent session that produced a change: its own session ID and governance events, tracked the same way a runtime agent session is, including the same [Merkle-sealed](/administration/attestation-and-cryptographic-proof) session evidence |
+| **Commit Trailer** | OpenBox appends a trailer to commits produced by a governed dev session (for example `OpenBox-Session: ses_...`), linking the commit back to the session that authored it |
+| **Deploy** | A CI action records the deploy event with references to the commit and the dev session that produced it; OpenBox correlates this with the commit's trailer to resolve deploy lineage. Deploy claims can optionally require ownership verification before they're accepted. |
+| **Runtime Agent** | The registered runtime now executing that code, linked via [Runtime Linking](#runtime-linking) as usual |
 
-<mark className="diff-mark">This is an additional source of Lifecycle Events, not a replacement for path-based commit attribution: a commit carrying an OpenBox session trailer is attributed to the dev session that produced it, in addition to whatever repository agent its changed paths match.</mark>
+This is an additional source of Lifecycle Events, not a replacement for path-based commit attribution: a commit carrying an OpenBox session trailer is attributed to the dev session that produced it, in addition to whatever repository agent its changed paths match.
+
+## Lineage View
+
+The **Lineage** view starts from deploys and works backward to the coding sessions that produced them. It is reached from the deploy feed, from a commit link, or from a session's **Verify** tab.
+
+| Entry point | What you see |
+|-------------|--------------|
+| **Deploy feed** | Recent deploys, each with environment and short commit SHA, repository, verdict, attribution status (`attributed` or `unattributed`), how many sessions are verified out of the total (for example `1/2 verified`), and when it was deployed. Select a row to open its chain. |
+| **Commit chain** | The full chain for one commit. |
+| **Session lineage** | The commits one session authored and the deploys that carried them. If none, the view says the session has not been linked to a deployed commit yet. |
+
+A commit chain shows five hops in order: **Developer → Dev sessions → Commit → Deploy / DID → Production session**. All five always render. A hop that OpenBox cannot evidence is shown as a gap, never hidden; at present the **Production session** hop reads "Not joined yet" because no production runtime link is recorded.
+
+Each hop carries an evidence status:
+
+| Status | Meaning |
+|--------|---------|
+| **Verified** | Backed by evidence OpenBox can check, for example a signed commit attestation |
+| **Inferred** | A claim OpenBox holds but cannot verify, for example one taken from the commit trailer only |
+| **Gap** | No evidence recorded for this hop |
+
+Below the chain the view lists:
+
+- **Evidence per hop**: the status and a one-line detail for each hop.
+- **This chain answers**: three audit questions (how the commit was produced, what tools were involved, who is accountable), answered from session, span, and attestation evidence. Prompt and file content are never shown, only counts, types, and hashes. The accountable party is the owner of the authoring agent; verified developer identity is not modeled yet.
+- **Authoring sessions**: each session with a **Verified** or **Inferred claim** badge, its Merkle root when attested, governance event count, tool-call count, verdict counts, commit attestation (tree SHA and whether it is signed), and a link to [Session Replay](/trust-lifecycle/session-replay).
+- **Deploys**: the environments the commit was deployed to.
+
+The main [Dashboard](/dashboard) can also show lineage posture cards: deploys in the last 30 days, the share of deploys that trace to a signed commit, the share of sessions that reach a deployed commit, and the deploy gate pass rate. A card with no data shows "—", not 0%.
 
 ## Governance Snapshots
 

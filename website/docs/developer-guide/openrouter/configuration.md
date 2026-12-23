@@ -11,6 +11,10 @@ tags:
 
 # Configuration
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 The OpenRouter SDK is configured through options passed to `createOpenBoxGovernance()` or through environment variables.
 
 ## Configuration Precedence
@@ -27,8 +31,8 @@ The OpenRouter SDK is configured through options passed to `createOpenBoxGoverna
 |----------|----------|---------|---------|
 | `OPENBOX_API_KEY` | Yes | - | OpenBox API key |
 | `OPENBOX_API_URL` | No | `https://core.openbox.ai` | OpenBox Core base URL (`OPENBOX_URL` also accepted) |
-| `OPENBOX_AGENT_DID` | Yes, unless disabled | - | DID assigned to this OpenBox agent |
-| `OPENBOX_AGENT_PRIVATE_KEY` | Yes, unless disabled | - | Signing key for OpenBox requests |
+| `OPENBOX_AGENT_DID` | Agents created before workload identity | - | DID assigned to this OpenBox agent |
+| `OPENBOX_AGENT_PRIVATE_KEY` | Agents created before workload identity | - | Signing key for OpenBox requests |
 | `OPENROUTER_API_KEY` | For provenance | - | Reads each call's generation record back from the gateway |
 | `OPENBOX_ATTEST_ROUTING` | No | `true` | Collect and seal routing provenance |
 | `OPENBOX_PREFLIGHT_ROUTING` | No | `true` | State the routing on the call before the request is built |

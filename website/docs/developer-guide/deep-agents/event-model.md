@@ -14,7 +14,7 @@ tags:
 
 OpenBox receives governed DeepAgents middleware boundaries plus operational telemetry from HTTP, file, and configured database instrumentation. Understanding that model is necessary for writing policy, configuring guardrails, and interpreting the dashboard correctly.
 
-<mark className="diff-mark">Governance payloads on activity-boundary events also include a `fallback_used` field indicating whether a fail-safe path was used.</mark>
+Governance payloads on activity-boundary events also include a `fallback_used` field indicating whether a fail-safe path was used.
 
 ## Top-Level Event Types
 

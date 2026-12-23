@@ -87,11 +87,14 @@ TEMPORAL_ADDRESS=localhost:7233
 # OpenBox (use the API key from Part 2)
 OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=your-openbox-api-key
+OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
 OPENBOX_GOVERNANCE_ENABLED=true
 OPENBOX_GOVERNANCE_TIMEOUT=30.0
 OPENBOX_GOVERNANCE_MAX_RETRIES=1
 OPENBOX_GOVERNANCE_POLICY=fail_open
 ```
+
+The demo reads `OPENBOX_URL`. The code samples below pass `openbox_url=` explicitly, so they can read any variable name you choose.
 
 ## Part 4: Run the Demo
 
@@ -198,8 +201,9 @@ async def main():
         activities=[your_activity],
         # Add OpenBox plugin
         plugins=[OpenBoxPlugin(
-            openbox_url=os.getenv("OPENBOX_URL"),
+            openbox_url=os.getenv("OPENBOX_API_URL"),
             openbox_api_key=os.getenv("OPENBOX_API_KEY"),
+            workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
         )],
     )
 
@@ -302,8 +306,9 @@ worker = Worker(
     workflows=[AgentGoalWorkflow, UtilityWorkflow],
     activities=[...],
     plugins=[OpenBoxPlugin(
-        openbox_url=os.getenv("OPENBOX_URL"),
+        openbox_url=os.getenv("OPENBOX_API_URL"),
         openbox_api_key=os.getenv("OPENBOX_API_KEY"),
+        workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
         # Skip these from governance
         skip_workflow_types={"UtilityWorkflow"},
         skip_activity_types={"internal_activity"},
@@ -323,8 +328,9 @@ worker = Worker(
     workflows=[AgentGoalWorkflow],
     activities=[...],
     plugins=[OpenBoxPlugin(
-        openbox_url=os.getenv("OPENBOX_URL"),
+        openbox_url=os.getenv("OPENBOX_API_URL"),
         openbox_api_key=os.getenv("OPENBOX_API_KEY"),
+        workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
         # Optional: Capture database operations
         instrument_databases=True,
         db_libraries={"psycopg2", "redis"},  # Or None for all

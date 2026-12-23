@@ -1,76 +1,56 @@
 ---
-title: Claude Code Hooks
-description: "Developer reference for governing Claude Code dev sessions with OpenBox: hook configuration, event model, and observe/enforce modes."
-llms_description: Claude Code hooks integration reference and architecture
+title: Claude Code and Codex (Catalyst)
+description: "Developer reference for governing Claude Code and Codex with OpenBox Catalyst: how hooks, local checks, and organization verdicts fit together."
+llms_description: "Catalyst reference for Claude Code and Codex governance"
 sidebar_position: 1
 tags:
   - sdk
   - claude-code
-  - hooks
+  - codex
+  - catalyst
 ---
 
-# Claude Code Hooks
+# Claude Code and Codex (Catalyst)
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
+OpenBox Catalyst governs Claude Code and Codex through each tool's own hooks. There is no SDK to install and no hook command to write: `openbox init` installs the hooks, registers the tool as an agent (Organization mode), and verifies them.
+
+:::note Pre-release
+Catalyst ships as pre-release builds on the public [releases page](https://github.com/OpenBox-AI/catalyst/releases). Commands and screens can change between builds.
 :::
-
-The OpenBox Claude Code integration connects a Claude Code session to OpenBox through Claude Code's own hooks system. It handles event capture, telemetry collection, and trust evaluation, with no changes to how you use Claude Code.
 
 | Guide | Description |
 |-------|-------------|
-| **[Configuration](/developer-guide/claude-code/configuration)** | Hook commands, environment variables, and observe vs. enforce modes |
-| **[Integration Walkthrough](/developer-guide/claude-code/integration-walkthrough)** | End-to-end guide for wiring OpenBox into a project |
-| **[Troubleshooting](/developer-guide/claude-code/troubleshooting)** | Diagnose hook, configuration, and UI interpretation issues |
+| **[Configuration](/developer-guide/claude-code/configuration)** | Modes, safety checks, organization locks, hook locations, files, and credentials |
+| **[Integration Walkthrough](/developer-guide/claude-code/integration-walkthrough)** | End-to-end Organization setup for Claude Code and Codex |
+| **[Troubleshooting](/developer-guide/claude-code/troubleshooting)** | Diagnose hooks, sign-in, blocked actions, and recovery |
 
-:::info What the Integration Does
-The integration's job is to **connect Claude Code's hook events to OpenBox** and send them to the platform. All trust logic, policies, and UI management happen on the platform, not in the hook commands.
-:::
+## How It Fits Together
+
+```mermaid
+flowchart LR
+    T["Claude Code or Codex"] -->|hook| E["Catalyst engine on your machine"]
+    E --> L["Local checks: safety, goal, rules"]
+    L -->|Personal| D["Decision"]
+    L -->|Organization| P["OpenBox platform verdict"]
+    P --> D
+    D --> T
+    E --> H["Local history"]
+    P --> R["Dashboard, approvals, audit"]
+```
+
+- The **engine and hooks** live in administrator-owned locations the agent cannot edit, so it cannot switch the checks off.
+- **Local checks** run first, on your machine, including a local model that scores rules and goal alignment. Some features, such as goal extraction and rule compilation, use your configured model provider.
+- In **Organization mode** each gated prompt or tool call also needs a platform verdict. Only a platform HALT latches later calls in the run, and the next run starts with a fresh check.
+- A call whose delivery to the platform fails is denied.
 
 ## Philosophy
 
-- **Zero session changes**: keep using Claude Code exactly as you do today; only `.claude/settings.json` changes
-- **Hook-native**: uses Claude Code's own `UserPromptSubmit`, `PreToolUse`, and `PostToolUse` hooks; no forked CLI, no wrapper process
-- **Observe before enforce**: new integrations default to recording and scoring without blocking anything, until you opt in to enforcement
-
-## Installation
-
-**Package:** `openbox-claude-code`
-**Requires:** Node.js `18+` (run via `npx`, no separate install step required)
-
-```bash
-npx openbox-claude-code --version
-```
-
-## Hook Commands
-
-| Command | Bound to | Purpose |
-|---------|----------|---------|
-| `openbox-claude-code hook user-prompt-submit` | `UserPromptSubmit` | Governs the session's stated goal before the session acts on it |
-| `openbox-claude-code hook pre-tool-use` | `PreToolUse` | Governs a tool call before it runs: file writes, shell commands, MCP calls |
-| `openbox-claude-code hook post-tool-use` | `PostToolUse` | Records the tool call's actual result against the pre-execution decision |
-
-See **[Configuration](/developer-guide/claude-code/configuration)** for environment variables and the full `.claude/settings.json` shape.
-
-## What The Integration Captures
-
-- User prompts, evaluated on `UserPromptSubmit`
-- Tool calls (file read/write, shell command, MCP tool), evaluated on `PreToolUse` and completed on `PostToolUse`
-- Governance decisions per hook invocation: ALLOW, CONSTRAIN, BLOCK, REQUIRE_APPROVAL, or HALT
-- Commits produced during the session, tagged with an `OpenBox-Session` trailer
-
-All captured data is evaluated against your trust policies on the OpenBox platform, same as any other integration.
-
-## Observe And Enforce
-
-| Mode | Behavior |
-|------|----------|
-| **observe** (default) | Every prompt and tool call is recorded and scored. Nothing is ever blocked. |
-| **enforce** | Governance decisions are enforced: a tool call can be blocked, constrained, or paused for approval. |
-
-Mode is set per developer, not just per project; see [Configuration → Observe vs. Enforce](/developer-guide/claude-code/configuration#observe-vs-enforce).
+- **No session changes.** Keep using Claude Code and Codex as you do today.
+- **Warn before block.** A fresh install warns on every safety check and blocks nothing. Rules start in probation.
+- **Local first.** Personal mode keeps governance records off the platform entirely.
+- **Humans own protection.** Commands that weaken oversight (`init`, `config set`, rule and safety changes) run only from your own terminal.
 
 ## Next Steps
 
-1. **[Configuration](/developer-guide/claude-code/configuration)**: Hook commands, environment variables, and mode settings
-2. **[Integration Walkthrough](/developer-guide/claude-code/integration-walkthrough)**: Wire OpenBox into a real project
+- [Set up Catalyst](/getting-started/claude-code/wrap-an-existing-session)
+- [Catalyst app guide](/catalyst)

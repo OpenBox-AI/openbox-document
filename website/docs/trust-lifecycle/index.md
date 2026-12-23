@@ -12,7 +12,7 @@ tags:
 
 The Trust Lifecycle is OpenBox's governance model. It provides a structured approach to establishing, maintaining, and evolving trust in AI agents through 5 phases.
 
-Access each phase via the tabs in **Agent Detail**.
+Access each phase via the tabs in **Agent Detail**. The tab bar reads **Overview**, **Sessions**, **Assess**, **Authorize**, **Verify**, **Adapt**, then Provenance and Lineage (when enabled), **Compliance** (only when compliance mapping is enabled), and **Settings**.
 
 ```mermaid
 flowchart LR
@@ -52,15 +52,7 @@ Trust Score = (Risk Profile Score × 40%) + (Behavioral × 35%) + (Alignment × 
 
 ## Trust Tiers
 
-The Trust Score maps to Trust Tiers that determine governance strictness:
-
-| Tier | Trust Score | Label | Governance Level |
-|------|-------------|-------|------------------|
-| **Tier 1** | 90 – 100 | Trusted | Minimal constraints, high autonomy |
-| **Tier 2** | 75 – 89 | Confident | Standard policies, normal monitoring |
-| **Tier 3** | 50 – 74 | Monitor | Enhanced controls, frequent checks |
-| **Tier 4** | 25 – 49 | Restrict | Strict governance, HITL required |
-| **Untrusted** | 0 – 24 | Decommission | Agent suspended, cannot operate |
+The Trust Score maps to Trust Tiers that determine governance strictness. Tier 1 is the highest trust. See [Trust Tiers](/core-concepts/trust-tiers) for score ranges and what each tier means.
 
 ## Lifecycle Flow
 
@@ -88,7 +80,7 @@ In Agent Detail, click the phase tabs:
 
 - **Assess** - View/edit risk configuration
 - **Authorize** - Manage guardrails, policies, behavioral rules
-- **Monitor** - View sessions, metrics, telemetry
+- **Overview** (Monitor phase) - View metrics and telemetry; **Sessions** lists the agent's sessions
 - **Verify** - Check alignment, view attestations
 - **Adapt** - Review suggestions, handle approvals
 

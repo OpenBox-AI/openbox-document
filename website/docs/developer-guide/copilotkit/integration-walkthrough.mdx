@@ -25,7 +25,7 @@ Need the shorter version? Start with [Add OpenBox to CopilotKit](/getting-starte
 2. Go to **Agents**.
 3. Create or open the agent you want to govern.
 4. Generate an agent runtime key.
-5. Copy the generated DID and private key unless **Require signing** is disabled.
+5. Copy the generated DID and private key (agents created before workload identity).
 
 See [Registering Agents](/dashboard/agents/registering-agents) for the full dashboard flow.
 
@@ -59,7 +59,6 @@ npm install @copilotkit/runtime @ag-ui/client
 OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_or_obx_test_agent_runtime_key
 
-# Required by default for newly created agents unless Require signing is disabled.
 OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
 OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_private_key
 ```

@@ -19,7 +19,7 @@ The platform supports **eight guardrail types**. In API configurations, `guardra
 | Type ID | Guardrail Type | Use when… | Type-specific `params` |
 |---------|----------------|-----------|------------------------|
 | `"1"` | **PII Detection (basic)** | Inputs or outputs may contain personal information such as names, emails, or phone numbers | `entities` |
-| `"2"` | **Content Filtering (NSFW)** | You need to detect and filter NSFW text | `threshold`, `validation_method` |
+| `"2"` | **NSFW Text** | You need to detect and filter NSFW text | `threshold`, `validation_method` |
 | `"3"` | **Toxicity** | You need to detect abusive or hostile language | `threshold`, `validation_method` |
 | `"4"` | **Ban Words (Ban List)** | Specific words or phrases must not appear | `banned_words`, `max_l_dist` |
 | `"5"` | **Regex Match** | Text must satisfy a required pattern or format | `regex`, `match_type` |
@@ -29,7 +29,7 @@ The platform supports **eight guardrail types**. In API configurations, `guardra
 
 The catalog's **PII Protection** template creates type **7**, not basic PII type **1**. The **Secrets Detection** template creates type **6**.
 
-Create guardrails under **Agent → Authorize → Guardrails**. To cover both input and output, create a guardrail for each processing stage; a single guardrail has one stage.
+Create guardrails once in the [Control Library](/core-concepts/control-library) and attach them to agents under **Agent → Authorize → Guardrails**. Organizations not yet moved to the Control Library create them directly on the agent. To cover both input and output, create a guardrail for each processing stage; a single guardrail has one stage.
 
 ## Create Guardrail
 
@@ -152,7 +152,7 @@ The dashboard also stores a `replace_values` array alongside selected entities. 
 </details>
 
 <details>
-<summary>Content Filtering (NSFW, type 2)</summary>
+<summary>NSFW Text (type 2)</summary>
 
 Detect NSFW text in agent inputs or outputs. This detector is not a general check for off-topic content or arbitrary business rules.
 

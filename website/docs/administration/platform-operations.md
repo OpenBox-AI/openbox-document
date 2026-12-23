@@ -11,10 +11,6 @@ tags:
 
 # Platform Operations
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 Platform Operations covers developer-facing plumbing for automating and extending OpenBox itself, distinct from the per-agent credentials and dashboard notification settings documented elsewhere.
 
 ## Webhooks (Event Subscription API)

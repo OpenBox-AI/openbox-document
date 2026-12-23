@@ -1,6 +1,6 @@
 ---
 title: Organization
-description: "Configure your organization settings: Manage billing, teams, SSO, and governance policies in one place for all your AI agents."
+description: "Configure your organization settings: Manage teams, members, SSO, and notification settings in one place for all your AI agents."
 llms_description: Managing your OpenBox organization
 sidebar_position: 8
 tags:
@@ -10,7 +10,7 @@ tags:
 
 # Organization
 
-Manage your organization's teams, members, and settings. Access from the sidebar by clicking **Organization**.
+The Organization page has four tabs: **Settings**, **Audit Log**, **Webhooks**, and **Security** (webhooks, SSO, and MFA appear when your plan includes them). Access it from the sidebar by clicking **Organization**.
 
 ![Organization](/img/Organization.webp)
 
@@ -19,40 +19,17 @@ Manage your organization's teams, members, and settings. Access from the sidebar
 
 Organize agents and members into teams for access control. See [Teams](./teams) for the full reference.
 
-## <mark className="diff-mark">Resource Catalog</mark>
+## People, Roles, and API Keys
 
-<mark className="diff-mark">Declare the business resources (APIs, databases, queues) that the [Agent IAM Gate](/trust-lifecycle/authorize/agent-iam-gate) checks operations against, and grant agent roles on each one. See [Resource Catalog](/dashboard/resource-catalog) for the full reference.</mark>
+Members, roles, access grants, and API keys are managed under **Identity & Access → Directory** and **Access**. See [Identity & Access](/administration/identity-and-access). Declared business resources and agent role grants are in the [Resource Catalog](/dashboard/resource-catalog).
 
-## Members
+## Platform Operations
 
-### Adding Members
+Manage the developer-facing webhooks subscription API, platform management API keys, and feature flags. See [Platform Operations](/administration/platform-operations) for the full reference, including how these differ from an agent's own API key and from the notification integrations below.
 
-1. Go to **Organization → Members**
-2. Click **Create User**
-3. Enter user details and select a role
-4. To assign a team, edit the user after creation and select a team
+## Identity Bridge
 
-:::note
-Team assignment is only available for non-administrator roles (e.g., Developer, Viewer). Organization-level admins have access across all teams.
-:::
-
-## Permissions
-
-Configure what each role can access and modify within the organization. Go to **Organization → Permissions**.
-
-| Role | Permissions |
-|------|-------------|
-| **Admin** | Can manage all teams, agents, policies, organization settings, <mark className="diff-mark">and resource catalog grants across every team</mark> |
-| **Developer** | Can create and manage agents within assigned teams, <mark className="diff-mark">and grant agent roles on resources their team owns.</mark> Cannot modify organization settings |
-| **Viewer** | Can view agents, logs, reports, <mark className="diff-mark">and the resource catalog.</mark> Cannot make any modifications |
-
-## <mark className="diff-mark">Platform Operations</mark>
-
-<mark className="diff-mark">Manage the developer-facing webhooks subscription API, platform management API keys, and feature flags. See [Platform Operations](/administration/platform-operations) for the full reference, including how these differ from an agent's own API key and from the notification integrations below.</mark>
-
-## <mark className="diff-mark">Identity Bridge</mark>
-
-<mark className="diff-mark">Optionally connect an identity provider so trust incidents are emitted as CAEP signals over the Shared Signals Framework. Off by default for every organization; new connections start in **Monitor Mode** and send nothing live until you opt in. See [Identity Bridge](/administration/identity-bridge) for the full reference.</mark>
+Optionally connect an identity provider so trust incidents are emitted as CAEP signals over the Shared Signals Framework. Off by default for every organization; new connections start in **Monitor Mode** and send nothing live until you opt in. See [Identity Bridge](/administration/identity-bridge) for the full reference.
 
 ## Settings
 
@@ -62,13 +39,13 @@ Configure what each role can access and modify within the organization. Go to **
 - Default timezone
 - Notification preferences
 
-### <mark className="diff-mark">Integrations</mark>
+### Integrations
 
 :::info 🆕 Coming soon
 Organization-level notification integrations are in development. This section will be updated with setup steps once available.
 :::
 
-<mark className="diff-mark">Planned outbound notification integrations:</mark>
+Planned outbound notification integrations:
 
 | Integration | Purpose |
 |-------------|---------|
@@ -76,25 +53,15 @@ Organization-level notification integrations are in development. This section wi
 | **PagerDuty** | Critical alerts |
 | **Datadog** | Metrics export |
 | **Splunk** | Log forwarding |
-| <mark className="diff-mark">**Webhooks**</mark> | <mark className="diff-mark">Custom notification destinations</mark> |
+| **Webhooks** | Custom notification destinations |
 
 :::note 🆕
 This "Webhooks" integration sends notifications to a URL you provide; it isn't the same as the developer-facing event-subscription API. See [Platform Operations → Webhooks](/administration/platform-operations#webhooks-event-subscription-api) for that.
 :::
 
-### <mark className="diff-mark">Billing</mark>
+### Billing
 
-:::info 🆕 Coming soon
-Billing & entitlements is staged for release. This section will be updated with real plan and invoice data once it ships.
-:::
-
-Planned:
-
-- Current plan details
-- Usage metrics
-- Invoice history
-- Payment methods
-- Upgrade/downgrade
+Plan, usage, seats, spending cap, and invoices are on the **Billing** page in the sidebar. See [Billing & Plans](/administration/billing-and-plans).
 
 ## Audit Log
 

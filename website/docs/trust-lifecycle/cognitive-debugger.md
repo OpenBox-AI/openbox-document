@@ -11,10 +11,6 @@ tags:
 
 # Cognitive Debugger
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 When a session goes wrong (a HALT, a repeated BLOCK, a drift event), the Cognitive Debugger reconstructs *why* from the session's sealed evidence, and proposes an intervention that leads to a repaired retry.
 
 ## Forensics From Sealed Evidence

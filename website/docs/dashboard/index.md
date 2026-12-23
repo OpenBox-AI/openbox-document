@@ -16,70 +16,49 @@ The Dashboard provides a real-time overview of your organization's AI governance
 
 ## Navigation
 
-The sidebar navigation includes:
+The sidebar navigation includes (items depend on your permissions and plan):
 
 - **Dashboard** - Organization overview (this page)
 - **Agents** - Manage and monitor agents
-- <mark className="diff-mark">**Inventory** - Org-wide registry of agents, models, tools, and integrations, including unregistered callers (Gated)</mark>
 - **Projects** - Repository-to-runtime lineage for governed agents
+- **AI Inventory** - Org-wide registry of agents, models, tools, and integrations, including unregistered callers (Gated)
 - **Approvals** - Human-in-the-loop queue (shows pending count badge)
-- **Organization** - Teams, members, <mark className="diff-mark">resource catalog,</mark> API keys, settings
+- **[Today](/dashboard/today)** - Last 24 hours of safety blocks across developers' coding agents
+- **[Protection](/dashboard/protection)** - Devices, coverage map, safety settings, and block lists
+- **[Identity & Access](/administration/identity-and-access)** - Roles, access grants, and API-key permissions
+- **Organization** - Settings, audit log, webhooks, and security
+- **[Billing](/administration/billing-and-plans)** - Plan, evaluations, seats, and spending cap
 
 ## Hero Stats
 
-The top of the dashboard displays four key performance indicators:
+The top of the dashboard displays four key performance indicators for the last 30 days:
 
 | Metric | Description |
 |--------|-------------|
-| **Total Agents** | Number of registered agents with weekly change |
-| **Active Sessions** | Currently running workflow sessions |
-| **Violations** | Policy violations in the selected time period |
-| **Daily Cost** | Estimated daily token/API usage costs |
+| **Total Agents** | Number of registered agents, with how many were added in the last 30 days |
+| **Active Sessions** | Sessions in the period, with the change against the average |
+| **Violations** | Policy violations in the period, compared with the previous 30 days |
+| **Total Cost** | Estimated token and API cost for the last 30 days, compared with the previous 30 days |
 
-## Agents by Trust Tier
+When lineage data exists, a second row shows deploys in the last 30 days, the share of deploys that trace to a signed commit, the share of sessions that reach a deployed commit, and the deploy gate pass rate. See [Agent Lineage](/core-concepts/agent-lineage#lineage-view).
 
-A donut chart showing the distribution of agents across Trust Tiers:
+## Trust and Enforcement
 
-| Tier | Trust Score | Description |
-|------|-------------|-------------|
-| **Tier 1: Trusted - Green** | 90 – 100 | Highly trusted, minimal constraints |
-| **Tier 2: Confident - Blue** | 75 – 89 | Standard policies, normal monitoring |
-| **Tier 3: Monitor - Orange** | 50 – 74 | Enhanced controls, some HITL required |
-| **Tier 4: Restrict - Red** | 25 – 49 | Strict governance, frequent HITL |
-| **Untrusted: Decommission - Dark Red** | 0 – 24 | Agent suspended, cannot operate |
+The cards below the hero stats are described in [Trust Overview](/dashboard/trust-overview):
 
-Click any tier in the legend to filter the agents list.
+- **Policy Activity** - Allowed, blocked, and halted rates
+- **Governance Feed** - The latest 20 governance events
+- **Trust Score** - Org-wide score, tier distribution, and 7-day change
+- **Violation Density** - BLOCK and HALT events by day and hour
+- **Halted Sessions** - Shown when sessions have halted
 
-## High-Risk Agent Activity
+## Operations Cards
 
-A timeline of recent governance events from Tier 3 and Tier 4 agents:
-
-Each activity shows:
-- **Agent name and icon**
-- **Trust Tier badge** (TIER 3, TIER 4)
-- **Verdict badge** (ALLOWED, <mark className="diff-mark">CONSTRAINED,</mark> BLOCKED, HALTED, APPROVED)
-- **Description** of what triggered the governance event
-- **Timestamp**
-- **Link to approvals** (if pending)
-
-Example events:
-- "Attempted database_delete without prior backup_create" → HALTED
-- "Large transaction ($5,000+) approved by admin" → APPROVED
-
-## Trust Tier Trends
-
-A 30-day line chart showing how your trust tier distribution has changed over time. Use this to identify:
-
-- Improving governance (more agents moving to Tier 1/2)
-- Emerging risks (agents moving to Tier 3/4)
-- Seasonal patterns in agent behavior
-
-### Export Reports
-
-Click **Export Report** to download:
-
-- **CSV** - Raw data for analysis
-- **PDF** - Formatted report for stakeholders
+| Card | What it shows |
+|------|---------------|
+| **Agent Health Matrix** | Per agent over the last 30 days: success rate, P95 latency, invocations, errors, and cost. Select a row to open the agent. |
+| **Agents by Engine** | Donut chart of agents grouped by agent type; agents with no type are listed as **Unknown** |
+| **Invocations**, **Token Usage & Cost**, **Sessions Trend** | 30-day charts |
 
 ## Adding Agents
 

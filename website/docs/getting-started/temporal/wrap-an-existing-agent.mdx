@@ -37,19 +37,15 @@ pip install openbox-temporal-sdk-python
 
 ## Step 2: Configure Environment Variables
 
-Add OpenBox credentials to your environment:
+Save the three lines the dashboard printed in a `.env` file, as in the block below. Do not paste the private key into an interactive shell: it is saved in your shell history, and the dashboard prints it with `\n` escapes that `export` does not expand. To use the shell, save the key to a file and run `export OPENBOX_WORKLOAD_PRIVATE_KEY="$(cat workload-key.pem)"`.
 
-```bash
-export OPENBOX_URL=https://core.openbox.ai
-export OPENBOX_API_KEY=obx_live_your_api_key_here
-```
-
-<details>
-<summary>Using an .env file?</summary>
+<details open>
+<summary>The .env file</summary>
 
 ```bash title=".env"
-OPENBOX_URL=https://core.openbox.ai
+OPENBOX_API_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_your_api_key_here
+OPENBOX_WORKLOAD_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----...-----END PRIVATE KEY-----"
 ```
 
 Install `python-dotenv` and load it in your worker script:
@@ -116,8 +112,9 @@ async def main():
         activities=[your_activity],
         # Add OpenBox plugin
         plugins=[OpenBoxPlugin(
-            openbox_url=os.getenv("OPENBOX_URL"),
+            openbox_url=os.getenv("OPENBOX_API_URL"),
             openbox_api_key=os.getenv("OPENBOX_API_KEY"),
+            workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
         )],
     )
 

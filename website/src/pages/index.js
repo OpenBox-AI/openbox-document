@@ -24,11 +24,6 @@ const IntegrationsLive = [
   {label: 'Temporal', to: '/getting-started/temporal'},
 ];
 
-const IntegrationsSoon = [
-  {label: 'Cursor', to: '/getting-started/cursor'},
-  {label: 'OpenClaw', to: '/getting-started/openclaw'},
-];
-
 const CrewAISnippet = `from crewai import Crew, Process
 from openbox import OpenBoxAgent, OpenBoxTask, create_openbox_engine
 
@@ -441,14 +436,6 @@ export default function Home() {
               {IntegrationsLive.map((item) => (
                 <Link key={item.to} to={item.to} className={styles.integrationPill}>
                   {item.label}
-                </Link>
-              ))}
-              {IntegrationsSoon.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={clsx(styles.integrationPill, styles.integrationPillSoon)}>
-                  {item.label} <span className={styles.integrationSoonTag}>· soon</span>
                 </Link>
               ))}
             </div>

@@ -95,7 +95,7 @@ These are raised during `create_openbox_middleware()` initialization — not dur
 | Exception | Cause |
 |-----------|-------|
 | `OpenBoxError` | Base class for all SDK configuration errors |
-| `OpenBoxConfigError` | Malformed DID, malformed private key, or only one DID signing value set; import from `openbox_langgraph` or catch `OpenBoxError` |
+| `OpenBoxConfigError` | Malformed DID, malformed private key, or only one DID identity value set; import from `openbox_langgraph` or catch `OpenBoxError` |
 | `OpenBoxAuthError` | Invalid API key or server rejected the credential/identity combination |
 | `OpenBoxNetworkError` | Cannot reach OpenBox Core at startup |
 | `OpenBoxInsecureURLError` | HTTP URL used for a non-localhost address |

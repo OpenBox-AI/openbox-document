@@ -11,10 +11,6 @@ tags:
 
 # Trust Incident
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 A trust incident is a governance event significant enough to affect an agent's standing, not just its Trust Score. It's the unit [Adapt](/trust-lifecycle/adapt) uses to build violation patterns and recovery plans, and the unit the [Identity Bridge](/administration/identity-bridge) emits externally when it's connected.
 
 ## What Qualifies

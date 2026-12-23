@@ -10,10 +10,6 @@ tags:
 
 # FinOps
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 What your agents cost, and what they produced.
 
 :::note

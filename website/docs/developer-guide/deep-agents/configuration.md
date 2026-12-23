@@ -19,8 +19,8 @@ Configure the SDK through parameters passed to `create_openbox_middleware()`. In
 |----------|----------|---------|-------------|
 | `OPENBOX_URL` | Recommended | — | OpenBox Core API URL to pass as `api_url` |
 | `OPENBOX_API_KEY` | Recommended | — | API key to pass as `api_key` (`obx_live_*` or `obx_test_*`) |
-| `OPENBOX_AGENT_DID` | Yes, unless disabled | — | DID assigned to this OpenBox agent; used automatically when `agent_did` is omitted |
-| `OPENBOX_AGENT_PRIVATE_KEY` | Yes, unless disabled | — | Base64 raw Ed25519 seed; used automatically when `agent_private_key` is omitted |
+| `OPENBOX_AGENT_DID` | Agents created before workload identity | — | DID assigned to this OpenBox agent; used automatically when `agent_did` is omitted |
+| `OPENBOX_AGENT_PRIVATE_KEY` | Agents created before workload identity | — | Base64 raw Ed25519 seed; used automatically when `agent_private_key` is omitted |
 | `OPENBOX_DEBUG` | No | `false` | Enable verbose SDK logging |
 
 ## Middleware Parameters
@@ -252,7 +252,7 @@ middleware = create_openbox_middleware(
 
 ### Agent DID Identity
 
-Newly created OpenBox agents require cryptographic DID signing by default. When **Require signing** is enabled for the registered agent, the DeepAgents SDK signs validation, governance evaluation, approval, and telemetry requests with the agent's DID identity.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 Set both values together:
 
@@ -270,7 +270,7 @@ Rules:
 
 The private key is returned only when the agent identity is provisioned or rotated. Store it as a per-agent secret and rotate it from OpenBox if it is exposed.
 
-If **Require signing** is disabled for the agent, omit both DID values and authenticate with `OPENBOX_API_KEY` only.
+If signed requests are not enabled for the agent, omit both DID values and authenticate with `OPENBOX_API_KEY` only.
 
 ### Validation
 
@@ -278,7 +278,7 @@ Startup validation checks:
 
 - API key format
 - OpenBox URL format
-- DID identity pair consistency when DID signing values are present
+- DID identity pair consistency when DID identity values are present
 - live API key validation unless `validate=False`
 
 Use `validate=False` only for tests, local mocks, or fixture servers.

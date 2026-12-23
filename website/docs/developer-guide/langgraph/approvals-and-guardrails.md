@@ -69,10 +69,9 @@ Configure the approval polling interval in handler configuration:
 ```python
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+    workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     hitl={"enabled": True, "poll_interval_ms": 5000},
 )
 ```
@@ -90,10 +89,10 @@ Approval is not limited to requested action. `ActivityCompleted` can also return
 | Error                       | Meaning                                                                   |
 | --------------------------- | ------------------------------------------------------------------------- |
 | `GovernanceBlockedError`    | OpenBox returned `block`, or `require_approval` was not eligible for HITL |
-| `GovernanceHaltError`       | OpenBox returned `halt`                                                   |
+| `GovernanceHaltError`       | OpenBox returned `halt`, or an input pre-screen or output-time approval was rejected or expired (approval error in `__cause__`) |
 | `GuardrailsValidationError` | Guardrail validation failed                                               |
-| `ApprovalRejectedError`     | Human reviewer rejected the activity                                      |
-| `ApprovalExpiredError`      | Approval expired before resolution                                        |
+| `ApprovalRejectedError`     | Reviewer rejected a tool call; raised directly, not a `GovernanceHaltError` |
+| `ApprovalExpiredError`      | A tool-call approval expired; raised directly, not a `GovernanceHaltError` |
 
 ## Production Recommendations
 

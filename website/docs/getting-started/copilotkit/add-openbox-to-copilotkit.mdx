@@ -27,7 +27,7 @@ Do not use the older `openbox-sdk/copilotkit` imports for this path. The standal
 - a server-side CopilotKit Runtime v2 route
 - `@copilotkit/runtime` and `@ag-ui/client`
 - Node.js `>=24.10.0`
-- OpenBox Core credentials and, when signing is enabled, OpenBox agent DID identity values
+- OpenBox Core credentials and, for agents created before workload identity, the OpenBox agent DID and private key
 
 ## Step 1: Register And Configure The OpenBox Agent
 
@@ -35,7 +35,7 @@ Before changing CopilotKit code, prepare the OpenBox agent that will receive thi
 
 1. [Register or open an OpenBox agent](/dashboard/agents/registering-agents).
 2. Generate an agent runtime key.
-3. Copy the generated DID and private key unless **Require signing** is disabled.
+3. Copy the generated DID and private key (agents created before workload identity).
 4. Configure OpenBox-side controls in [Authorize](/trust-lifecycle/authorize): [guardrails](/trust-lifecycle/authorize/guardrails), [policies](/trust-lifecycle/authorize/policies), and [behavior rules](/trust-lifecycle/authorize/behaviors).
 
 The CopilotKit SDK sends runtime events to OpenBox. It does not create or store those controls inside CopilotKit.
@@ -60,7 +60,6 @@ npm install @copilotkit/runtime @ag-ui/client
 OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_or_obx_test_agent_runtime_key
 
-# Required when the OpenBox agent has signing enabled.
 OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
 OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_private_key
 ```

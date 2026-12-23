@@ -10,10 +10,6 @@ tags:
 
 # Find Your Way Around
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 ## The sidebar
 
 The sidebar has three groups. Each section has a shortcut, ⌘1–⌘7.

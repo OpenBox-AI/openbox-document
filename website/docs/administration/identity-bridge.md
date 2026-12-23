@@ -10,10 +10,6 @@ tags:
 
 # Identity Bridge
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 The Identity Bridge is off by default for every organization. If you haven't connected an identity provider, this changes nothing about how OpenBox governs your agents: nothing is sent anywhere.
 
 ## Two Layers of Response

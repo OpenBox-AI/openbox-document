@@ -10,10 +10,6 @@ tags:
 
 # Install and Set Up
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 ## Install
 
 Install the Catalyst package for your operating system. On Windows the installer is a per-machine (all-users) install. Setup also installs the `openbox` CLI at `~/.local/bin/openbox` on macOS.
@@ -59,9 +55,9 @@ Open **Protection → Agents**, choose **Verify Protection** on an agent, then e
 - **Start Bundled Session**: Catalyst opens a test session with its own copy of the tool, or
 - **Use Existing App**: you open the tool yourself.
 
-When Catalyst sees a fresh hook event it shows **Protection verified**. Choose **View Sessions**. If it times out, choose **Try Again** (Muse also offers **Reopen Test Session**), and check **Protection → Diagnostics**.
+When Catalyst sees a fresh hook event it shows **Protection verified**. Choose **View Sessions**. If it times out, choose **Try Again**, and check **Protection → Diagnostics**.
 
-Then carry on coding in Claude Code, Codex or Muse Code as usual.
+Then carry on coding in Claude Code or Codex as usual.
 
 ## Replay the walkthrough
 

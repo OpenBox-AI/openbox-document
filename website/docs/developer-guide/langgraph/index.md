@@ -56,7 +56,8 @@ def create_openbox_graph_handler(
     *,
     api_url: str,
     api_key: str,
-    agent_did: str | None = None,
+    workload_private_key: str | None = None,
+    agent_did: str | None = None,  # agents created before workload identity
     agent_private_key: str | None = None,
     agent_name: str | None = None,
     # + governance, instrumentation, and handler options
@@ -65,7 +66,7 @@ def create_openbox_graph_handler(
 
 Returns an `OpenBoxLangGraphHandler` that wraps your compiled graph with OpenBox interceptors, telemetry, and governance configured. The handler exposes the same `ainvoke`, `invoke`, and `astream` interface as the underlying graph.
 
-Newly created OpenBox agents require DID signing by default. Configure `agent_did` and `agent_private_key` together unless **Require signing** is disabled for the registered agent, and store the private key as a per-agent secret.
+New agents use workload identity: pass `workload_private_key` (or set `OPENBOX_WORKLOAD_PRIVATE_KEY`, printed with the API key when you create the agent). See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
 
 See **[Configuration](/developer-guide/langgraph/configuration)** for the full parameter list.
 
@@ -166,10 +167,9 @@ The handler exposes `astream_governed()` for token-by-token streaming with gover
 ```python
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+    workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     agent_name="MyAgent",
 )
 

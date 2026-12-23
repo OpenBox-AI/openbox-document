@@ -32,8 +32,7 @@ If you only need the shortest setup path, start with
   node installs allowed)
 - An existing (or new) AI Agent node connected to a Chat Model sub-node
 - An OpenBox agent registration with an API key
-- The OpenBox agent DID and private key unless **Require signing** is
-  disabled
+- For agents created before workload identity, the OpenBox agent DID and private key
 
 ## Part 1: Register Your Agent In OpenBox
 
@@ -41,7 +40,7 @@ If you only need the shortest setup path, start with
 2. Navigate to **Agents**
 3. Create or open the agent you want to govern
 4. Generate an API key
-5. Copy the generated DID and private key unless **Require signing** is disabled
+5. Copy the DID and private key (agents created before workload identity)
 6. Keep the credentials in your n8n credential store
 
 ## Part 2: Install The Node
@@ -127,7 +126,7 @@ Run one real request through the governed agent, then check OpenBox for:
 - tool call activities with started and completed events, if tools executed
 - HTTP and database telemetry captured during the run
 - governance decisions for allowed, blocked, halted, or approval-required operations
-- signed request authentication when **Require signing** is enabled
+- signed request authentication, for agents with a DID
 
 Open the [OpenBox Dashboard](https://platform.openbox.ai), navigate to
 **Agents**, open the agent, and inspect the latest run.

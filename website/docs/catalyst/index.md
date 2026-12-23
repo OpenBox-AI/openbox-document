@@ -1,7 +1,7 @@
 ---
 title: OpenBox Catalyst
 description: "OpenBox Catalyst is a desktop app that shows every coding-agent session, asks you when an agent needs a decision, blocks risky actions before they run, and estimates what each task cost."
-llms_description: "Desktop app governing Claude Code, Codex and Muse Code"
+llms_description: "Desktop app governing Claude Code and Codex"
 sidebar_position: 1
 tags:
   - catalyst
@@ -9,10 +9,6 @@ tags:
 ---
 
 # OpenBox Catalyst
-
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
 
 Your coding agents never stop. OpenBox Catalyst shows you what they did, lets you decide when they need you, blocks risky actions before they land, and tells you what each task cost.
 
@@ -22,10 +18,10 @@ Your coding agents never stop. OpenBox Catalyst shows you what they did, lets yo
 |---|---|
 | **See** | Every coding-agent session in one place, with a timeline of every prompt, tool call, model call and file change. |
 | **Control** | A goal and rules for each session, taken from your prompts. When an agent drifts off its goal or breaks a rule, you decide in one click. |
-| **Protect** | Built-in safety checks for dangerous commands, leaked secrets, sensitive files, malicious packages and agent misbehaviour. They run before the action does. |
+| **Protect** | Built-in safety checks for leaked secrets and personal data, threats in prompts, tool calls and tool results, your organization's block list, and tampering with OpenBox itself. They run before the action does. |
 | **Measure** | Estimated cost and tokens per task, what each task produced (commits, lines changed), and how efficient it was. |
 
-**Works with:** Claude Code, Codex and Muse Code.
+**Works with:** Claude Code and Codex.
 
 **Runs on:** macOS 13 or later, and Windows (per-machine install). On Linux there is no desktop app; use the [`openbox` CLI](./cli.md).
 
@@ -59,11 +55,10 @@ Everything else, such as model calls, token usage and tool output, is recorded i
 
 The hooks are written to each tool's **administrator-managed settings file**. The agent itself can't change that file, so it can't switch the checks off. That is why setup asks once for your administrator password.
 
-| Tool | macOS | Windows |
-|---|---|---|
-| Claude Code | `/Library/Application Support/ClaudeCode/managed-settings.json` | `Program Files\ClaudeCode\managed-settings.json` |
-| Codex | `/etc/codex/requirements.toml` | `ProgramData\OpenAI\Codex\requirements.toml` |
-| Muse Code | your user settings (Muse has no admin location on macOS) | `Program Files\muse\hooks.json` |
+| Tool | macOS | Linux | Windows |
+|---|---|---|---|
+| Claude Code | `/Library/Application Support/ClaudeCode/managed-settings.json` | `/etc/claude-code/managed-settings.json` | `Program Files\ClaudeCode\managed-settings.json` |
+| Codex | `/etc/codex/requirements.toml` | `/etc/codex/requirements.toml` | `ProgramData\OpenAI\Codex\requirements.toml` |
 
 Checks keep running when the app window is closed. The desktop app is a window onto your history, not the thing doing the checking.
 

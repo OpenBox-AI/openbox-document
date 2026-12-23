@@ -12,7 +12,7 @@ tags:
 
 Policies are stateless permission checks written in [OPA](https://www.openpolicyagent.org/) Rego. Each policy evaluates a single input document at runtime and returns a governance decision. Policies evaluate each operation independently: they don't track prior actions or session history.
 
-Create and manage policies under **Agent → Authorize → Policies**.
+Write policies once in the [Control Library](/core-concepts/control-library) and attach them to agents under **Agent → Authorize → Policies**. Organizations not yet moved to the Control Library create them directly on the agent.
 
 ### When to use policies
 
@@ -24,7 +24,7 @@ If the policy engine is ever unreachable, OpenBox fails closed: an unknown polic
 
 ## Create Policy
 
-If an agent has no policy yet, the Policies sub-tab shows an empty state message and a **Create Policy** button. Use the **Create Policy** action to get started.
+If no policy exists yet, the page shows an empty state and a **Create Policy** button. Use it to get started.
 
 Policies can be authored either through a visual builder or by writing raw Rego directly. The rest of this page documents the Rego authoring path.
 
@@ -100,8 +100,9 @@ Core builds the policy input from the current governance event and the agent's s
 | `activity_output` | Agent/SDK | The activity output, parsed from JSON when supplied. Its shape is also defined by the integration. |
 | `activity_output.tool` | Demo agent | The planned tool name in the demo planner's output, such as `CreateInvoice` or `CurrentPTO`. This nested field is specific to that output schema. |
 | `activity_output.args` | Demo agent | The planned tool's arguments in the demo planner's output. The argument names follow the agent's tool schema. |
-| `trust_tier` | Platform | The agent's current trust tier (1–4), when available. |
+| `trust_tier` | Platform | The agent's current trust tier (`0` for Untrusted, `1`–`4`), when available. |
 | `risk_tier` | Platform | An alias of `trust_tier`, with the same value and availability. |
+| `trust_score` | Platform | The agent's current Trust Score (0–100), when available. |
 | `spans` | SDK event | Spans supplied with the current event. Omitted when no spans are supplied. Each span has a `semantic_type`, such as `database_select`, `file_read`, or `llm_completion`. |
 
 Match the shape your integration sends. For an array of activity arguments, use `input.activity_input[_]`; for an object containing a prompt, use `input.activity_input.prompt`. The demo planner's tool arguments are under `input.activity_output.args`.

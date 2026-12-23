@@ -12,6 +12,10 @@ tags:
 
 # LangChain SDK (Python)
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 The OpenBox LangChain SDK connects LangChain agents to OpenBox through
 LangChain's middleware interface. It governs agent lifecycle hooks, model calls,
 tool calls, and hook-level operational telemetry while keeping your existing
@@ -21,7 +25,7 @@ Published package: `openbox-langchain-sdk-python`
 
 | Guide | Description |
 |-------|-------------|
-| **[Integration Walkthrough](/developer-guide/langchain/integration-walkthrough)** | End-to-end guide for wiring `create_openbox_langchain_middleware()`, tool classification, DID signing, and telemetry into a LangChain agent |
+| **[Integration Walkthrough](/developer-guide/langchain/integration-walkthrough)** | End-to-end guide for wiring `create_openbox_langchain_middleware()`, tool classification, DID identity, and telemetry into a LangChain agent |
 | **[Configuration](/developer-guide/langchain/configuration)** | Environment variables, middleware options, defaults, and production guidance |
 | **[Error Handling](/developer-guide/langchain/error-handling)** | Runtime errors, approval outcomes, guardrail failures, and startup validation issues |
 | **[Event Model](/developer-guide/langchain/event-model)** | Understand agent runs, model calls, tool calls, signals, and how LangChain events appear in OpenBox |
@@ -69,10 +73,7 @@ agent = create_agent(
 )
 ```
 
-Newly created OpenBox agents require DID signing by default. Configure
-`agent_did` and `agent_private_key` together unless **Require signing** is
-disabled for the registered agent, and store the private key as a per-agent
-secret.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ## Public API Summary
 
@@ -81,15 +82,11 @@ Most integrations only need these exports:
 - `create_openbox_langchain_middleware()`
 - `OpenBoxLangChainMiddleware`
 - `OpenBoxLangChainMiddlewareOptions`
-- `GovernanceBlockedError`
-- `GovernanceHaltError`
-- `ApprovalRejectedError`
-- `ApprovalExpiredError`
-- `GuardrailsValidationError`
-- `traced()`
 
-The package re-exports the shared OpenBox LangGraph governance core types so
-LangChain and LangGraph integrations behave consistently.
+The governance exceptions (`GovernanceBlockedError`, `GovernanceHaltError`,
+`GuardrailsValidationError`, `ApprovalRejectedError`, `ApprovalExpiredError`,
+`ApprovalTimeoutError`) are not re-exported by `openbox_langchain`. Import them
+from `openbox_core.errors`. See [Error Handling](/developer-guide/langchain/error-handling).
 
 ## What The SDK Captures
 
