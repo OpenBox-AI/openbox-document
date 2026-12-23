@@ -35,14 +35,14 @@ The Risk Profile evaluates risk across three categories:
 
 Pre-configured profiles simplify Risk Profile setup:
 
-| Preset | Risk Profile Score | Use Cases | Initial Tier |
-|--------|--------------------|-----------|--------------|
-| **Low Risk** | 85 – 100 | Log reader, report generator | Tier 1–2 |
-| **Medium Risk** | 55 – 75 | Internal automation, data processor | Tier 2–3 |
-| **High Risk** | 25 – 45 | Customer data agent, API integrator | Tier 3 |
-| **Critical Risk** | 0 – 20 | Production admin, autonomous trader | Tier 3–4 |
+| Preset | Typical use | Expected Trust Score | Tier |
+|--------|-------------|----------------------|------|
+| **Level 1 - Minimal Risk** | Read-only access, internal research, no external APIs | 95 | Tier 1 |
+| **Level 2 - Low Risk** | Internal automation, limited writes, monitored external calls | 82 | Tier 2 |
+| **Level 3 - Medium Risk** | Customer data access, external API calls, financial reads | 62 | Tier 3 |
+| **Level 4 - High Risk** | Production admin, financial writes, PII access | 37 | Tier 4 |
 
-Higher Risk Profile Score = lower inherent risk = higher Trust Score ceiling. Initial Tier assumes Behavioral=100 and Alignment=100 (clean slate).
+Higher Risk Profile Score = lower inherent risk = higher Trust Score ceiling. Expected Trust Score is the value the preset template shows in the create-agent form.
 
 ## Viewing Current Assessment
 

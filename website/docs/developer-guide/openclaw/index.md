@@ -2,6 +2,7 @@
 title: OpenClaw Plugin
 description: "Developer reference for the OpenBox OpenClaw plugin: tool governance, LLM guardrails via a local gateway, OTel span capture, and fail-open design."
 llms_description: OpenClaw governance plugin reference and overview (coming soon)
+unlisted: true
 tags:
   - sdk
   - openclaw

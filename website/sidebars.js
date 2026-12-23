@@ -328,11 +328,6 @@ const sidebars = {
           ],
         },
         {
-          type: 'doc',
-          id: 'developer-guide/cursor/index',
-          label: 'Cursor',
-        },
-        {
           type: 'category',
           label: 'CopilotKit SDK (TypeScript)',
           link: {
@@ -463,11 +458,6 @@ const sidebars = {
             'developer-guide/openrouter/troubleshooting',
             'developer-guide/openrouter/glossary',
           ],
-        },
-        {
-          type: 'doc',
-          id: 'developer-guide/openclaw/index',
-          label: 'OpenClaw',
         },
         {
           type: 'category',

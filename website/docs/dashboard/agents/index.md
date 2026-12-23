@@ -62,11 +62,11 @@ The main table displays:
 
 | Tier | Color | Description |
 |------|-------|-------------|
-| **TIER 1** | Green | Tier 1 (90 – 100): highest trust, minimal constraints |
-| **TIER 2** | Blue | Tier 2 (75 – 89): standard policies |
-| **TIER 3** | Orange | Tier 3 (50 – 74): enhanced controls |
-| **TIER 4** | Red | Tier 4 (25 – 49): strict governance and HITL |
-| **UNTRUSTED** | Dark Red | Untrusted (0 – 24): agent suspended, cannot operate |
+| **TIER 1** | Green | Tier 1 (90 – 100) |
+| **TIER 2** | Blue | Tier 2 (75 – 89) |
+| **TIER 3** | Orange | Tier 3 (50 – 74) |
+| **TIER 4** | Red | Tier 4 (25 – 49) |
+| **UNTRUSTED** | Dark Red | Untrusted (0 – 24) |
 
 ## Agent Actions
 
