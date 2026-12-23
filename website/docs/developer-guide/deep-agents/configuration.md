@@ -270,7 +270,7 @@ Rules:
 
 The private key is returned only when the agent identity is provisioned or rotated. Store it as a per-agent secret and rotate it from OpenBox if it is exposed.
 
-If **Require signed requests** is off for the agent, omit both DID values and authenticate with `OPENBOX_API_KEY` only.
+If signed requests are not enabled for the agent, omit both DID values and authenticate with `OPENBOX_API_KEY` only.
 
 ### Validation
 

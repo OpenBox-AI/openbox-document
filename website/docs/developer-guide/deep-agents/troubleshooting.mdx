@@ -34,7 +34,7 @@ Verify step by step:
 1. Confirm `OPENBOX_URL` and `OPENBOX_API_KEY` are set (or passed as `api_url`/`api_key` parameters)
 2. Run your agent and check logs for `OpenBox SDK initialized successfully`
 3. If using `.env`, ensure `python-dotenv` is installed and `load_dotenv()` is called before `create_openbox_middleware()`
-4. If **Require signed requests** is on, set both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`
+4. If signed requests are enabled, set both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`
 
 If you get `OpenBoxInsecureURLError`, your `OPENBOX_URL` uses HTTP for a non-localhost address. Use HTTPS:
 
@@ -61,7 +61,7 @@ If sessions don't appear after running your agent:
 
 ## OpenBox Returns 401 Invalid Token or Agent Identity
 
-When **Require signed requests** is on for the agent, OpenBox validates both the API key and the DID signature.
+When signed requests are enabled for the agent, OpenBox validates both the API key and the DID signature.
 
 Check these common causes:
 
@@ -71,7 +71,7 @@ Check these common causes:
 4. The agent identity was rotated in OpenBox but the runtime still uses the old private key
 5. `agent_name` does not match the registered agent, so policy and behavior rules appear to be missing
 
-If **Require signed requests** is off for the agent, remove both DID environment variables and authenticate with `OPENBOX_API_KEY` only.
+If signed requests are not enabled for the agent, remove both DID environment variables and authenticate with `OPENBOX_API_KEY` only.
 
 ---
 

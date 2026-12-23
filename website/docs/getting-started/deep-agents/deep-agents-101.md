@@ -54,7 +54,7 @@ agent = create_deep_agent(
 )
 ```
 
-If **Require signed requests** is on for the registered OpenBox agent, provide both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`. If signing is disabled, omit both DID values.
+If signed requests are enabled for the registered OpenBox agent, provide both `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`. If signing is disabled, omit both DID values.
 
 ## What OpenBox Captures
 

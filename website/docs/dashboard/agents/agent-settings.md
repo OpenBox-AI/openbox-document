@@ -122,18 +122,18 @@ Click **Provision DID** to generate a new Ed25519 keypair and assign the agent a
 Provisioning does **not** turn on [signed requests](#signed-requests): the agent keeps working on its API key alone until you enable them.
 
 :::warning
-The private key is shown **once** in this dialog and is not stored by OpenBox. Copy it (or the env-var block) before clicking **I've Saved the Credentials**. If you lose it, use [Rotate Private Key](#rotate-private-key).
+The private key is shown **once** in this dialog and is not stored by OpenBox. Copy it (or the env-var block) before clicking **I've Saved the Credentials**. If you lose it, use [Rotate DID Key](#rotate-did-key).
 :::
 
 :::warning
 Deploy the new private key to the agent before you click **Enable Signed Requests**. Once enabled, requests that are not correctly signed fail.
 :::
 
-### Rotate Private Key
+### Rotate DID Key
 
 Visible once a DID is provisioned (DID agents only).
 
-Click **Rotate Private Key** to issue a fresh Ed25519 keypair for the agent. The DID, API key, and governance history are unchanged. The new private key is shown once.
+Click **Rotate DID Key** to issue a fresh signing key for the agent. The DID, API key, and governance history are unchanged. The new private key is shown once; the current key keeps working until you commit.
 
 | What changes | What stays the same |
 | --- | --- |
@@ -142,16 +142,18 @@ Click **Rotate Private Key** to issue a fresh Ed25519 keypair for the agent. The
 | | Governance history |
 
 :::warning
-Signatures produced with the old key stop verifying as soon as the rotation completes. Update the agent's environment and redeploy before triggering rotation in production.
+Deploy the new private key to the agent before you commit. Commit becomes available only after the running agent proves it holds the new key; after commit, the old key stops working.
 :::
 
 ### Signed requests
 
-Shown only for DID agents that have a provisioned DID key. A newly provisioned key is not enforced: the identity method shows **Unsigned (legacy)** and OpenBox accepts requests on the API key alone.
+A newly provisioned DID key is not enforced: the identity method shows **Unsigned (legacy)**, the card shows that the key is provisioned but signing is not enforced, and OpenBox accepts requests on the API key alone.
 
-Click **Enable Signed Requests** to enforce signing. The dialog first proves that the running agent already holds the key, then requires every later governance request to carry a valid signature. Until you commit, the agent keeps working on its API key alone.
+While signing is not enforced, click **Enable Signed Requests**. The dialog first proves that the running agent already holds the key, then requires every later governance request to carry a valid signature. Until you commit, the agent keeps working on its API key alone. The button disappears once signing is enforced.
 
-Agents without a DID don't show this control.
+Signing cannot be switched off once enabled. **Revoke Identity Key** (requires the Manage principal permission) disables the key immediately and returns the agent to API-key-only authentication. It cannot be undone: to sign again, provision a new DID key and enable signed requests again.
+
+Agents without a DID don't show these controls.
 
 See [Agent Identity](/core-concepts/agent-identity) for the concept overview.
 
