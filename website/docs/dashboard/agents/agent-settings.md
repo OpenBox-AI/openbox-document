@@ -119,14 +119,14 @@ Click **Provision DID** to generate a new Ed25519 keypair and assign the agent a
 
 ![Save Your Agent Credentials dialog](/img/agents/settings-api-access-credentials-dialog.webp)
 
-[Signed-request enforcement](#require-signed-requests) is turned **on** in the same step — enforcement begins immediately.
+Provisioning does **not** turn on [signed requests](#signed-requests): the agent keeps working on its API key alone until you enable them.
 
 :::warning
 The private key is shown **once** in this dialog and is not stored by OpenBox. Copy it (or the env-var block) before clicking **I've Saved the Credentials**. If you lose it, use [Rotate Private Key](#rotate-private-key).
 :::
 
 :::warning
-Enforcement starts the instant provisioning completes. If your agent is taking live traffic, deploy it with the new private key **before** clicking Provision DID, or any in-flight unsigned request will be rejected. For a soft cutover, untick **Require signed requests** straight after provisioning, deploy the key, then tick it again.
+Deploy the new private key to the agent before you click **Enable Signed Requests**. Once enabled, requests that are not correctly signed fail.
 :::
 
 ### Rotate Private Key
@@ -145,16 +145,13 @@ Click **Rotate Private Key** to issue a fresh Ed25519 keypair for the agent. The
 Signatures produced with the old key stop verifying as soon as the rotation completes. Update the agent's environment and redeploy before triggering rotation in production.
 :::
 
-### Require signed requests
+### Signed requests
 
-Shown only once a DID agent has a DID (the **Enable Signed Requests** action). It controls whether OpenBox rejects unsigned governance requests for the agent.
+Shown only for DID agents that have a provisioned DID key. A newly provisioned key is not enforced: the identity method shows **Unsigned (legacy)** and OpenBox accepts requests on the API key alone.
 
-| State | Behaviour |
-| --- | --- |
-| **Checked** (default after provisioning) | OpenBox rejects any governance request for this agent that isn't signed or fails signature verification. |
-| **Unchecked** | Explicit exemption — OpenBox accepts unsigned requests. The DID and signing key stay in place so you can re-enable enforcement without re-provisioning. |
+Click **Enable Signed Requests** to enforce signing. The dialog first proves that the running agent already holds the key, then requires every later governance request to carry a valid signature. Until you commit, the agent keeps working on its API key alone.
 
-Agents without a DID don't show this checkbox; they always accept unsigned requests until you provision identity.
+Agents without a DID don't show this control.
 
 See [Agent Identity](/core-concepts/agent-identity) for the concept overview.
 

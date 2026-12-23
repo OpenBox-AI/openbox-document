@@ -251,7 +251,7 @@ Under the hood, the OpenBox middleware:
 - **Governed every tool call** — evaluated your policies before each tool executed, blocking or flagging as needed
 - **Captured HTTP, database, and file I/O** — automatic telemetry via OpenTelemetry instrumentation; pass `sqlalchemy_engine` for database engines created before middleware initialization
 - **Evaluated governance policies** — every action was checked against your trust rules on the OpenBox platform
-- **DID-signed governance requests** — used the agent DID identity 
+- **DID-signed governance requests** — used the agent DID identity
 - **Enforced OpenBox approvals** — if policy returns `require_approval`, the SDK waits for the OpenBox decision; avoid also using DeepAgents `interrupt_on` for the same tool
 
 This runs on every agent invocation automatically.

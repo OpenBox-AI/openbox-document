@@ -23,7 +23,7 @@ Rules are evaluated in priority order and stop at the first rule that triggers a
 
 ## Create a Behavioral Rule
 
-Write behavioral rules once in the [Control Library](/core-concepts/control-library) and attach them to agents under **Agent → Authorize → Behavioral Rules**. Organizations not yet moved to the Control Library create them directly on the agent. Rules are created through a 4-step wizard.
+Write behavioral rules once in the [Control Library](/core-concepts/control-library) and attach them to agents under **Agent → Authorize → Behavior**. Organizations not yet moved to the Control Library create them directly on the agent. Rules are created through a 4-step wizard.
 
 ### Step 1: Basic Info
 
