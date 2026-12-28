@@ -14,7 +14,7 @@ tags:
 Everything on this page is new.
 :::
 
-Built-in checks run on every gated action, before it runs.
+Built-in checks look at the prompts, tool calls and tool results that your coding tool reports. Most run before the action. A check on a tool result runs after it.
 
 | Group | Checks |
 |---|---|
@@ -26,12 +26,16 @@ Built-in checks run on every gated action, before it runs.
 
 Set it in **Settings → Safety Checks**:
 
-- **Relaxed**
-- **Recommended** (the default)
-- **Lockdown**
+- **Relaxed**: like Recommended, with three noisy checks off.
+- **Recommended** (the default): warns, and blocks nothing by itself.
+- **Lockdown**: blocks in Organization mode. In Personal mode it warns, like Recommended.
 - **Custom**, shown when you've changed individual checks.
 
-Each check can be **Off**, **Watch Only** or **Block**. Some detectors always block, even under Watch Only; the check shows "N always blocked". Under *Recommended*, **Dangerous commands** and **Sensitive files** are watch-only. They block under *Lockdown*.
+Each check is **Off**, **Warn** or **Block**. Personal mode offers **Off** and **Warn** only. An organization can lock a check for you.
+
+To stop a specific action in Personal mode, add a [rule](./rules.md) set to **Block** or **Ask Me**, or protect the file from the session page.
+
+Four optional packs watch for commands against production clouds, databases, infrastructure and Kubernetes. They are off until you turn them on.
 
 **Changes that lower protection** need your confirmation (Touch ID or password on macOS). An agent can't make them for you.
 

@@ -1,6 +1,6 @@
 ---
 title: Install and Set Up
-description: "Install OpenBox Catalyst, choose Personal or Organization mode, download and connect your coding agents, verify a model and protect your agents."
+description: "Install OpenBox Catalyst, choose your coding agents and a model, turn on background checks and confirm that a chat is recorded."
 llms_description: "Catalyst install, first-run setup and verification"
 sidebar_position: 2
 tags:
@@ -14,55 +14,57 @@ tags:
 Everything on this page is new.
 :::
 
+## Before you start
+
+Know what a fresh Personal install does:
+
+- **It warns.** The Recommended safety preset warns about risky actions and blocks nothing by itself. Rules you set to **Block** or **Ask Me** and files you protect can stop an action. See [Safety Checks](./safety-checks.md).
+- **It saves chat content on your device.** Prompts, replies, commands and file text are saved unless you turn off **Settings → Privacy → Save chat content**.
+- **Local records aren't encrypted.** Saved history and command line sign-ins can be read by programs that run as you. Catalyst hides recognized secrets, but it can miss some.
+- **It uses your agent's model.** Catalyst sends your prompts, with recognized secrets hidden, to the model you choose. See [Data and Privacy](./data-and-privacy.md).
+
+You need Git 2.34 or later.
+
 ## Install
 
-Install the Catalyst package for your operating system. On Windows the installer is a per-machine (all-users) install. Setup also installs the `openbox` CLI at `~/.local/bin/openbox` on macOS.
+Download the app for your system and processor from [Catalyst releases](https://github.com/OpenBox-AI/catalyst/releases).
+
+| System | File |
+|---|---|
+| Mac with Apple silicon | `OpenBox-arm64.zip` |
+| Mac with Intel | `OpenBox-amd64.zip` |
+| Windows on ARM | The installer that ends in `windows-arm64-setup.exe` |
+| Windows on x64 | The installer that ends in `windows-x64-setup.exe` |
+
+Files that start with `openbox_` contain only the [CLI](./cli.md).
+
+On Windows, the installer is for all users and needs administrator approval. Windows may show **Unknown publisher**. [Check the publisher](https://github.com/OpenBox-AI/catalyst/blob/main/docs/getting-started.md#windows-install-for-all-users) before you approve it.
 
 ## First-run setup
 
-Setup has **3 steps in Personal mode** and **4 in Organization mode**. The footer shows "Step N of M".
+### 1. Choose your agents
 
-:::info Private beta
-On private-beta builds you first see **Welcome to the OpenBox private beta → Let's Get Set Up**, once.
-:::
+1. Tick each coding tool you want to use. If one is missing, wait for its download.
+2. Choose **Sign in…** and finish in your browser. Look for **Signed in · Ready**.
+3. Under **AI check**, choose a model. Open **What is sent?** to see what it receives.
+4. Choose **Turn on Catalyst**. Catalyst checks the model now. If the check fails, setup says so before it changes anything.
 
-### Step 1: Welcome
+### 2. Allow background checks
 
-It previews the three milestones: *Pick your agents*, *Two quick settings*, *You're protected*. Choose **Start**.
+Open **What changes on this Mac?** (or **PC**) to see what setup installs. Choose **Continue** and approve the administrator prompt. **Decline** cancels this step.
 
-### Step 2: Which agents should OpenBox protect?
+Checks keep running when you close the window. The first setup can also download a model that runs on your device.
 
-1. At the top, choose **Just Me** (rules and records stay on this machine) or **My Organization**.
-2. Tick each coding tool you use.
-3. Catalyst downloads **its own verified copy** of each tool you tick. A copy already on your PATH isn't used. Each download is pinned to a known source, size and checksum (and, on macOS, the publisher's signing team). Use **Download**, **Update**, **Repair** or **Retry** as offered, and **Cancel** to stop.
-4. Choose **Connect…** to sign in to the tool with its own sign-in. Claude Code may ask you to paste a code: choose **Submit Code**.
-5. Choose **Continue**.
-
-### Step 3 (Organization only): Connect your organization
-
-Enter your organization. For a self-hosted platform, tick **Self-hosted** and enter the **Control plane URL** and **Data plane URL** (both must be `https://`).
-
-### Last step: Two quick settings
-
-- **Model.** Pick the default model, then **Verify Model**. Catalyst sends a short test prompt through the tool. **Protect My Agents** stays disabled until the model is verified.
-- **Notify me when an agent needs me.** On by default.
-- **Share app analytics.** Off by default.
-
-Choose **Protect My Agents**. Approve the administrator prompt. In Organization mode, finish sign-in in the browser (**Open Browser**).
-
-If anything fails, setup **rolls back everything it changed in that attempt**. Choose **Retry Recovery** to try again. The page title tells you where you are: *Protecting your agents → Your agents are protected*, or *Setup needs recovery*. **Uninstall OpenBox…** is in the footer throughout.
+To connect an organization, open **Settings** after setup. You need the Developer role there.
 
 ## Check that it works
 
-Open **Protection → Agents**, choose **Verify Protection** on an agent, then either:
+1. Open **Agents** and look for **Checks on** beside your tool. Choose **Set up** to add another one.
+2. Start a fresh chat in Claude Code, Codex or Muse Code, and ask it to read a file.
+3. Find the chat under **Overview → Recent chats** and choose **Open**.
 
-- **Start Bundled Session**: Catalyst opens a test session with its own copy of the tool, or
-- **Use Existing App**: you open the tool yourself.
+If the chat is missing, choose **Show all** or open **Agents → Open diagnostics**.
 
-When Catalyst sees a fresh hook event it shows **Protection verified**. Choose **View Sessions**. If it times out, choose **Try Again** (Muse also offers **Reopen Test Session**), and check **Protection → Diagnostics**.
+## See the tour again
 
-Then carry on coding in Claude Code, Codex or Muse Code as usual.
-
-## Replay the walkthrough
-
-Use **Help → Show Onboarding** (or **?** in the sidebar) to replay the welcome screens and the full guided tour. It doesn't change your setup. **Tour This Page** gives a short tour of the page you're on.
+Choose **Help → Tour this page** for a short tour of the page you're on.
