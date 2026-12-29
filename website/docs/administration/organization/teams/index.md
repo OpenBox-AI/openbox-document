@@ -26,7 +26,7 @@ The list shows each group's name, description, and status (**Active** or **Disab
 
 Only OpenBox-managed and migrated groups affect which agents a person sees. Provider-managed and system-managed groups do not.
 
-A group has no policies, guardrails, or behavior rules of its own.
+A group has no policies, guardrails, or behavior rules of its own, but an agent role linked to the group can bring controls with it.
 
 ## Create a group
 
@@ -55,6 +55,8 @@ The header shows the group's name, description, and status. Six tabs sit below i
 ### Members
 
 Filter by **All**, **Users**, or **Agents**, or search by name. Use **Add user** or **Add agent** to add a member. **Remove** takes the member out of this group only: they lose the access inherited through it, and their other memberships and direct assignments are unchanged.
+
+Members whose **Source** is **Migrated** can't be removed here. For an agent, remove the group in the agent's [General settings](/dashboard/agents/agent-settings#general-settings).
 
 ![Group Members tab](/img/groups/group-members.webp)
 
@@ -85,12 +87,16 @@ These buttons are on the **Overview** tab.
 | Action | Effect |
 |--------|--------|
 | **Edit** | Changes the name and description |
-| **Disable** | The group stops granting its roles to its members. **Enable** restores it |
-| **Delete** | Members lose the access they inherited, access role assignments are revoked, and agent role links are removed. You type the group name to confirm. Agents are not deleted, and audit history keeps the group name |
+| **Disable** | People stop receiving the access roles assigned to the group. **Enable** restores them. Members still see the group's agents |
+| **Delete** | People lose the access they inherited from the group, including sight of its agents. You type the group name to confirm. Agents are not deleted, and audit history keeps the group name |
+
+:::warning
+Disabling or deleting a group does not take its agent roles away from agent members. Unlink the roles on the **Agent roles** tab first.
+:::
 
 ## Provider-managed groups
 
-Membership of a provider-managed group is managed in Okta and synced into OpenBox. It grants nothing until you assign roles on the **Roles** tab, and it has no **Edit**, **Disable**, or **Delete** buttons. See [Identity & Access](/administration/identity-and-access) for the identity provider settings.
+Membership of a provider-managed group is managed in Okta and synced into OpenBox. The **Members** tab does not list its members; view and change them in Okta. The group grants nothing until you assign roles on the **Roles** tab, and it has no **Edit**, **Disable**, or **Delete** buttons. See [Identity & Access](/administration/identity-and-access) for the identity provider settings.
 
 :::warning
 Assigning the Developer role to a provider-managed group means people your directory adds to it hold Developer and raise your billed seat count.

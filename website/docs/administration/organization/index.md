@@ -35,9 +35,8 @@ Optionally connect an identity provider so trust incidents are emitted as CAEP s
 
 ### General
 
-- Organization name and logo
-- Default timezone
-- Notification preferences
+- **Organization Name**
+- **Primary Domain**
 
 ### Integrations
 

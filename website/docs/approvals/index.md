@@ -19,7 +19,7 @@ Access from the sidebar by clicking **Approvals**. The badge shows the number of
 
 ## Real-Time Updates
 
-The page is socket-driven: new, decided, and expired approvals appear without reloading, and there is no polling fallback. A green indicator shows "Real-time Updates" / "Live". The agent's **Adapt → Approvals** tab updates the same way. **Refresh** is still available to reload the list manually.
+The page is socket-driven: new, decided, and expired approvals appear without reloading, and there is no polling fallback. A blue indicator shows "Real-time Updates" / "Live". The agent's **Adapt → Approvals** tab updates the same way. **Refresh** is still available to reload the list manually.
 
 ## Stats Cards
 
@@ -27,8 +27,8 @@ Five metrics across the top:
 
 | Metric | Description |
 |--------|-------------|
-| **Pending** | Approval requests awaiting review (orange) |
-| **Approved Today** | Requests approved in the last 24h (green) |
+| **Pending** | Approval requests awaiting review (blue) |
+| **Approved Today** | Requests approved in the last 24h (blue) |
 | **Rejected Today** | Requests rejected in the last 24h (red) |
 | **Expired Today** | Requests that timed out (gray) |
 | **Avg Response Time** | Average time to respond with trend indicator |
@@ -37,7 +37,7 @@ Five metrics across the top:
 
 A summary bar shows SLA performance:
 
-- **Within** - Percentage of approvals resolved within SLA target (green)
+- **Within** - Percentage of approvals resolved within SLA target (blue)
 - **At Risk** - Approaching SLA deadline (orange)
 - **Breached** - Exceeded SLA target (red)
 - **SLA Target** - Configured target time (default: 5 min)
@@ -72,7 +72,7 @@ Each pending approval shows:
 
 Each card shows SLA status:
 
-- **Green border** - Within SLA target
+- **Blue border** - Within SLA target
 - **Orange border** - At risk (>80% of SLA time elapsed)
 - **Red border** - SLA breached
 

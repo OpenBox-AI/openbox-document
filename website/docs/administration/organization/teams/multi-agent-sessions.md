@@ -142,7 +142,7 @@ Stats for the selected activity:
 
 The governance value is a label only: the graph and event stream do not highlight a `BLOCK` verdict separately from an `ALLOW`. To investigate blocked operations, open the agent from the [Agents](/dashboard/agents) page.
 
-<img src="/img/multi-agent-sessions/detail-metrics.webp" alt="Detail pane Metrics tab showing status, duration, tokens, cost, and governance verdict" style={{maxWidth: 400, height: 'auto'}} />
+<img src="/img/multi-agent-sessions/detail-metrics.webp" alt="Detail pane Metrics tab showing duration, tokens, cost, and governance verdict" style={{maxWidth: 400, height: 'auto'}} />
 
 ### Raw JSON
 

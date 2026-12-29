@@ -52,7 +52,7 @@ Choose one of **Temporal**, **LangGraph**, **LangChain**, **Mastra**, **Crew AI*
 | **Icon** | No | Visual identifier (headphones, code, trending-up, file-search, bot) |
 
 :::tip
-All of these fields can be edited after creation from the [Agent Settings](/dashboard/agents/agent-settings#general-settings) page.
+You can edit the name, description, and groups later from the [Agent Settings](/dashboard/agents/agent-settings#general-settings) page.
 :::
 
 ### Project Lineage

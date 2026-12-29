@@ -33,7 +33,7 @@ Some controls are hidden or disabled when your account lacks the matching permis
 |-------|-------------|
 | **Agent Name** | Display name shown in the dashboard |
 | **Description** | Free-text summary of what the agent does |
-| **Teams** | The [groups](/administration/identity-and-access) the agent belongs to. Add or remove them here |
+| **Teams** | The [groups](/administration/organization/teams) the agent belongs to. Add or remove them here |
 | **Tags** | Freeform labels. Type a tag and press Enter |
 
 Click **Save Changes** to apply your edits.
@@ -167,6 +167,8 @@ The card shows **OpenBox access** and **Runtime** status.
 | **Suspend** | Stops runtime processing and removes effective access. **Reactivate** restores both |
 | **Pause runtime** (under **Advanced runtime control**) | Pauses only the runtime. Roles, groups and Resource Access are unchanged. **Resume runtime** restores it. Available while access is active |
 
+While an agent is suspended, only Admins can open it on the Agents page.
+
 Suspending needs `manage:principal`. Pausing the runtime needs `manage:authorization_config`.
 
 A developer agent can also be switched off automatically, for example when its owner no longer holds the Developer role. The card then explains why and how to bring it back.
@@ -176,7 +178,7 @@ A developer agent can also be switched off automatically, for example when its o
 Click **Delete agent** and confirm. This needs `delete:agent` and cannot be undone:
 
 - The agent's runtime credential is revoked
-- Pending sessions are halted
+- Pending sessions are halted and pending approvals are closed
 - Sessions, logs and audit history are kept
 
 :::danger
