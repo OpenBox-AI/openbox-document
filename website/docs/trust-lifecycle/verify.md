@@ -53,7 +53,6 @@ Each session generates:
 
 - **Session hash** - Merkle root of all events
 - **Signature** - Cryptographically signed by OpenBox, via a managed KMS (ECDSA P-256) or your organization's own TEE/HSM signing endpoint
-- **Timestamp** - Timestamped via RFC 3161
 
 #### Proof Certificate
 
@@ -65,7 +64,6 @@ Agent: did:aip:7c3a9b5f-8d2e-5674-9abc-def012345678
 Hash: sha256:8a7b...
 Session Signature: ecdsa:MIGk...
 Timestamp: 2024-01-15T09:14:32Z
-TSA: timestamp.openbox.ai
 ```
 
 :::note
@@ -114,10 +112,6 @@ A tool call sent through OpenBox is marked **Secure tool call** when the exchang
 Opens [Session Replay](/trust-lifecycle/session-replay) so you can walk through session execution step by step. It is enabled once the session has ended and its proof is ready.
 
 For sessions with model calls routed through a gateway, a routing panel below the event log shows which provider served each call; see [Routing Integrity](/developer-guide/openrouter/routing-integrity).
-
-### Forensics On A Misbehaving Session
-
-When a session halted or shows repeated drift, the [Cognitive Debugger](/trust-lifecycle/cognitive-debugger) reconstructs the cause from this same sealed evidence and proposes a targeted intervention, rather than requiring a manual walk through the event log.
 
 ## Integration with Other Phases
 

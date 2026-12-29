@@ -276,10 +276,6 @@ const sidebars = {
               type: 'doc',
               id: 'trust-lifecycle/proof-engine',
             },
-            {
-              type: 'doc',
-              id: 'trust-lifecycle/cognitive-debugger',
-            },
           ],
         },
         'trust-lifecycle/adapt',

@@ -64,5 +64,4 @@ Every patched retry is logged as two linked events: the original `BLOCK` with it
 ## Related
 
 - **[Governance Decisions](/core-concepts/governance-decisions)**: Full verdict reference, including BLOCK and HALT
-- **[Cognitive Debugger](/trust-lifecycle/cognitive-debugger)**: Forensics and remediation for sessions that didn't recover automatically
 - **[Guardrails](/trust-lifecycle/authorize/guardrails)**: A common source of patched blocks

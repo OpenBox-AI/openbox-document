@@ -114,9 +114,9 @@ Each session produces one proof certificate containing:
 
 ### What You See
 
-- **Merkle tree visualization** — interactive tree showing event hashes and the verification path
-- **Digital signature section** — signing algorithm, signature value, and signing timestamp
-- **Hash chain section** — individual event hashes with their Merkle proofs
+- **Event position** — event index, span count, and tree depth
+- **Merkle tree diagram** — the tree with this event's place in it
+- **Verification path** — the hashes that link this event to the Merkle root
 
 ## Related
 

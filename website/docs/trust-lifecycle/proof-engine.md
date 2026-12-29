@@ -53,5 +53,4 @@ Which calls get this second, notarized record (a policy outcome, a behavioral-ru
 ## Related
 
 - **[Attestation & Cryptographic Proof](/administration/attestation-and-cryptographic-proof)**: The single-record baseline every session gets
-- **[Cognitive Debugger](/trust-lifecycle/cognitive-debugger)**: Uses both records to reconstruct why an agent misbehaved
 - **[Compliance & Audit](/administration/compliance-and-audit)**: Cites Proof Engine evidence in evidence packs

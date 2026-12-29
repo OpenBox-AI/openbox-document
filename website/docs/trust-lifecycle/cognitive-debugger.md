@@ -3,6 +3,7 @@ title: Cognitive Debugger
 description: "Reconstruct why an agent misbehaved from sealed proof-trace evidence, and get an intervention-driven path to a repaired retry."
 llms_description: Proof-trace forensics and intervention-driven remediation for misbehaving agent sessions
 sidebar_position: 3
+unlisted: true
 tags:
   - observability
   - audit
