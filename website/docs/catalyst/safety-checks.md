@@ -10,7 +10,7 @@ tags:
 
 # Safety Checks
 
-Built-in checks run on every gated action, before it runs.
+Built-in checks look at the prompts, tool calls and tool results that your coding tool reports. Most run before the action. A check on a tool result runs after it.
 
 | Group | Checks |
 |---|---|
@@ -28,7 +28,7 @@ Set it in **Settings → Safety Checks**:
 - **Lockdown**
 - **Custom**, shown when you've changed individual checks.
 
-Each check can be **Off**, **Warn** or **Block**. *Recommended* warns on every check and blocks none. *Relaxed* turns three checks off (Secret in tool result, Personal data, Secret in model request). *Lockdown* blocks every check. Personal mode offers Off and Warn only.
+Each check can be **Off**, **Warn** or **Block**. *Recommended* warns on every check and blocks none. *Relaxed* turns three checks off (Secret in tool result, Personal data, Secret in model request). *Lockdown* blocks in Organization mode; in Personal mode it warns, like Recommended. Personal mode offers Off and Warn only. To stop a specific action in Personal mode, add a [rule](./rules.md) set to **Block** or **Ask Me**. Only rules checked as **Exact** can block.
 
 **Changes that lower protection** need your confirmation (Touch ID or password on macOS). An agent can't make them for you.
 

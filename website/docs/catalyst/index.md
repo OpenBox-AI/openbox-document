@@ -1,6 +1,6 @@
 ---
 title: OpenBox Catalyst
-description: "OpenBox Catalyst is a desktop app that shows every coding-agent session, asks you when an agent needs a decision, blocks risky actions before they run, and estimates what each task cost."
+description: "OpenBox Catalyst is a desktop app that shows every coding-agent session, asks you when an agent needs a decision, warns about risky actions, stops what your rules forbid, and estimates what each task cost."
 llms_description: "Desktop app governing Claude Code and Codex"
 sidebar_position: 1
 tags:
@@ -10,7 +10,7 @@ tags:
 
 # OpenBox Catalyst
 
-Your coding agents never stop. OpenBox Catalyst shows you what they did, lets you decide when they need you, blocks risky actions before they land, and tells you what each task cost.
+Your coding agents never stop. OpenBox Catalyst shows you what they did, lets you decide when they need you, warns you about risky actions, stops what your rules forbid, and estimates what each task cost.
 
 **See · Control · Protect · Measure**
 
@@ -18,7 +18,7 @@ Your coding agents never stop. OpenBox Catalyst shows you what they did, lets yo
 |---|---|
 | **See** | Every coding-agent session in one place, with a timeline of every prompt, tool call, model call and file change. |
 | **Control** | A goal and rules for each session, taken from your prompts. When an agent drifts off its goal or breaks a rule, you decide in one click. |
-| **Protect** | Built-in safety checks for leaked secrets and personal data, threats in prompts, tool calls and tool results, your organization's block list, and tampering with OpenBox itself. They run before the action does. |
+| **Protect** | Built-in safety checks for leaked secrets and personal data, threats in prompts, tool calls and tool results, your organization's block list, and tampering with OpenBox itself. Most run before the action does. They warn by default. |
 | **Measure** | Estimated cost and tokens per task, what each task produced (commits, lines changed), and how efficient it was. |
 
 **Works with:** Claude Code and Codex.

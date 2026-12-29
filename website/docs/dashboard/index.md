@@ -25,6 +25,8 @@ The sidebar navigation includes (items depend on your permissions and plan):
 - **Approvals** - Human-in-the-loop queue (shows pending count badge)
 - **[Today](/dashboard/today)** - Last 24 hours of safety blocks across developers' coding agents
 - **[Protection](/dashboard/protection)** - Devices, coverage map, safety settings, and block lists
+- **[Control Library](/dashboard/control-library)** - Shared guardrails, policies, and behavioral rules for your agents
+- **[Constraints](/trust-lifecycle/authorize/constraints)** - Written rules for developer agents
 - **[Identity & Access](/administration/identity-and-access)** - Roles, access grants, and API-key permissions
 - **Organization** - Settings, audit log, webhooks, and security
 - **[Billing](/administration/billing-and-plans)** - Plan, evaluations, seats, and spending cap
