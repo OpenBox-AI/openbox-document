@@ -42,7 +42,7 @@ Click a card to inspect its input and output.
 
 Actions:
 - **Approve** - Allow operation to proceed
-- **Reject** - Deny operation
+- **Reject** - Deny operation. You can also ask the agent to patch the activity
 
 If there are no approvals waiting, the page shows an empty state ("No pending approvals found").
 
@@ -68,6 +68,8 @@ The **Insights** sub-tab summarizes governance learning signals.
 
 - Violation patterns (last 7 days)
 - Tier changes (last 7 days)
+
+The **Policy Suggestions** and **Trust Recovery** cards are not in use yet and show 0. For recovery, see [Trust Recovery Status](#trust-recovery-status).
 
 #### Violation Patterns for This Agent
 

@@ -28,7 +28,7 @@ Use the time range selector in the top-right corner to control the reporting per
 | **90D** | Last 90 days |
 | **Custom** | Select a custom date range |
 
-The default view is **7D**. Changing the time range updates all metrics, charts, and issue lists on the dashboard.
+The default view is **7D**. Changing the time range updates the metrics and charts. **Recent Drift Events** and **Recent Issues** always show the latest 10.
 
 ## Operational Dashboard
 
@@ -45,7 +45,6 @@ Displays the total number of agent invocations (workflow runs) for the selected 
 
 Displays the total tokens consumed across all invocations for the selected period.
 
-- **Trend** — percentage change compared to the previous period (e.g. +8%)
 - **Estimated cost** — estimated spend for the selected period (e.g. $3.83 · last 7 days)
 
 
@@ -63,8 +62,8 @@ Line chart showing goal alignment scores across all sessions over time.
 
 | Color | Range | Meaning |
 |-------|-------|---------|
-| Green | 70% and above | Aligned |
-| Orange | 50% – 69% | Warning |
+| Blue | 70% and above | Aligned |
+| Light red | 50% – 69% | Warning |
 | Red | Below 50% | Misaligned |
 
 

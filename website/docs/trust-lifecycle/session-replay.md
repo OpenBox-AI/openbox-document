@@ -18,6 +18,8 @@ Session Replay provides a step-by-step walkthrough of an agent's session executi
 - **Agent Detail → Verify → Watch Replay**: opens replay for the selected session, once it has ended and its proof is ready
 - **Verify → Explain Drift → Session Replay**: opens replay from the reasoning trace
 
+You can also open it from halted sessions on the Dashboard and from Lineage.
+
 ![Session Replay](/img/SessionReplay.webp)
 
 ## Session Header

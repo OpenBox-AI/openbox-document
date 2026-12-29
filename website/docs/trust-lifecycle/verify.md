@@ -45,7 +45,7 @@ Cryptographic attestation for tamper-proof audit trails.
 
 #### Integrity Verified
 
-The right side of the summary card reports the integrity of the selected session, with its event count, Merkle root, hash chain, and signature status. It reads **INTEGRITY PENDING** until the session completes. Active sessions also offer **Terminate** here.
+The right side of the summary card reports the integrity of the selected session, with its event count, Merkle root, hash chain, and signature status. It reads **VERIFICATION PENDING** until the session is sealed, then **INTEGRITY VERIFIED**. **INTEGRITY CHECK FAILED** means a sealed record in this conversation did not verify. Active sessions also offer **Terminate** here.
 
 #### Session Integrity
 
@@ -88,9 +88,9 @@ Timeline view provides a table of execution events with timestamp, event type, a
 
 In the **Details** column, click the **eye icon** to open the event detail modal.
 
-The modal has four tabs:
+The modal has up to four tabs, depending on the event:
 
-- **Proof** (opens first) - Event hash, digital signature, hash chain link, and Merkle-tree position and verification path
+- **Cryptographic Proof** (opens first) - Event index, span count, tree depth, a Merkle tree diagram, and the verification path
 - **Input** - Full event input payload
 - **Output** - Full event output payload
 - **Overview** - Core event metadata

@@ -66,15 +66,7 @@ Each pending approval shows:
 | **Rule** | The rule that required approval |
 | **Reason** | Why approval was required |
 | **Time Pending** | How long it's been waiting |
-| **SLA Status** | Within SLA, At Risk, or Breached |
-
-### SLA Indicators
-
-Each card shows SLA status:
-
-- **Blue border** - Within SLA target
-- **Orange border** - At risk (>80% of SLA time elapsed)
-- **Red border** - SLA breached
+| **Time remaining** | Time left before the request expires, with a progress bar |
 
 ### Approval Actions
 
