@@ -43,7 +43,7 @@ The button appears only when all of these are true:
 The **Workflow run** dropdown at the top lists the group's 50 most recent multi-agent runs, newest first:
 
 ```
-May 13, 2026, 6:27 PM · 5 agents · Completed
+Dec 30, 2026, 12:24 AM · 3 agents · Completed
 ```
 
 Each entry shows the end time (or start time if still running), the number of agents that participated, and the final status (Running, Completed, or Failed).
@@ -73,9 +73,9 @@ Drives playback across the timeline.
 - **Scrubber** — click or drag to seek to any moment in the run
 - **Keyboard** — Space plays or pauses, the left and right arrows step, and Home returns to the start
 
-The graph and event stream both react to the cursor: nodes and bars highlight as their corresponding activity becomes "current".
+Both views follow the cursor: active agents and handoffs highlight in the graph, and the selected agent's current bar is outlined in the event stream.
 
-![Run header with workflow name, ID, duration, agent count, completed status badge, and the player bar below](/img/multi-agent-sessions/header-player.webp)
+![Run header with group name, ID, duration, agent count, completed status badge, and the player bar below](/img/multi-agent-sessions/header-player.webp)
 
 ## Agent graph
 
@@ -85,7 +85,7 @@ A directed graph of the agents in the run.
   - **Idle** — plain border
   - **Running** — dashed blue border (the agent is active at the cursor position)
   - **Failed** — red border (any activity for this agent failed)
-  - **Output** — green border and green fill (the agent producing the run's final output)
+  - **Output** — green border and green fill (shown in the legend but not currently used)
   - **Selected** — blue background fill
 - **Edges** — handoffs from one agent to another. Animated balls travel along the edge in playback to show the direction and timing of each handoff. An **Active edge** highlights blue when the handoff is current.
 
@@ -93,7 +93,7 @@ The graph has its own zoom controls — `+`, `−`, and `Fit` buttons in the top
 
 Clicking a node selects that agent and populates the detail pane on the right.
 
-![Agent graph showing nodes, an active handoff edge in blue, and the legend](/img/multi-agent-sessions/agent-graph.webp)
+![Agent graph with three agents, an active handoff edge in blue from Treasury Agent to Vendor Check Agent, and the legend](/img/multi-agent-sessions/agent-graph.webp)
 
 ## Event stream
 
@@ -105,10 +105,10 @@ A canvas-based timeline below the graph, with one row per agent. Each row shows 
 | **Tool** | Amber | Tool invocation (including MCP, HTTP, DB, file calls) |
 | **Handoff** | Blue | Transfer of control to another agent |
 | **Thinking** | Violet | Internal reasoning step |
-| **Signal** | Cyan | External signal received |
+| **Signal** | Cyan | Message the agent received or sent |
 | **Other** | Grey | Activity type the view doesn't recognise |
 
-Any failed activity renders as a **red bar** regardless of its underlying type.
+Any failed activity renders as a **red bar** regardless of its underlying type. A failed call inside an activity keeps its own colour.
 
 Interactions:
 
@@ -116,19 +116,19 @@ Interactions:
 - **Pan** — horizontal trackpad scroll (only meaningful when zoomed in)
 - **Seek** — drag along the timeline track, or click a bar to jump the cursor to that activity and pin the detail pane to it
 
-![Event stream with five agent rows, mostly LLM (green) bars plus a tool (amber) bar and signal markers](/img/multi-agent-sessions/event-stream.webp)
+![Event stream with three agent rows showing LLM (green), tool (amber), handoff (blue), and signal (cyan) bars](/img/multi-agent-sessions/event-stream.webp)
 
 ## Detail pane
 
 The right-hand pane has three tabs.
 
-The pane is anchored on whichever agent or activity is currently selected, with that selection's label shown at the top (for example, `LLM CALL https://api.openai.com/v1/chat/completions`).
+The pane is anchored on whichever agent or activity is currently selected, with that selection's label shown at the top (for example, `LLM CALL` followed by the model name, or the request URL when the call doesn't report a model).
 
 ### Messages
 
-Inbound and outbound messages for the selected agent or activity. Each entry shows a **From:** or **To:** header naming the other party, followed by the message body. Tool calls and thinking entries get their own icons. Markdown formatting in the body is rendered.
+Inbound and outbound messages for the selected agent or activity. Each entry shows a **From:** or **To:** header naming the other party, followed by the message body. Markdown formatting in the body is rendered.
 
-<img src="/img/multi-agent-sessions/detail-messages.webp" alt="Detail pane Messages tab showing a structured signal message rendered as markdown" style={{maxWidth: 400, height: 'auto'}} />
+<img src="/img/multi-agent-sessions/detail-messages.webp" alt="Detail pane Messages tab showing a message from Vendor Check Agent to Treasury Agent, rendered as markdown" style={{maxWidth: 400, height: 'auto'}} />
 
 ### Metrics
 
@@ -137,13 +137,13 @@ Stats for the selected activity:
 - **Status**
 - **Duration**
 - **Tokens in / Tokens out** with a relative-distribution bar at the bottom
-- **Model**
+- **Model** — the model set on the agent, blank when none is set
 - **Cost** in USD
 - **Governance** — the selected agent's most severe verdict in the run: `ALLOW`, `WARN`, or `BLOCK`
 
 The governance value is a label only: the graph and event stream do not highlight a `BLOCK` verdict separately from an `ALLOW`. To investigate blocked operations, open the agent from the [Agents](/dashboard/agents) page.
 
-<img src="/img/multi-agent-sessions/detail-metrics.webp" alt="Detail pane Metrics tab showing status, duration, tokens, cost, and governance verdict" style={{maxWidth: 400, height: 'auto'}} />
+<img src="/img/multi-agent-sessions/detail-metrics.webp" alt="Detail pane Metrics tab for an LLM call, showing status, duration, tokens, cost, and governance verdict" style={{maxWidth: 400, height: 'auto'}} />
 
 ### Raw JSON
 
@@ -156,7 +156,7 @@ The raw payload for the selected activity. The view has three modes — **Tree**
 | State | Meaning |
 |---|---|
 | **Running** | The run is still in progress; new activity may still appear |
-| **Completed** | The run finished and every activity reported as complete |
+| **Completed** | Every session finished, and none failed, was blocked, or was halted |
 | **Failed** | A session in the run errored, was blocked, or was halted |
 
 If the run produced more activity than this view can display, an amber alert banner appears below the header: *"This workflow has more activity than can be displayed. Showing the first 5000 events."* Earlier activity still renders; later activity isn't shown.
