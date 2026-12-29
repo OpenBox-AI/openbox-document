@@ -1,119 +1,118 @@
 ---
-title: Teams
-description: "Group agents and members for access control, dashboard scoping, and multi-agent workflow visibility."
-llms_description: Teams for grouping agents and scoping access
+title: Groups (formerly Teams)
+description: "How do I group people and agents in OpenBox, and what does group membership control?"
+llms_description: Groups for membership, roles, and agent visibility
 sidebar_position: 1
 tags:
   - organization
   - agent-management
 ---
 
-# Teams
+# Groups (formerly Teams)
 
-Teams group agents and members inside an organization. A user's team membership determines which agents they can see, which sessions they can act on, and which dashboard metrics are scoped down to them.
+Groups hold people and agents, and assign roles to them together. Teams are now groups: there is no separate Teams tab under **Organization**, and a team's ID is its group ID, so old team links open the matching group.
 
-## What a team contains
+Click **Identity & Access** in the sidebar, then **Directory → Groups**.
 
-| Field | Notes |
-|---|---|
-| **Name** | Required. Shown in lists, headers, and the **Team Assignments** section of the Edit Member modal. |
-| **Description** | Optional. Free text. |
-| **Icon** | Required. Picked from the standard agent icon set. Shown next to the name everywhere. |
-| **Members** | Users assigned to the team. Determines what those users can see. |
-| **Agents** | Agents assigned to the team. An agent may belong to more than one team. |
+![Groups list](/img/groups/groups-list.webp)
 
-A team itself has no policies, guardrails, or behavior rules — those are always per-agent. A team is a visibility and access concept, not a governance container.
+The list shows each group's name, description, and status (**Active** or **Disabled**), and has a search box. Groups synced from your identity provider carry a **Provider-managed** badge. Click a row to open the group.
 
-## Teams list
+## What membership controls
 
-Click **Organization** in the sidebar. The page opens on the **Teams** tab by default.
+- **Which agents a person sees.** People without the Admin role see only the agents that are members of their groups, together with those agents' dashboard figures and governance events. A person in no group sees no agents. Admins see every agent.
+- **What access people hold.** Access roles assigned to a group apply to its user members.
+- **What access agents hold.** Agent roles linked to a group attach to its agent members.
 
-![Teams list](/img/teams/teams-list.webp)
+Only OpenBox-managed and migrated groups affect which agents a person sees. Provider-managed and system-managed groups do not.
 
-The list shows one row per team. Each row displays the team's icon and name, an **Active** badge if the team is active, the description, and inline counts of how many agents and members the team has. Per-row actions: **View**, **Edit**, **Delete**.
+A group has no policies, guardrails, or behavior rules of its own.
 
-A **Search** box at the top filters teams by name or description. Use the **Create Team** button (top right of the Organization page) to add a new team.
+## Create a group
 
-## Team detail page
+1. Open **Identity & Access → Directory → Groups**
+2. Click **Create group**
+3. Enter a **Name** and, optionally, a **Description**
+4. Click **Create group**
 
-Click the **eye** icon on a team row to open its detail page. The header shows the team's icon, name, an **Active** badge if the team is active, description, agent count, member count, and created date. An **Edit Team** button sits to the right of the header. Below the header are two tabs.
+![Create group dialog](/img/groups/create-group.webp)
 
-![Team detail page on the Members tab](/img/teams/team-detail-members.webp)
+## Group detail
 
-### Members tab
+The header shows the group's name, description, and status. Six tabs sit below it.
 
-Lists every user assigned to the team. A search box filters by name or email.
+| Tab | What it holds |
+|-----|---------------|
+| **Overview** | Source, status, description, and the **Edit**, **Disable** / **Enable**, and **Delete** buttons |
+| **Members** | The people and agents in the group |
+| **Roles** | Access roles assigned to the group, and its effective access |
+| **Agent roles** | Agent roles linked to the group |
+| **Owners** | The people who own the group |
+| **Activity** | Identity and access changes related to the group |
 
-Per-member actions sit behind the **⋯** menu in the Actions column: **Edit** (opens the same modal as Identity & Access → Directory → People → Edit, where team assignments are managed) and **Delete**.
+![Group Overview tab](/img/groups/group-overview.webp)
 
-<img src="/img/teams/edit-member-modal.webp" alt="Edit Member modal showing role selector and team assignments" style={{maxWidth: 400, height: 'auto'}} />
+### Members
+
+Filter by **All**, **Users**, or **Agents**, or search by name. Use **Add user** or **Add agent** to add a member. **Remove** takes the member out of this group only: they lose the access inherited through it, and their other memberships and direct assignments are unchanged.
+
+![Group Members tab](/img/groups/group-members.webp)
+
+You can also choose an agent's groups when you [register it](/dashboard/agents/registering-agents), or change them later in the agent's [settings](/dashboard/agents/agent-settings).
+
+### Roles
+
+**Assign role** grants an [access role](/administration/identity-and-access#roles) to the group, and it applies to user members. **Revoke** removes it; members keep the access only if another assignment gives it to them. The **Effective access** panel lists what the group grants and the path each grant flows through.
+
+![Group Roles tab](/img/groups/group-roles.webp)
+
+### Agent roles
+
+**Link agent role** attaches an [agent role](/administration/identity-and-access#agent-roles-and-resource-access) to every agent member, including agents added later. User members are unaffected. When you unlink a role, the agents lose its grants immediately unless they hold it directly or through another group.
+
+![Group Agent roles tab](/img/groups/group-agent-roles.webp)
+
+### Owners
+
+**Add owner** records a person as an owner. Owners do not receive the group's access; ownership and membership are separate.
+
+![Group Owners tab](/img/groups/group-owners.webp)
+
+## Edit, disable, or delete a group
+
+These buttons are on the **Overview** tab.
+
+| Action | Effect |
+|--------|--------|
+| **Edit** | Changes the name and description |
+| **Disable** | The group stops granting its roles to its members. **Enable** restores it |
+| **Delete** | Members lose the access they inherited, access role assignments are revoked, and agent role links are removed. You type the group name to confirm. Agents are not deleted, and audit history keeps the group name |
+
+## Provider-managed groups
+
+Membership of a provider-managed group is managed in Okta and synced into OpenBox. It grants nothing until you assign roles on the **Roles** tab, and it has no **Edit**, **Disable**, or **Delete** buttons. See [Identity & Access](/administration/identity-and-access) for the identity provider settings.
 
 :::warning
-The Delete button on a team member removes the user from the **entire organization**, not just from this team. To remove a user only from this team, use **Edit** and uncheck this team in the member's team list.
+Assigning the Developer role to a provider-managed group means people your directory adds to it hold Developer and raise your billed seat count.
 :::
 
-To add a user to a team, go to **Identity & Access → Directory → People**, then either invite a new member or edit an existing one and assign the team there. There is no "add member" button on the team detail page itself.
+## Multi-agent timeline
 
-When the role on the Edit Member modal is set to **Admin**, the **Team Assignments** section is hidden — administrators have access to every team without needing per-team assignment.
-
-### Agents tab
-
-Lists every agent assigned to the team and renders [Multi-Agent Sessions](./multi-agent-sessions) beneath the list. The agent list is the same data as the global Agents page, filtered to this team.
-
-![Agents tab of the team detail page](/img/teams/agents-tab.webp)
-
-## Creating a team
-
-1. Click **Organization** in the sidebar (the page opens on the **Teams** tab)
-2. Click **Create Team**
-3. Fill in **Name**, optional **Description**, and pick an **Icon**
-4. Save
-
-The team is created empty. Assign members to it from **Identity & Access → Directory → People** (invite a new member or edit an existing one and add the team). Assign agents to it from each agent's **General Settings**.
-
-## Editing a team
-
-From the team detail page, click **Edit Team** (top right). The edit form exposes the same fields as create: name, description, icon. Member and agent assignments are managed elsewhere — see the [Members tab](#members-tab) and each agent's **General Settings**.
-
-## Deleting a team
-
-Click the trash icon on a row in the Teams list and confirm. Deleting a team unassigns its members and removes its agent assignments. The agents themselves are not deleted — they just lose that team assignment.
-
-## What is and isn't team-scoped
-
-A common point of confusion. Teams scope **visibility and access**, not governance.
-
-**Team-scoped:**
-
-- Which agents a non-administrator user can see
-- Which sessions and governance events appear in their dashboards
-- Which runs show up in Multi-Agent Sessions
-- Dashboard tiles (Governance Feed, Trust Ledger, Policy Activity, Violation Heatcal, and others) when viewed by a non-administrator
-
-**Not team-scoped:**
-
-- Policies, guardrails, and behavior rules — always per-agent
-- Approval routing — per-agent, not per-team
-- Roles — organization-wide (Admin, Developer, Viewer); team membership is a separate assignment layered on top
-- The agent itself — the agent runs and is governed independently of team membership
-
-Administrators see every team and every agent regardless of team membership.
+Some groups show a **View timeline** button in the header. See [Multi-Agent Sessions](./multi-agent-sessions).
 
 ## Permissions
 
-| Permission | Granted to |
-|---|---|
-| `create:team` | Admin |
-| `read:team` | Admin, Developer |
-| `update:team` | Admin |
-| `delete:team` | Admin |
-
-Viewer has no team permissions. The Teams page will appear empty for a Viewer and team-scoped actions will be unavailable.
-
-A Developer who is assigned to specific teams can only see and act on agents within those teams. A Developer who is not assigned to any team sees no agents.
+| Action | Permission | Built-in roles that hold it |
+|--------|------------|-----------------------------|
+| View groups | `read:openbox_group` | Admin, Developer, Viewer, SOC, Policy-author |
+| Create, edit, disable, delete | `create:openbox_group`, `update:openbox_group`, `delete:openbox_group` | Admin, Policy-author |
+| Add or remove members | `manage:openbox_group_membership` | Admin, Policy-author |
+| Add or remove owners | `manage:openbox_group_ownership` | Admin, Policy-author |
+| Assign or revoke access roles | `manage:access_entitlement_assignment` | Admin, Policy-author |
+| Link or unlink agent roles | `manage:role` | Admin, SOC, Policy-author |
 
 ## Related
 
-- [Multi-Agent Sessions](./multi-agent-sessions) — visualize a single multi-agent run for this team
-- [Organization](../) — organization-level settings, members, and roles
-- [Agents](/dashboard/agents) — global agent list
+- [Multi-Agent Sessions](./multi-agent-sessions): one multi-agent run on a timeline
+- [Identity & Access](/administration/identity-and-access): roles, access grants, and API keys
+- [Agents](/dashboard/agents): the agent list

@@ -92,6 +92,6 @@ The sidebar on the Billing page shows your current plan, month-to-date spend, ne
 
 ## Related
 
-- **[Organization](/administration/organization)**: Teams, members, and settings
+- **[Organization](/administration/organization)**: Settings, audit log, webhooks, and security
 - **[Guardrails](/trust-lifecycle/authorize/guardrails)**: The eight guardrail types
 - **[Identity & Access](/administration/identity-and-access)**: Roles and permissions, including billing permissions

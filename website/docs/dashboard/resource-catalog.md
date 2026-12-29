@@ -64,4 +64,4 @@ Retire a resource instead of deleting it to preserve its grant history in the au
 ## Related
 
 - **[Agent IAM Gate](/trust-lifecycle/authorize/agent-iam-gate)**: How the catalog is enforced in the authorization pipeline
-- **[Agent Settings](/dashboard/agents/agent-settings)**: Pause or revoke an individual agent's access entirely
+- **[Agent Settings](/dashboard/agents/agent-settings)**: Suspend an individual agent's access entirely

@@ -573,7 +573,7 @@ const sidebars = {
           items: [
             {
               type: 'category',
-              label: 'Teams',
+              label: 'Groups',
               link: {
                 type: 'doc',
                 id: 'administration/organization/teams/index',

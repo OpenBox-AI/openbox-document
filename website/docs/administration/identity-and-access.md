@@ -27,7 +27,7 @@ A role is a named bundle of permissions assigned to people and groups. **Built-i
 
 | Built-in role | What it is for |
 |---------------|----------------|
-| **Administrator** (`Admin`) | Full control: teams, members, organization settings, billing, API keys, SSO, and identity administration |
+| **Administrator** (`Admin`) | Full control: members, groups, organization settings, billing, API keys, SSO, and identity administration |
 | **Developer** | Create and manage agents, projects, AI Inventory resources, and webhooks. Cannot change organization settings or billing |
 | **Viewer** | Read-only access to agents, logs, reports, and the catalogs |
 | **Security Operations** (`SOC`) | Read access to agents and logs, plus managing authorization configuration, principals, and roles, and acknowledging identity-bridge incidents |
@@ -79,6 +79,6 @@ The full key is shown **once**, when it is created. Copy it then; only a hash is
 
 ## Related
 
-- **[Organization](/administration/organization)**: Teams, members, and settings
+- **[Organization](/administration/organization)**: Settings, audit log, webhooks, and security
 - **[Platform Operations](/administration/platform-operations)**: Platform API keys and webhooks
 - **[Billing & Plans](/administration/billing-and-plans)**: Billing permissions (`read:billing`, `write:billing`)

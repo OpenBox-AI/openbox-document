@@ -20,7 +20,7 @@ Every AI agent you want to govern with OpenBox needs to be registered first. Reg
    - **Workflow Engine**: Temporal
    - **Agent Name**: Your agent name (e.g., "Customer Support Agent")
    - **Description**: What your agent does
-   - **Teams**: Assign to one or more teams
+   - **Groups**: Add the agent to one or more groups
    - **Icon**: Select an icon
 4. Configure **Initial Risk Assessment** and **Attestation** (see details below)
 5. Optionally link the runtime to a [Project](/dashboard/projects) for repository lineage
@@ -48,7 +48,7 @@ Choose one of **Temporal**, **LangGraph**, **LangChain**, **Mastra**, **Crew AI*
 | **Agent Name** | Yes | Human-readable name (e.g., "Customer Support Agent") |
 | **Agent ID** | Auto | Auto-generated unique identifier (e.g., "CSB-001") |
 | **Description** | No | What does this agent do? |
-| **Teams** | No | Assign to teams for access control |
+| **Groups** | No | Add the agent to groups for access control |
 | **Icon** | No | Visual identifier (headphones, code, trending-up, file-search, bot) |
 
 :::tip
@@ -68,7 +68,7 @@ If your organization uses [Projects](/dashboard/projects), you can link the new 
 This link lets OpenBox show the runtime in the agent's **Lineage** tab and connect future sessions to repository lifecycle events and governance snapshots.
 
 :::tip
-You can skip project lineage during registration and link the runtime later from [Agent Settings → Lineage](/dashboard/agents/agent-settings#lineage).
+Link the runtime while registering it. [Agent Settings → Lineage](/dashboard/agents/agent-settings#lineage) only changes the branch of a runtime that is already linked.
 :::
 
 ### Agent Identity
@@ -92,7 +92,7 @@ OPENBOX_WORKLOAD_PRIVATE_KEY="..."
 ```
 
 :::warning
-The API key and private key are shown **once** and cannot be recovered. Copy the block into your secrets manager before closing the dialog. If you lose them, rotate the API key from [Agent Settings → API Access](/dashboard/agents/agent-settings#api-access) and create a new identity from the agent's settings.
+The API key and private key are shown **once** and cannot be recovered. Copy the block into your secrets manager before closing the dialog. If you lose them, rotate the API key from [Agent Settings → Identity & Credentials](/dashboard/agents/agent-settings#identity--credentials) and create a new identity from the agent's settings.
 :::
 
 ### Initial Risk Assessment

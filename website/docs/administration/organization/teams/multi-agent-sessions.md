@@ -1,7 +1,7 @@
 ---
 title: Multi-Agent Sessions
-description: "Visualize agent activity, handoffs, and governance verdicts for a team's multi-agent runs in one timeline."
-llms_description: Per-team multi-agent run visualization
+description: "Visualize agent activity, handoffs, and governance verdicts for a group's multi-agent runs in one timeline."
+llms_description: Per-group multi-agent run visualization
 sidebar_position: 6
 tags:
   - observability
@@ -22,16 +22,25 @@ It answers questions like:
 
 ## Where to find it
 
-1. Click **Organization** in the sidebar (the page opens on the **Teams** tab)
-2. Click the **eye** icon on a team row to open its detail page
-3. Select the **Agents** tab
-4. Scroll past the agent list — Multi-Agent Sessions renders below
+The timeline belongs to a [group](./index.md) (formerly a team), on a page titled **Agent Team Timeline**.
 
-If your organization doesn't have Multi-Agent Sessions enabled, this view won't appear at all — contact your OpenBox admin. If the view is enabled but the team has no runs yet, the run selector renders empty.
+1. Click **Identity & Access** in the sidebar, then **Directory → Groups**
+2. Open a group
+3. Click **View timeline** in the group header
+
+The button appears only when all of these are true:
+
+- Multi-Agent Sessions is enabled for your organization
+- You hold the `read:team` permission (built-in Admin and Developer roles)
+- The group is OpenBox-managed or migrated, not provider-managed
+- The group has at least two agent members
+- At least one run involved two or more of those agents
+
+**Back to group** returns you to the group's **Overview** tab.
 
 ## Picking a run
 
-A dropdown at the top lists the team's 50 most recent multi-agent runs, newest first:
+The **Workflow run** dropdown at the top lists the group's 50 most recent multi-agent runs, newest first:
 
 ```
 May 13, 2026, 6:27 PM · 5 agents · Completed
@@ -49,7 +58,7 @@ Above the timeline:
 
 | Element | Meaning |
 |---|---|
-| **Run name** | Team name (the run inherits its label from the team it belongs to) |
+| **Run name** | The group name |
 | **Workflow ID** | Unique identifier for this run, shown below the name |
 | **Duration** | Wall-clock time from the run's first session start to its last session completion |
 | **Agents** | Number of agents that participated in the run |
@@ -62,6 +71,7 @@ Drives playback across the timeline.
 - **Play / pause** — animates the timeline cursor forward
 - **Speed selector** — `0.5x`, `1x`, `2x`, `5x`, `10x`, `20x`
 - **Scrubber** — click or drag to seek to any moment in the run
+- **Keyboard** — Space plays or pauses, the left and right arrows step, and Home returns to the start
 
 The graph and event stream both react to the cursor: nodes and bars highlight as their corresponding activity becomes "current".
 
@@ -124,13 +134,13 @@ Inbound and outbound messages for the selected agent or activity. Each entry sho
 
 Stats for the selected activity:
 
-- **Status** and **Duration**
+- **Duration**
 - **Tokens in / Tokens out** with a relative-distribution bar at the bottom
 - **Model**
 - **Cost** in USD
-- **Governance verdict** (`ALLOW`, `BLOCK`, or `WARN`)
+- **Governance** — the selected agent's most severe verdict in the run: `ALLOW`, `WARN`, or `BLOCK`
 
-The governance value is currently a label only — there's no graph or stream indicator that highlights a `BLOCK` verdict separately from an `ALLOW`. To investigate blocked operations, cross-reference the agent from the [Agents](/dashboard/agents) page.
+The governance value is a label only: the graph and event stream do not highlight a `BLOCK` verdict separately from an `ALLOW`. To investigate blocked operations, open the agent from the [Agents](/dashboard/agents) page.
 
 <img src="/img/multi-agent-sessions/detail-metrics.webp" alt="Detail pane Metrics tab showing status, duration, tokens, cost, and governance verdict" style={{maxWidth: 400, height: 'auto'}} />
 
@@ -152,6 +162,7 @@ If the run produced more activity than this view can display, an amber alert ban
 
 ## Related
 
+- [Groups](./index.md) — manage the group's members
 - [Agents](/dashboard/agents) — per-agent sessions and event logs
 - [Approvals](/approvals) — reviewing approval requests across all agents (not surfaced in this view)
 - [Getting Started](/getting-started) — wiring up an SDK that emits multi-agent runs

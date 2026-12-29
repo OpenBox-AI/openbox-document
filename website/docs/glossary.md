@@ -320,7 +320,7 @@ An interactive dashboard view showing the complete execution timeline of an agen
 
 ## Signing Required
 
-A per-agent setting on agents created before workload identity that controls whether OpenBox rejects unsigned governance requests. New agents use [workload identity](/core-concepts/agent-identity) instead. A newly provisioned DID key is not enforced; once an operator clicks **Enable Signed Requests** in [Agent Settings → API Access](/dashboard/agents/agent-settings#signed-requests), requests that aren't signed by the agent's [AIP](#aip-agent-identity-protocol) identity are rejected.
+A per-agent setting on agents created before workload identity that controls whether OpenBox rejects unsigned governance requests. New agents use [workload identity](/core-concepts/agent-identity) instead. A newly provisioned DID key is not enforced; once an operator clicks **Enable Signed Requests** in [Agent Settings → Identity & Credentials](/dashboard/agents/agent-settings#signed-requests), requests that aren't signed by the agent's [AIP](#aip-agent-identity-protocol) identity are rejected.
 
 **Enable Signed Requests** becomes available once an agent has a provisioned DID key. Signing can then be turned off only by revoking the identity key.
 

@@ -48,7 +48,7 @@ The main table displays:
 | **Violations 24h** | Number of violations in the last 24 hours |
 | **Verification** | Real-time attestation status |
 | **Last Active** | Time since last activity |
-| **Actions** | Menu for View Details, Settings |
+| **Actions** | Menu for View Details, Rotate API Key, Revoke Agent |
 
 ### Status Indicators
 
@@ -73,7 +73,8 @@ The main table displays:
 Click the **⋮** menu on any row to:
 
 - **View Details** - Navigate to agent detail page
-- **[Settings](/dashboard/agents/agent-settings)** - Go directly to agent settings
+- **Rotate API Key** - Replace the agent's API key; the current key stops working immediately
+- **Revoke Agent** - Revoke the agent's API key
 
 Or click anywhere on the row to view the agent detail.
 

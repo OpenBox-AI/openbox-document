@@ -66,7 +66,7 @@ Click the **Add Agent** button (top right) to register a new agent.
 
 The agent creation form includes:
 
-- **Teams** and **Icon** selection
+- **Groups** and **Icon** selection
 - **API Key Generation** (copy once)
 - **Initial Risk Assessment** (**[Risk Profile](/trust-lifecycle/assess)**)
 - **Attestation** (**[Execution Evidence](/administration/attestation-and-cryptographic-proof)**)

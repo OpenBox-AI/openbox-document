@@ -144,5 +144,5 @@ Filter the queue by:
 
 ## Next Steps
 
-1. **[Organization Settings](/administration/organization)** - Manage teams, roles, and organization configuration
+1. **[Identity and Access](/administration/identity-and-access)** - Manage members, groups, and roles
 2. **[Monitor Sessions](/trust-lifecycle/monitor)** - Review the full session context with [Session Replay](/trust-lifecycle/session-replay) before approving or rejecting

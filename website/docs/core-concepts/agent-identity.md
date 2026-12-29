@@ -50,7 +50,7 @@ Three older methods remain for agents that already exist. You cannot choose them
 | **Legacy unsigned** | The API key alone authenticates the request | `OPENBOX_API_KEY` |
 | **Okta (legacy)** | An Okta-issued key signs an assertion | `OPENBOX_OKTA_AGENT_PRIVATE_KEY` |
 
-For a DID agent, **Settings → API Access** still offers provisioning a DID, rotating the key, and enforcing signed requests; see [Agent Settings](/dashboard/agents/agent-settings#api-access).
+For a DID agent, **Settings → Identity & Credentials** still offers provisioning a DID, rotating the key, and enforcing signed requests; see [Agent Settings](/dashboard/agents/agent-settings#identity--credentials).
 
 ## Which SDKs support it
 

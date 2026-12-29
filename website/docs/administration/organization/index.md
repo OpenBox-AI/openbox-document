@@ -1,6 +1,6 @@
 ---
 title: Organization
-description: "Configure your organization settings: Manage teams, members, SSO, and notification settings in one place for all your AI agents."
+description: "Configure your OpenBox organization: settings, audit log, webhooks, and security including SSO and MFA for all your AI agents."
 llms_description: Managing your OpenBox organization
 sidebar_position: 8
 tags:
@@ -15,9 +15,9 @@ The Organization page has four tabs: **Settings**, **Audit Log**, **Webhooks**, 
 ![Organization](/img/Organization.webp)
 
 
-## Teams
+## Groups (formerly Teams)
 
-Organize agents and members into teams for access control. See [Teams](./teams) for the full reference.
+Teams are now groups, under **Identity & Access → Directory → Groups** rather than the Organization page. See [Groups](./teams) for the full reference.
 
 ## People, Roles, and API Keys
 
@@ -80,11 +80,9 @@ View all organization activity:
 
 Filter audit log by:
 
-- Date range
+- Search text
 - Event type
-- User
-- Agent
-- Team
+- Time range
 
 See [Audit Log](/administration/organization-audit-log) for details.
 

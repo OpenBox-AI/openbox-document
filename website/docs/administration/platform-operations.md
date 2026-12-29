@@ -32,7 +32,7 @@ OpenBox signs each payload; verify the signature before trusting the body.
 ## API Keys (Platform Management API)
 
 :::note Not the same as an agent's API key
-An agent's `obx_live_*` / `obx_test_*` key (see [Agent Settings → API Access](/dashboard/agents/agent-settings#api-access)) authenticates that **agent's own governance traffic**: the requests the SDK sends when the agent runs.
+An agent's `obx_live_*` / `obx_test_*` key (see [Agent Settings → Identity & Credentials](/dashboard/agents/agent-settings#identity--credentials)) authenticates that **agent's own governance traffic**: the requests the SDK sends when the agent runs.
 
 Platform API keys, documented here, authenticate calls **to OpenBox's own management API**, for example, scripting agent registration or pulling audit-log exports. They belong to your organization, not to any one agent.
 :::
@@ -58,5 +58,5 @@ Contact OpenBox to enable a gated flag for your organization.
 
 ## Related
 
-- **[Agent Settings → API Access](/dashboard/agents/agent-settings#api-access)**: Per-agent credentials, not platform credentials
+- **[Agent Settings → Identity & Credentials](/dashboard/agents/agent-settings#identity--credentials)**: Per-agent credentials, not platform credentials
 - **[Organization](/administration/organization)**: Notification integrations and organization settings
