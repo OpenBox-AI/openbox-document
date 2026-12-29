@@ -17,68 +17,27 @@ The Verify phase validates that agents act in alignment with their stated goals.
 
 Access via **Agent Detail → Verify** tab.
 
-## Sub-tabs
+The tab shows one session at a time: a session selector, a summary card (goal alignment and integrity), and the execution evidence.
+
+## Session View
 
 ### Goal Alignment
 
-Monitor alignment between agent actions and stated goals.
+The left side of the summary card shows how many of the session's goal checks were aligned. Each check covers one segment of work between user prompts.
 
-#### Session Selector
+| Status | Meaning |
+|--------|---------|
+| **GOAL ALIGNED** | All checks aligned; the percentage is the share of aligned checks |
+| **GOAL DRIFT DETECTED** | At least one check drifted |
+| **NOT YET CHECKED** | No checks have run for this session; no score is shown |
 
-A dropdown at the top of the tab to pick which session to inspect, including session metadata such as ID, status, and duration.
+When drift is detected, click **Explain Drift** to open the **Reasoning Trace**: each check with its result and reasoning, with shortcuts to **Session Replay** and **Create Rule** (opens the behavioral rules in Authorize).
 
-#### Alignment Score
+For drift across all sessions, see the trend and recent drift events on [Monitor](/trust-lifecycle/monitor).
 
-A 0% – 100% score indicating how well actions match goals:
+### Conversation Segments
 
-| Range | Status | Meaning |
-|-------|--------|---------|
-| **90% – 100%** | Excellent | Actions strongly aligned with goals |
-| **70% – 89%** | Good | Minor deviations, acceptable |
-| **50% – 69%** | Warning | Notable drift, review recommended |
-| **Below 50%** | Misaligned | Significant deviation, action required |
-
-#### Alignment Score Card
-
-The hero component shows:
-
-- **Circular gauge** with current score
-- **Status text** (WELL ALIGNED / DRIFT DETECTED / MISALIGNED)
-- **Trend indicator** (↑/↓/→)
-- **Check statistics** (e.g., "47/50 aligned")
-- **Actions**: View Trend, Configure
-
-#### Goal Aligned
-
-For a selected session, this card shows how closely actions matched the declared goal. When drift is detected, it highlights the specific violating action for faster investigation.
-
-#### Alignment Trend
-
-Line chart showing alignment over time:
-
-- 7-day / 30-day / All time views
-- Threshold line (default: 70%)
-- Color-coded data points
-
-#### Drift Events
-
-When alignment drops below threshold, a drift event is logged:
-
-| Field | Description |
-|-------|-------------|
-| **Session ID** | Affected session |
-| **Goal** | Stated goal at time of drift |
-| **Alignment Score** | Score when drift detected |
-| **Reason** | LLM-generated explanation |
-| **Actions** | Review event evidence, Dismiss |
-
-#### Session Breakdown
-
-Table of sessions with alignment scores:
-
-- Filter: All / Drift Only / Aligned Only
-- Search by goal keyword
-- Click to inspect execution evidence for that session
+A long conversation can be split into segments, for example after inactivity or at a size limit. The closed segment reads **Sealed**, and the next activity continues in a new segment. Use **Prev** / **Next** to move between segments, or **View conversation** to see them together. To stop a sealed conversation, use **Terminate conversation**; it applies when the agent next becomes active.
 
 ### Execution Evidence
 
@@ -86,7 +45,7 @@ Cryptographic attestation for tamper-proof audit trails.
 
 #### Integrity Verified
 
-Confirms all events in the selected session have valid cryptographic proofs. Typical details include Merkle root, chain/proof status, and signature verification.
+The right side of the summary card reports the integrity of the selected session, with its event count, Merkle root, hash chain, and signature status. It reads **INTEGRITY PENDING** until the session completes. Active sessions also offer **Terminate** here.
 
 #### Session Integrity
 
@@ -98,7 +57,7 @@ Each session generates:
 
 #### Proof Certificate
 
-Exportable certificate containing:
+The proof recorded for a session includes:
 
 ```
 Session: ses_a1b2c3d4e5f6
@@ -117,22 +76,24 @@ Use for compliance audits and legal evidence. For designated operations, the [Pr
 
 #### Workflow Metadata
 
+Cards above the event log show, with copy buttons:
+
 - **Workflow ID** - Identifier of the Temporal workflow that orchestrated the session
 - **Run ID** - Unique execution instance ID (UUID) for this run
 - **Task Queue** - Temporal worker queue that processed the session
 
 #### Event Log Timeline
 
-Timeline view provides a detailed, filterable table of execution events with timestamps, event types, durations, and evidence hashes.
+Timeline view provides a table of execution events with timestamp, event type, activity, verdict, Merkle proof status, and duration. Filter by **All Events**, **ActivityCompleted**, **SignalReceived**, or **Workflow Events**.
 
 In the **Details** column, click the **eye icon** to open the event detail modal.
 
-The modal includes:
+The modal has four tabs:
 
-- **Cryptographic Proof** - Event index, span count, tree depth, and Merkle-tree position/proof
+- **Proof** (opens first) - Event hash, digital signature, hash chain link, and Merkle-tree position and verification path
 - **Input** - Full event input payload
 - **Output** - Full event output payload
-- **Overview** - Core metadata (OpenBox ID, activity type, duration, workflow ID, created timestamp)
+- **Overview** - Core event metadata
 
 Use Timeline view when you need event-by-event inspection.
 
@@ -146,9 +107,13 @@ Use Tree View when you need execution-path reasoning:
 - Expand nodes to inspect how each step led to the next action
 - Correlate timing and spans to understand why an execution path was taken
 
+A tool call sent through OpenBox is marked **Secure tool call** when the exchange is signed, or **Relayed** when it was recorded but not signed.
+
 #### Watch Replay
 
-Opens [Session Replay](/trust-lifecycle/session-replay) so you can walk through session execution step by step.
+Opens [Session Replay](/trust-lifecycle/session-replay) so you can walk through session execution step by step. It is enabled once the session has ended and its proof is ready.
+
+For sessions with model calls routed through a gateway, a routing panel below the event log shows which provider served each call; see [Routing Integrity](/developer-guide/openrouter/routing-integrity).
 
 ### Forensics On A Misbehaving Session
 
@@ -157,8 +122,8 @@ When a session halted or shows repeated drift, the [Cognitive Debugger](/trust-l
 ## Integration with Other Phases
 
 - **Authorize**: Drift patterns can trigger behavioral rules
-- **Adapt**: Repeated drift generates policy suggestions
-- **Monitor**: Alignment annotations appear in [Session Replay](/trust-lifecycle/session-replay)
+- **Adapt**: Violation patterns and recent violations surface in Insights
+- **Monitor**: Alignment trend and recent drift events appear on the Overview tab
 
 :::note 🆕 Goal alignment is observational today
 Alignment scoring here is post-hoc: it scores actions against the stated goal after they happen. Whether continuous alignment scoring becomes a real-time Authorize trigger (capable of a live BLOCK/HALT on drift, rather than a score reviewed afterward) is being decided. If that lands, it will be documented as a behavioral-rule trigger type on the [Authorize](/trust-lifecycle/authorize/behaviors) page, with this page linking to it rather than duplicating the mechanism.
@@ -168,4 +133,4 @@ Alignment scoring here is post-hoc: it scores actions against the stated goal af
 
 Based on alignment results and detected patterns:
 
-→ **[Adapt](/trust-lifecycle/adapt)** - Review policy suggestions, handle agent-specific approvals, and watch trust evolve over time
+→ **[Adapt](/trust-lifecycle/adapt)** - Review violation patterns, handle agent-specific approvals, and watch trust evolve over time

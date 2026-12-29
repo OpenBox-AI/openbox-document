@@ -34,7 +34,7 @@ flowchart LR
 | **[Authorize](/trust-lifecycle/authorize)** | Authorize | Define allowed behaviors | Guardrails, policies, behavioral rules |
 | **[Monitor](/trust-lifecycle/monitor)** | Monitor | Observe runtime execution | Sessions, metrics, telemetry |
 | **[Verify](/trust-lifecycle/verify)** | Verify | Validate goal alignment | Drift detection, attestation |
-| **[Adapt](/trust-lifecycle/adapt)** | Adapt | Evolve trust over time | Policy suggestions, trust recovery |
+| **[Adapt](/trust-lifecycle/adapt)** | Adapt | Evolve trust over time | Approvals, violation patterns, trust recovery |
 
 ## Trust Score
 
@@ -63,7 +63,7 @@ The Trust Score maps to Trust Tiers that determine governance strictness. Tier 1
 3. Agent begins operation
 4. **Monitor** - Observe sessions and metrics
 5. **Verify** - Check goal alignment
-6. **Adapt** - Review suggestions, adjust policies
+6. **Adapt** - Review violation patterns, adjust policies
 
 ### Ongoing Governance
 
@@ -72,7 +72,7 @@ The lifecycle is continuous. As agents operate:
 - Behavioral scores update based on compliance
 - Alignment scores update based on goal checks
 - Trust Tiers adjust automatically
-- Policy suggestions emerge from patterns
+- Violation patterns are surfaced for review
 
 ## Navigating the Lifecycle
 
@@ -82,7 +82,7 @@ In Agent Detail, click the phase tabs:
 - **Authorize** - Manage guardrails, policies, behavioral rules
 - **Overview** (Monitor phase) - View metrics and telemetry; **Sessions** lists the agent's sessions
 - **Verify** - Check alignment, view attestations
-- **Adapt** - Review suggestions, handle approvals
+- **Adapt** - Review insights, handle approvals
 
 ## Next Steps
 

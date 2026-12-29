@@ -48,71 +48,60 @@ Higher Risk Profile Score = lower inherent risk = higher Trust Score ceiling.
 
 The Assess tab shows:
 
-### Predicted Trust Tier
+### Trust Score
 
-The Assess tab displays the **Predicted Trust Tier** card with:
+The **Trust Score** card displays:
 
-- **Sub-scores** for each Risk Profile category (shown as weighted contributions):
-  - Base Security (out of 0.25)
-  - AI-Specific (out of 0.45)
-  - Impact (out of 0.30)
-- **Risk Profile Score** — the combined score out of 100
-- **Trust Score Calculation** — shows how the Risk Profile score feeds into the overall Trust Score:
-  - Risk Profile × 40%
-  - Behavioral (Initial) × 35%
-  - Alignment (Initial) × 25%
-- **Trust Score** and **Trust Tier** classification
+- The current **Trust Score** (0-100) and its Trust Tier: Tier 1 (90-100), Tier 2 (75-89), Tier 3 (50-74), Tier 4 (25-49), or Untrusted (0-24)
+- The three components and their weights:
+  - BASE (the Risk Profile Score) × 40%
+  - Behavioral Compliance × 35%
+  - Alignment Consistency × 25%
+- When the score was last updated
 
 ### Risk Profile Category Breakdown
 
-A detailed breakdown of how the trust score is calculated across weighted categories:
+The **Risk Profile Breakdown** card shows each category's weighted contribution, its risk level as a percentage, and the value chosen for each parameter. A lower contribution means lower risk.
 
-- **Base Security** (25%): attack surface and classic security factors
-- **AI-Specific Risk** (45%): model behavior, sensitivity, and criticality
-- **Impact Assessment** (30%): confidentiality, integrity, availability, and safety impact
+| Category | Weight | Contribution out of |
+|----------|--------|---------------------|
+| **Base Security**: attack surface and classic security factors | 25% | 5.00 |
+| **AI-Specific Risk**: model behavior, sensitivity, and criticality | 45% | 9.00 |
+| **Impact Assessment**: confidentiality, integrity, availability, and safety impact | 30% | 6.00 |
 
 ### Trust Score Impact
 
-Example from the UI (low-risk agent):
+Example for a low-risk agent:
 
 ```
-Base Security:    0.00 / 0.25
-AI-Specific:      0.05 / 0.45
-Impact:           0.00 / 0.30
-Risk Profile Score: 98 / 100
-
 Trust Score Calculation:
-  Risk Profile:   98 × 40% = 39.2
-  Behavioral (Initial):  100 × 35% = 35.0
-  Alignment (Initial):   100 × 25% = 25.0
+  BASE (Risk Profile):    98 × 40% = 39.2
+  Behavioral Compliance: 100 × 35% = 35.0
+  Alignment Consistency: 100 × 25% = 25.0
   ─────────────────────────────────
-  Trust Score:            99.2 → TIER 1
+  Trust Score:            99.2 → Tier 1
 ```
 
 New agents start with 100% behavioral and alignment scores. Trust tier may decrease based on runtime violations and goal drift.
 
 ### Assessment History
 
-Timeline of Risk Profile changes with:
-- Change date
-- Previous vs. new values
-- Change reason
-- User who made the change
+A paged table of past evaluations, with a **Refresh** button. Columns:
+
+- Date, Trust Score, and Trust Tier
+- BASE, Behavioral, and Alignment component values
+- Change from the previous score
+- Trigger (what caused the evaluation) and who or what evaluated it
 
 ### Trust Score History
 
-A line chart of trust score over time with selectable ranges (for example 7d, 30d, 90d, 1y).
+A line chart of trust score over time with selectable ranges: 7d, 30d (default), 90d, and 1y.
 
-Tier threshold overlays help show when an agent moves between tiers.
+A legend shows the tier ranges, and hovering a point shows the tier at that time.
 
 ### Events Affecting Trust Score
 
-A table of score-impacting events, such as:
-
-- Policy violations
-- Tier promotions or demotions
-
-Each row includes timestamp, event type, impact direction, and score delta.
+A paged list of score-impacting events. Each entry shows whether the score increased, decreased, or was initialized, the change in points, the score before and after, any tier change, the reason, and the date.
 
 ## Re-Assessment
 
@@ -123,7 +112,7 @@ Trigger a re-assessment when:
 - Compliance requirements change
 - After significant incidents
 
-Click **Re-assess Risk** to update Risk Profile parameters.
+To change the risk level, go to **Agent Detail → Settings → Risk Configuration**, select a level, and click **Update Risk Level**.
 
 ## Next Phase
 

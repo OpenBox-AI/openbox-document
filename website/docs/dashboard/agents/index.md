@@ -91,7 +91,7 @@ Click any agent to view its detail page with these tabs:
 - **[Authorize](/trust-lifecycle/authorize)** - Guardrails, policies, and behavioral rules
 - **[Monitor](/trust-lifecycle/monitor)** - Operational dashboard and telemetry
 - **[Verify](/trust-lifecycle/verify)** - Goal alignment and drift detection
-- **[Adapt](/trust-lifecycle/adapt)** - Trust evolution and policy suggestions
+- **[Adapt](/trust-lifecycle/adapt)** - Approvals, trust evolution and violation insights
 - **[Lineage](/core-concepts/agent-lineage)** - Repository, branch, runtime, session, and governance snapshot history when the agent is linked to a [Project](/dashboard/projects)
 - **[Settings](/dashboard/agents/agent-settings)** - Agent configuration, risk profile, API keys, and lifecycle management
 

@@ -36,6 +36,16 @@ What each plan includes, as shown on **Compare plans**:
 
 Subscriptions are billed monthly only; there is no annual price.
 
+### Upgrade with a promo code
+
+A promo code can be used only when you upgrade from **Free** to **Growth**:
+
+1. On **Compare plans**, start the upgrade to Growth
+2. Click **Have a promo code?**, enter the code, and click **Apply**
+3. Check the discounted amount due today and the monthly charge, then click **Upgrade to Growth**
+
+If you type a code, apply it or clear it before you upgrade. The upgrade button stays off until you do. The discount then appears on your invoices and in the **Next charge** banner.
+
 ## Evaluations and AI checks
 
 An **evaluation** is a request for a governance decision. Every metered evaluation counts toward the plan's monthly **Evaluations** allowance, which resets each period.

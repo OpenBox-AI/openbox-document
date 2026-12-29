@@ -29,7 +29,7 @@ Ordinary ALLOW, CONSTRAIN, or single BLOCK decisions are not trust incidents on 
 | Surface | Role |
 |---------|------|
 | **[Monitor](/trust-lifecycle/monitor)** | Recent Issues and drift events surface the underlying session; the session becomes a trust incident once it meets one of the criteria above |
-| **[Adapt → Insights](/trust-lifecycle/adapt#insights)** | Violation Patterns and the Agent Trust Timeline are built from trust incidents |
+| **[Adapt → Insights](/trust-lifecycle/adapt#insights)** | Violation Patterns and Trust Tier History are built from trust incidents |
 | **[Identity Bridge](/administration/identity-bridge)** | When connected, every trust incident is emitted as a CAEP signal to your identity provider; this is the only thing the Identity Bridge acts on |
 
 ## Related
