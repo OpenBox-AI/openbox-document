@@ -88,7 +88,7 @@ In the **Details** column, click the **eye icon** to open the event detail modal
 
 The modal has up to four tabs, depending on the event:
 
-- **Cryptographic Proof** (opens first) - Event index, span count, tree depth, a Merkle tree diagram, and the verification path
+- **Cryptographic Proof** (opens first) - Event index, span count, tree depth, a Merkle tree diagram, hash values (Merkle root, leaf hash, span hashes), and the verification path
 - **Input** - Full event input payload
 - **Output** - Full event output payload
 - **Overview** - Core event metadata

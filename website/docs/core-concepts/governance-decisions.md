@@ -63,7 +63,7 @@ OpenBox pauses the operation pending human approval.
 
 **Effect:**
 - Request appears in the Approvals queue with full context
-- SLA tracking shows whether the request is within SLA, at-risk, or breached
+- The approval card shows the time left before the request expires
 - [Session Replay](/trust-lifecycle/session-replay) shows the operation context and decision timeline
 - Once a reviewer approves or rejects, the operation proceeds or stops
 

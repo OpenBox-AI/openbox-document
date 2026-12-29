@@ -18,7 +18,7 @@ Access via **Agent Detail → Overview** tab (the Monitor phase; the tab bar lab
 
 ### Time Range Selector
 
-Use the time range selector in the top-right corner to control the reporting period for all dashboard widgets.
+Use the time range selector in the top-right corner to control the reporting period for the metrics and charts.
 
 | Option | Period |
 |--------|--------|
