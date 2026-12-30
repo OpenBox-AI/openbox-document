@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: "All configuration options for the OpenBox LangChain SDK: environment variables, DID signing, middleware parameters, and tool type mapping."
+description: "All configuration options for the OpenBox LangChain SDK: environment variables, DID identity, middleware parameters, and tool type mapping."
 llms_description: All LangChain SDK configuration options
 sidebar_position: 3
 tags:
@@ -10,6 +10,10 @@ tags:
 ---
 
 # Configuration
+
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
 
 The LangChain SDK is configured through explicit options passed to
 `create_openbox_langchain_middleware()`. In production, load connection and
@@ -32,16 +36,9 @@ applications pass them from `OPENBOX_URL` and `OPENBOX_API_KEY`.
 |----------|----------|---------|---------|
 | `OPENBOX_URL` | Yes | - | OpenBox Core base URL, passed as `api_url` |
 | `OPENBOX_API_KEY` | Yes | - | OpenBox API key, passed as `api_key` |
-| `OPENBOX_AGENT_DID` | Yes, unless disabled | - | DID assigned to this OpenBox agent |
-| `OPENBOX_AGENT_PRIVATE_KEY` | Yes, unless disabled | - | Base64 raw Ed25519 seed returned during identity provision or rotation |
+| `OPENBOX_AGENT_DID` | Agents created before workload identity | - | DID assigned to this OpenBox agent |
+| `OPENBOX_AGENT_PRIVATE_KEY` | Agents created before workload identity | - | Base64 raw Ed25519 seed returned during identity provision or rotation |
 | `OPENBOX_DEBUG` | No | `false` | Enable verbose SDK logging |
-
-:::note DID signing defaults
-DID signing is enabled by default for newly registered agents in OpenBox. If it
-has been explicitly disabled for the agent, `OPENBOX_AGENT_DID` and
-`OPENBOX_AGENT_PRIVATE_KEY` can be omitted. Otherwise, provide both values
-together.
-:::
 
 ## Middleware Parameters
 

@@ -30,7 +30,7 @@ Each time OpenBox evaluates an agent session, it records a governance event cont
 | **Timestamp** | UTC timestamp of the event |
 | **Agent** | The agent that triggered the governance evaluation |
 | **Event Type** | The type of governance event |
-| **Verdict** | Decision issued: ALLOW, <mark className="diff-mark">CONSTRAIN,</mark> BLOCK, HALT, or REQUIRE_APPROVAL |
+| **Verdict** | Decision issued: ALLOW, CONSTRAIN, BLOCK, HALT, or REQUIRE_APPROVAL |
 | **Reason** | Explanation for the verdict |
 | **Workflow/Run ID** | Identifiers for tracing the governance workflow execution |
 | **Approval Metadata** | Who approved/denied, when, and expiration (for approval workflows) |
@@ -52,7 +52,7 @@ OpenBox records every change to an agent's trust score:
 
 Each session's governance events are cryptographically signed, producing a tamper-proof proof certificate. See [Attestation & Cryptographic Proof](./attestation-and-cryptographic-proof.md) for details.
 
-<mark className="diff-mark">For designated operations, the [Proof Engine](/trust-lifecycle/proof-engine) adds a second, independently signed record of the actual Executor request/response alongside the governance decision. Evidence packs for those operations can cite both records, not just the decision.</mark>
+For designated operations, the [Proof Engine](/trust-lifecycle/proof-engine) adds a second, independently signed record of the actual Executor request/response alongside the governance decision. Evidence packs for those operations can cite both records, not just the decision.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Agent Settings
-description: "Configure individual agent settings: Set trust tier, assign policies, adjust monitoring level, and require approvals for specific actions."
-llms_description: Configure agent details and risk profile
+description: "How do you configure an agent in OpenBox? Use the Settings tab to manage details, credentials, access, trust evaluation, risk level, pausing and deletion."
+llms_description: Configure agent identity, access, risk and lifecycle
 sidebar_position: 3
 tags:
   - agent-management
@@ -9,196 +9,184 @@ tags:
 
 # Agent Settings
 
-The **Settings** tab on an agent's detail page lets you manage every aspect of the agent after it has been registered. Open it by navigating to **Agents → select an agent → Settings**, or by choosing **Settings** from the **⋮** actions menu in the agent table.
+The **Settings** tab on an agent's detail page manages an agent after it has been registered. Open it from **Agents → select an agent → Settings**.
 
-Settings is divided into five sections: [General](#general-settings), [Risk Configuration](#risk-configuration), [Lineage](#lineage), [API Access](#api-access), and [Danger Zone](#danger-zone).
+A menu on the tab switches between these sections:
+
+| Section | What you manage |
+|---------|-----------------|
+| [General](#general-settings) | Name, description, teams, tags |
+| [Identity & Credentials](#identity--credentials) | API key, identity verification, workload authentication |
+| [Access](#access) | Owner, roles, access enforcement |
+| [Lineage](#lineage) | Linked repository branch (only when agent lineage is enabled for your organization) |
+| [Trust Evaluation](#trust-evaluation) | Trust window and session flag threshold |
+| [Risk Configuration](#risk-configuration) | Risk level |
+| [Danger Zone](#danger-zone) | Suspend, pause, delete |
+
+Some controls are hidden or disabled when your account lacks the matching permission.
 
 ## General Settings
 
-![General Settings](/img/agents/settings-general.webp)
-
-Use this section to update the core identity and organizational assignment of the agent.
-
-| Field           | Description                                                                 |
-| --------------- | --------------------------------------------------------------------------- |
-| **Agent Icon**  | Change the icon from the built-in library or upload a custom image          |
-| **Agent Name**  | Editable display name shown throughout the dashboard                        |
-| **Description** | Free-text summary of what the agent does                                    |
-| **Teams**       | Multi-select dropdown to assign the agent to one or more teams              |
-| **Agent DID**   | Read-only [decentralized identifier](/core-concepts/agent-identity) (`did:aip:...`). Click to copy. Empty until identity is provisioned in [API Access](#api-access) |
-| **Tags**        | Add freeform tags for filtering and organization                            |
-
-Click **Save Changes** to persist any edits.
-
-:::tip
-You can reassign an agent to different teams at any time from this section — you are not limited to the team chosen during [registration](/dashboard/agents/registering-agents).
-:::
-
-## Risk Configuration
-
-This section displays the agent's current risk posture as determined by the [Risk Profile](/trust-lifecycle/assess) parameters.
-
-At a glance you can see:
-
-- **Trust Tier badge** — the agent's current tier (e.g. TIER 2)
-- **Risk Level label** — human-readable level (e.g. Medium)
-- **Trust Score** — the calculated 0–100 score
-
-Expand **View All Parameters** to inspect the full set of Base Security, AI-Specific, and Impact parameter values that produced the current score.
-
-### Recalculate Trust Score
-
-Click **Recalculate Trust Score** to trigger a fresh calculation based on the current parameter values. The panel shows a **Last calculated** timestamp so you can see when the score was last updated.
-
-### Adjust Risk Level
-
-Click **Adjust Risk Level** to modify the underlying risk profile parameters. See the [Assess](/trust-lifecycle/assess) documentation for a full description of each parameter and how it influences the trust score.
-
-## Lineage
-
-The **Lineage** section appears when the agent runtime is linked to a [Project](/dashboard/projects). Use it to inspect and update how the runtime maps back to repository history.
+![General settings](/img/agents/settings-general.webp)
 
 | Field | Description |
 |-------|-------------|
-| **Project** | Repository project the runtime belongs to. |
-| **Repository Agent** | Logical path-mapped agent inside the project. |
-| **Linked Branch** | Branch associated with this runtime. |
-| **Branch Status** | Whether the linked branch still exists in the connected repository. |
+| **Agent Name** | Display name shown in the dashboard |
+| **Description** | Free-text summary of what the agent does |
+| **Teams** | The [groups](/administration/organization/teams) the agent belongs to. Add or remove them here |
+| **Tags** | Freeform labels. Type a tag and press Enter |
 
-### Update Linked Branch
+Click **Save Changes** to apply your edits.
 
-Use the branch dropdown to move the runtime to another synced repository branch. This is useful when a developer changes feature branches, a runtime moves from development to staging, or the previous branch is deleted.
+## Identity & Credentials
 
-If the linked branch no longer exists, OpenBox shows a warning in the **Lineage** tab and in this settings section:
+![Identity & Credentials](/img/agents/settings-identity-credentials.webp)
+
+This section has three cards: **API Keys**, **Identity Verification** and **Workload Authentication**.
+
+### API Keys
+
+The API key (`obx_live_*` / `obx_test_*`) authenticates the agent's requests to OpenBox. The card shows the **Primary API Key** fully masked, with an **Active** badge and its **Last used** time.
+
+| Button | What it does |
+|--------|--------------|
+| **Rotate Key** | After you confirm, issues a new key and invalidates the current one immediately |
+| **Revoke Key** | After you confirm, removes the key. Anything using it stops working |
+| **Issue New Key** | Shown when the agent has no active key. Issues one |
+
+A new key is shown once, in the **Save Your Agent Credentials** dialog. Store it before you click **I've Saved the Credentials**.
+
+:::warning
+Rotating or revoking takes effect immediately. Running agent instances that use the old key fail to authenticate until you give them a new one.
+:::
+
+### Identity Verification
+
+The card shows how OpenBox verifies the agent's runtime: the method (**Provider workload identity** for new agents), a status (**Ready**, **Change pending**, **Setup required** or **Access paused**), the active identity and when it was last verified. Expand **Technical details** for the credential in use. When there is history, an **Authority history** table lists earlier assignments. Retained assignments are for diagnosis only and are never used as a fallback.
+
+See [Agent Identity](/core-concepts/agent-identity) for the concepts.
+
+### Workload Authentication
+
+This card shows the service account the runtime uses: **Authority** (OpenBox, Okta or Microsoft Entra ID), **Client ID** and **Key ID**. It shows **Not configured** until an identity is activated.
+
+To change the identity:
+
+1. Click **Manage runtime identity**.
+2. Select an unassigned identity from the active identity provider, or create one where the provider allows it. Enter a **Change reason** and click **Prepare candidate**.
+3. When the status is **Proof required**, the operator of the agent runtime proves possession of the candidate private key from the runtime. Expand **Runtime proof instructions** on the card for the SDK call.
+4. When the status is **Ready to activate**, click **Activate identity**, enter an activation reason and confirm.
+
+The current credential stays active until you activate the new one. Activation switches immediately, and the previous credential stops authenticating. A change expires if you don't activate it in time, and **Cancel change** discards it.
+
+### DID agents
+
+Agents created before [workload identity](/core-concepts/agent-identity#agents-created-before-workload-identity) verify with a `did:aip:` identifier and an Ed25519 key, or with the API key alone. New agents don't use a DID and don't show these controls.
+
+| Button | When it appears | What it does |
+|--------|-----------------|--------------|
+| **Provision DID** | The agent has no DID | Creates the DID and private key, shown once with `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`. Signing is not enforced yet |
+| **Change verification method** | Any agent without a workload identity | Moves between the OpenBox DID method and an Okta AI Agent identity |
+| **Enable signed requests** | The DID key exists but signing is not enforced | See [Signed requests](#signed-requests) |
+| **Rotate DID Key** | The agent has a DID | Issues a new private key, shown once. The current key keeps working until the runtime proves it holds the new one and the change commits |
+| **Revoke Identity Key** | The agent has a DID and you have `manage:principal` | After you type the agent name, disables the key immediately and returns the agent to API-key-only authentication. It cannot be undone |
+
+### Signed requests
+
+A newly provisioned DID key is not enforced: the card shows **Key provisioned, signing not enforced**, and OpenBox accepts requests on the API key alone.
+
+Deploy the private key to the agent, then click **Enable signed requests**. The runtime must prove it already holds the key. The change then commits, and every later request must carry a valid signature. Until it commits, the agent keeps working on its API key alone.
+
+:::warning
+To stop requiring signatures you have to revoke the identity key. To sign again, provision a new DID key and enable signed requests again.
+:::
+
+## Access
+
+![Access settings](/img/agents/settings-access.webp)
+
+| Card | What it shows or does |
+|------|-----------------------|
+| **Ownership & access** | **Owner**, number of **Groups** and **Access status**. Use **Set user owner** or **Set group owner** to change the owner, or **Resource Access** to open the organization's access grants |
+| **Roles** | [Agent roles](/administration/identity-and-access#agent-roles-and-resource-access) the agent holds, directly or through a group. **Attach role** adds one. Only directly attached roles can be detached here |
+| **Permission projection** | Read-only health of the organization's signed permission projection |
+| **Access enforcement** | How this agent applies Resource Access decisions: **Inherit**, **Monitor** or **Enforce**. Visible with `manage:authorization_config`. **Enforce** cannot be selected while projection health is unavailable, or when the organization's projection is in Enforce and not yet ready |
+
+## Lineage
+
+This section appears when agent lineage is enabled for your organization. For a runtime linked to a [Project](/dashboard/projects), it shows the **Project**, the **Project agent** and the **Version control branch**. An unlinked runtime shows **This runtime is not linked to an OpenBox project yet.**
+
+To move the runtime to another branch, select it and click **Update branch**. **View runtime lineage** opens the runtime's page in the project.
+
+If the linked branch no longer exists, the section menu marks **Lineage** with a warning icon and the section shows:
 
 ```
 Update linked branch to continue receiving lifecycle updates.
 ```
 
-Changing the linked branch affects future lineage attribution only. Existing sessions, governance snapshots, and lifecycle events remain preserved for audit history.
+## Trust Evaluation
 
-## API Access
+![Trust Evaluation settings](/img/agents/settings-trust-evaluation.webp)
 
-![API Access](/img/agents/settings-api-access.webp)
+| Field | Range | Default | Description |
+|-------|-------|---------|-------------|
+| **Trust Window Size** | 1–500 | 50 | Number of recent sessions in the rolling window used to evaluate trust. See [Trust Scores](/core-concepts/trust-scores) |
+| **Flag Threshold** | 1–100 | 5 | A session is flagged for review when its rule triggers reach this number |
 
-Manage how the agent authenticates with OpenBox. Two independent credentials live here:
+Click **Save Changes** to apply.
 
-- The **API key** (`obx_live_*` / `obx_test_*`) — the bearer token used on every request
-- The **agent identity** — a [`did:aip:`](/core-concepts/agent-identity) decentralized identifier and Ed25519 private key used to sign governance requests
+## Risk Configuration
 
-The panel shows the API key status and, once provisioned, the agent's DID and signing-enforcement state.
+![Risk Configuration](/img/agents/settings-risk-configuration.webp)
 
-| Detail              | Description                                              |
-| ------------------- | -------------------------------------------------------- |
-| **Primary API Key** | Masked key value with an **Active** status badge         |
-| **Created**         | Date the key was generated                               |
-| **Last used**       | Timestamp of the most recent API call made with this key |
-| **Agent DID**       | `did:aip:<uuidv5>` once identity is provisioned, otherwise empty |
-| **Require signed requests** | Whether OpenBox rejects governance requests for this agent that aren't AIP-signed |
+Choose one of four risk levels:
 
-### Rotate Key
+| Level | Intended for |
+|-------|--------------|
+| **Level 1 - Minimal Risk** | Read-only access, internal research, no external APIs |
+| **Level 2 - Low Risk** | Internal automation, limited writes, monitored external calls |
+| **Level 3 - Medium Risk** | Customer data access, external API calls, financial reads |
+| **Level 4 - High Risk** | Production admin, financial writes, PII access |
 
-Click **Rotate Key** to generate a new API key. The previous key is immediately invalidated. Copy the new key when prompted — it is only displayed once.
-
-:::warning
-Rotating a key invalidates the old key immediately. Any running agent instances using the old key will fail to authenticate until they are updated with the new key.
-:::
-
-### Revoke Key
-
-Click **Revoke Key** to permanently revoke the API key. This is a destructive action — the agent will no longer be able to authenticate and a new key must be generated before it can resume operations.
-
-### Provision DID
-
-Visible only when the agent has no identity yet (typically pre-AIP agents).
-
-![Provision DID](/img/agents/settings-api-access-provision.webp)
-
-Click **Provision DID** to generate a new Ed25519 keypair and assign the agent a `did:aip:` identifier. The **Save Your Agent Credentials** dialog opens with the new DID, the plaintext private key, and the SDK environment variables (`OPENBOX_AGENT_DID`, `OPENBOX_AGENT_PRIVATE_KEY`) pre-formatted for copy-paste into your agent's secret store.
-
-![Save Your Agent Credentials dialog](/img/agents/settings-api-access-credentials-dialog.webp)
-
-[Require signed requests](#require-signed-requests) is turned **on** in the same step — enforcement begins immediately.
+The **Current** label marks the level that matches the agent's present trust score tier. Select another level and click **Update Risk Level**. This replaces all the [risk profile parameters](/trust-lifecycle/assess) with that level's template and recalculates the trust score.
 
 :::warning
-The private key is shown **once** in this dialog and is not stored by OpenBox. Copy it (or the env-var block) before clicking **I've Saved the Credentials**. If you lose it, use [Rotate Private Key](#rotate-private-key).
+Updating the risk level also resets the behavioral and alignment components of the trust score to 100 and clears violation penalties.
 :::
-
-:::warning
-Enforcement starts the instant provisioning completes. If your agent is taking live traffic, deploy it with the new private key **before** clicking Provision DID, or any in-flight unsigned request will be rejected. For a soft cutover, untick **Require signed requests** straight after provisioning, deploy the key, then tick it again.
-:::
-
-### Rotate Private Key
-
-Visible once identity is provisioned.
-
-Click **Rotate Private Key** to issue a fresh Ed25519 keypair for the agent. The DID, API key, and governance history are unchanged. The new private key is shown once.
-
-| What changes | What stays the same |
-| --- | --- |
-| Private key (update the agent's secret) | DID |
-| | API key |
-| | Governance history |
-
-:::warning
-Signatures produced with the old key stop verifying as soon as the rotation completes. Update the agent's environment and redeploy before triggering rotation in production.
-:::
-
-### Require signed requests
-
-A checkbox that appears once the agent has a DID, controlling whether OpenBox rejects unsigned governance requests for it.
-
-| State | Behaviour |
-| --- | --- |
-| **Checked** (default after provisioning) | OpenBox rejects any governance request for this agent that isn't signed or fails signature verification. |
-| **Unchecked** | Explicit exemption — OpenBox accepts unsigned requests. The DID and signing key stay in place so you can re-enable enforcement without re-provisioning. |
-
-Agents without a DID don't show this checkbox; they always accept unsigned requests until you provision identity.
-
-See [Agent Identity](/core-concepts/agent-identity) for the concept overview.
 
 ## Danger Zone
 
 ![Danger Zone](/img/agents/settings-danger-zone.webp)
 
-Actions in this section have significant impact on the agent's operational status and cannot always be easily undone.
+### Agent lifecycle
 
-The current agent status is displayed at the top of the section (e.g. **Active**, **Paused**, or **Revoked**).
+The card shows **OpenBox access** and **Runtime** status.
 
-### Pause Agent
+| Action | Effect |
+|--------|--------|
+| **Suspend** | Stops runtime processing and removes effective access. **Reactivate** restores both |
+| **Pause runtime** (under **Advanced runtime control**) | Pauses only the runtime. Roles, groups and Resource Access are unchanged. **Resume runtime** restores it. Available while access is active |
 
-Temporarily stops the agent from processing requests. While paused:
+While an agent is suspended, only Admins can open it on the Agents page.
 
-- The agent cannot start new sessions
-- Existing in-flight sessions will complete but no new work is accepted
-- The agent can be **resumed** at any time to restore normal operation
+Suspending needs `manage:principal`. Pausing the runtime needs `manage:authorization_config`.
 
-### Revoke Agent Access
+A developer agent can also be switched off automatically, for example when its owner no longer holds the Developer role. The card then explains why and how to bring it back.
 
-Immediately revokes all API keys and disconnects any active integrations. This is a permanent action:
+### Delete agent
 
-- All API keys are invalidated
-- Active integrations are disconnected
-- The agent's data and history are preserved for audit purposes
-- The agent cannot be reactivated — a new agent must be registered to replace it
+Click **Delete agent** and confirm. This needs `delete:agent` and cannot be undone:
+
+- The agent's runtime credential is revoked
+- Pending sessions are halted and pending approvals are closed
+- Sessions, logs and audit history are kept
 
 :::danger
-Revoking an agent is irreversible. Use **Pause** if you only need to temporarily disable the agent.
+Deletion is permanent. To stop an agent temporarily, use **Suspend** or **Pause runtime**.
 :::
-
-### Recent Administrative Actions
-
-An audit trail at the bottom of the Danger Zone shows a chronological log of key changes made to the agent, including:
-
-- API key rotations and revocations
-- Rate limit updates
-- Status changes (paused, resumed, revoked)
-- Agent creation event
-
-Each entry shows the action, timestamp, and the user who performed it.
 
 ## Next Steps
 
-- **[Wrap an Existing Agent](/getting-started/temporal/wrap-an-existing-agent)** — Already have a Temporal agent? Add the OpenBox trust layer
-- **[Run the Demo](/getting-started/temporal/run-the-demo)** — Clone the demo repo and see governance in action
-- **[Agents](/dashboard/agents)** — View and manage all registered agents
+- **[Wrap an Existing Agent](/getting-started/temporal/wrap-an-existing-agent)** - Add the OpenBox trust layer to a Temporal agent
+- **[Run the Demo](/getting-started/temporal/run-the-demo)** - Clone the demo repo and see governance in action
+- **[Agents](/dashboard/agents)** - View and manage all registered agents

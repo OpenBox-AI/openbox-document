@@ -14,6 +14,10 @@ import TabItem from '@theme/TabItem';
 
 # Deep Agents Integration Guide (Python)
 
+:::warning New agents cannot use this integration yet
+Agents you create now get a workload identity, which this SDK does not support, so OpenBox answers **401**. Follow this guide only with an **existing agent that already has a DID and private key**. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 This is the end-to-end guide for integrating OpenBox with a DeepAgents application. You'll set up the demo repo, register your agent, run it with governance enabled, then walk through the integration architecture, subagent governance, and human-in-the-loop approvals.
 
 :::tip Skip ahead
@@ -54,12 +58,12 @@ uv sync
    - **Agent Name**: ContentWriter
    - **Agent ID**: Auto-generated
    - **Description** _(optional)_: Content builder agent demo
-   - **Teams** _(optional)_: assign the agent to one or more teams
+   - **Groups** _(optional)_: add the agent to one or more groups
    - **Icon** _(optional)_: select an icon
 4. **API Key and Identity Generation**:
    - Click **Generate API Key**
    - Copy and store the key (shown only once)
-   - Copy the agent DID and private key if **Require signing** is enabled
+   - Copy the agent DID and private key (agents created before workload identity)
 5. Configure platform settings:
    - **Initial Risk Assessment** (**[Risk Profile](/trust-lifecycle/assess)**) — select a risk profile (Tier 1-4)
    - **Attestation** (**[Execution Evidence](/administration/attestation-and-cryptographic-proof)**) — select an attestation provider
@@ -90,7 +94,7 @@ GOOGLE_API_KEY=AI...
 TAVILY_API_KEY=tvly-...
 ```
 
-If **Require signing** is disabled for this agent in OpenBox, omit `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
+If signed requests are not enabled for this agent in OpenBox, omit `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY`.
 
 ## Part 4: Run the Demo
 
@@ -125,7 +129,7 @@ When you ran the demo, the OpenBox middleware:
 2. **Governed every tool call** — evaluated governance policies before each tool executed (web search, file writes, image generation)
 3. **Captured subagent dispatches** — the `researcher` subagent's `task` call was treated as a governed tool call with `a2a` classification
 4. **Captured HTTP calls automatically** — OpenTelemetry instrumentation recorded outbound requests to OpenAI, Tavily, and Gemini
-5. **Signed governance requests** — the DID identity tied runtime requests to the registered OpenBox agent when signing is required
+5. **DID-signed governance requests** — the DID identity tied runtime requests to the registered OpenBox agent when signing is required
 6. **Recorded a governance decision for every event** — approved, blocked, or flagged — giving you a complete audit trail
 
 ## How the Integration Works
@@ -203,16 +207,15 @@ The demo ships with a `researcher` subagent that uses `web_search` to gather inf
 
 - The `task` tool call is classified as `a2a` (agent-to-agent)
 - The subagent name (e.g., `researcher`) is included in the `__openbox` metadata
-- Rego policies can target specific subagents:
+- Policies can target specific subagents:
 
-```rego
-result := {"decision": "REQUIRE_APPROVAL"} if {
-    input.event_type == "ToolStarted"
-    input.activity_type == "task"
-    some item in input.activity_input
-    item["__openbox"].subagent_name == "researcher"
-}
-```
+| Setting | Value |
+|---|---|
+| **Match** | Match all |
+| **Condition 1** | `event_type` **is** `ActivityStarted` |
+| **Condition 2** | `activity_type` **is** `task` |
+| **Condition 3** | `activity_input[_].__openbox.subagent_name` (custom field, string) **is** `researcher` |
+| **Decision** | `REQUIRE_APPROVAL` |
 
 ### Tool Type Classification
 

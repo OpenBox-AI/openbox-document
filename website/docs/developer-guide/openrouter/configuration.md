@@ -11,6 +11,10 @@ tags:
 
 # Configuration
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 The OpenRouter SDK is configured through options passed to `createOpenBoxGovernance()` or through environment variables.
 
 ## Configuration Precedence
@@ -27,8 +31,8 @@ The OpenRouter SDK is configured through options passed to `createOpenBoxGoverna
 |----------|----------|---------|---------|
 | `OPENBOX_API_KEY` | Yes | - | OpenBox API key |
 | `OPENBOX_API_URL` | No | `https://core.openbox.ai` | OpenBox Core base URL (`OPENBOX_URL` also accepted) |
-| `OPENBOX_AGENT_DID` | Yes, unless disabled | - | DID assigned to this OpenBox agent |
-| `OPENBOX_AGENT_PRIVATE_KEY` | Yes, unless disabled | - | Signing key for OpenBox requests |
+| `OPENBOX_AGENT_DID` | Agents created before workload identity | - | DID assigned to this OpenBox agent |
+| `OPENBOX_AGENT_PRIVATE_KEY` | Agents created before workload identity | - | Signing key for OpenBox requests |
 | `OPENROUTER_API_KEY` | For provenance | - | Reads each call's generation record back from the gateway |
 | `OPENBOX_ATTEST_ROUTING` | No | `true` | Collect and seal routing provenance |
 | `OPENBOX_PREFLIGHT_ROUTING` | No | `true` | State the routing on the call before the request is built |
@@ -70,7 +74,7 @@ createOpenBoxGovernance({
 | `governanceTimeout` | `30` | Bound evaluate and approval calls, in seconds |
 | `hitl` | enabled | Configure approval polling and its timeout |
 | `spanConcurrency` | `4` | Bound concurrent span delivery; `1` for strictly serial |
-| `preflightRouting` | `true` | State routing on the call so a policy can refuse or narrow it |
+| `preflightRouting` | `true` | State routing on the call so a policy can refuse it |
 | `attestRouting` | `true` | Read the generation record back and seal it |
 | `openrouterApiKey` | from env | Authenticate the generation-record lookup |
 | `captureRequestObjectBody` | `false` | Capture request bodies — read the caveat below |
@@ -95,7 +99,7 @@ Collection never sits on a turn's critical path. The generation record is writte
 
 ## Pre-flight Routing
 
-`preflightRouting` controls whether the routing a call will use is stated on the call itself, before the request is built. Leave it on if you want a policy to be able to refuse or redirect a prompt while that still changes where it goes — with it off, routing is evidence only.
+`preflightRouting` controls whether the routing a call will use is stated on the call itself, before the request is built. Leave it on if you want a policy to be able to refuse a prompt before it is sent — with it off, routing is evidence only.
 
 ## captureRequestObjectBody
 

@@ -39,9 +39,9 @@ Expected in two cases:
 
 ## A call failed closed and I did not expect it
 
-If a policy narrows routing to providers the request did not name, nothing satisfies both and the call is refused rather than resolved in either party's favour.
+The request names providers that cannot serve it, or a policy refused the call because its allowlist is not the one the policy requires.
 
-The reason on the refusal says which constraint could not be met. Check `openbox.routing.requested_only` on the call against the allowlist your policy attached — the intersection is empty.
+The reason on the refusal says which. Check `openbox.routing.requested_only` on the call against the providers your policy accepts.
 
 This is also what leg 4 of the [demo](/getting-started/openrouter/run-the-demo) does deliberately.
 
@@ -56,13 +56,13 @@ Read `coverage_rate` beside it: it says how much of the traffic the rate speaks 
 | Check | Meaning |
 |-------|---------|
 | **Model** `unchecked` | The request named `openrouter/auto`. Choosing the model is the point there, so it is never reported as a pass. |
-| **Residency** `unchecked` | No policy approved a region list, or the gateway reported no region for the call. Never counted as approved. |
+| **Residency** `unchecked` | Normal today: a policy cannot attach an approved-region list yet. Never counted as approved. |
 
-## A region shows as `global` and my policy approved `eu`
+## A region shows as `global` and my policy requires `eu`
 
 That is a real failure, reported correctly. `global` means no regional endpoint was used — a plain `openai/gpt-4o-mini` call reports `data_region: global` while being served by Azure.
 
-If any zone is acceptable, approve `["global"]` explicitly. That is the honest way to say it.
+If any zone is acceptable, detach the region rule.
 
 ## A residency breach did not stop the call
 

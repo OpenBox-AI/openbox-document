@@ -90,15 +90,16 @@ function GettingStartedCarousel() {
         body: (
           <>
             Configure your worker to communicate with the OpenBox platform.
-            Use your <code>OPENBOX_API_KEY</code> from Step 1.
+            Use the API key and workload private key from Step 1.
           </>
         ),
         visual: (
           <div className={styles.tryStepVisual}>
             <div className={styles.tryStepCode}>
               <CodeBlock language="bash">
-                {`export OPENBOX_URL=https://core.openbox.ai
-export OPENBOX_API_KEY=obx_live_your_key_here`}
+                {`export OPENBOX_API_URL=https://core.openbox.ai
+export OPENBOX_API_KEY=obx_live_your_key_here
+export OPENBOX_WORKLOAD_PRIVATE_KEY="your_workload_private_key"`}
               </CodeBlock>
             </div>
             <div className={styles.visualCallout}>

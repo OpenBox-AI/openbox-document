@@ -30,7 +30,7 @@ OpenBox does not require you to rewrite that graph. The LangGraph SDK wraps the 
 
 OpenBox adds runtime governance around the graph without changing your node definitions:
 
-- API-key authentication and DID request signing
+- API-key authentication and workload identity
 - prompt, tool, and output policy evaluation
 - human-in-the-loop approval polling
 - guardrail enforcement
@@ -42,19 +42,18 @@ OpenBox adds runtime governance around the graph without changing your node defi
 ```python
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+    workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     agent_name="MyAgent",
 )
 ```
 
 Call `governed.ainvoke()`, `governed.invoke()`, or `governed.astream()` instead of calling the raw compiled graph directly.
 
-## DID Signing
+## Workload Identity
 
-Newly created OpenBox agents require DID signing by default. Keep `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` together as per-agent secrets. If **Require signing** is disabled for the registered agent, omit both values.
+New agents use workload identity: pass `workload_private_key` (or set `OPENBOX_WORKLOAD_PRIVATE_KEY`, printed with the API key when you create the agent). See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
 
 ## Next Steps
 

@@ -47,7 +47,7 @@ The same blind spot covers the model. You ask for one model, a different one can
 | **Routing decision** | Where a policy will permit this prompt to go, decided **before** the request is built. An act of governance — something a rule can be written about. |
 | **Routing record** | What the gateway then did, read back **after** the answer. Evidence, not an action, so it is stored and sealed but never shown as a step the agent took. |
 | **Provider allowlist** | The providers a request will accept, expressed as OpenRouter's `provider.only`. Enforceable: the gateway refuses rather than falling back outside it. |
-| **Approved regions** | The regions a prompt may be processed in, stated by [policy](/developer-guide/openrouter/routing-policies). Observable but not enforceable — no request field steers where a call lands. |
+| **Approved regions** | The regions a prompt may be processed in. A [policy](/developer-guide/openrouter/routing-policies) cannot attach this list yet, but it can halt a session on the region the gateway reports. Observable but not enforceable — no request field steers where a call lands. |
 | **Generation ID** | OpenRouter's own receipt number for a call, kept so any claim can be re-checked at the gateway. |
 | **Run receipt** | One session's routing evidence gathered into a shareable page. See [Run Receipt](/developer-guide/openrouter/run-receipt). |
 
@@ -61,8 +61,8 @@ The [OpenRouter SDK](/developer-guide/openrouter/sdk-reference) reads it for eve
 
 | Stage | What happens |
 |-------|--------------|
-| **Before the call** | The routing the request will use is stated on the call itself, so a policy can refuse or narrow it while that still changes the outcome. |
-| **The call** | The SDK writes the policy's allowlist into the outgoing request, so the gateway fails closed instead of falling back to a provider you did not approve. |
+| **Before the call** | The routing the request will use is stated on the call itself, so a policy can refuse it while that still changes the outcome. |
+| **The call** | The provider allowlist named in the request travels with it, so the gateway fails closed instead of falling back to a provider you did not approve. |
 | **After the answer** | The generation record is fetched in the background, compared against what was asked for, and sealed under the session root before the session closes. |
 
 Collection never delays an answer. The generation record is written shortly after the response, so a lookup at the moment of completion returns nothing; the SDK retries with backoff and drains before the session closes. A run whose last turn finishes instantly may take a few extra seconds to close.
@@ -118,5 +118,5 @@ Coverage is therefore read **before** any rate: it says how much of the traffic 
 - **[Getting Started with OpenRouter](/getting-started/openrouter)** - Add governance to an OpenRouter agent
 - **[Routing Integrity](/developer-guide/openrouter/routing-integrity)** - The dashboard view over every attested call
 - **[Run Receipt](/developer-guide/openrouter/run-receipt)** - Hand one session's evidence to a customer or auditor
-- **[Routing Policies](/developer-guide/openrouter/routing-policies)** - Constrain providers and approve regions
+- **[Routing Policies](/developer-guide/openrouter/routing-policies)** - Refuse calls without the right allowlist, and halt on an unapproved region
 - **[Routing Attributes](/developer-guide/openrouter/routing-attributes)** - Every field the record carries

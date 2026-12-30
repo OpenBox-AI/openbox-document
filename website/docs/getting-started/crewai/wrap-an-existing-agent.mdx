@@ -14,6 +14,10 @@ import TabItem from '@theme/TabItem';
 
 # Wrap an Existing Crew
 
+:::warning New agents cannot use this integration yet
+Agents you create now get a workload identity, which this SDK does not support, so OpenBox answers **401**. Follow this guide only with an **existing agent that already has a DID and private key**. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 If you already have a working CrewAI application, the integration point is straightforward:
 
 1. replace plain `Agent` and `Task` instances with `OpenBoxAgent` and `OpenBoxTask`

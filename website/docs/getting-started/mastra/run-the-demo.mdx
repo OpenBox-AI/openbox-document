@@ -30,7 +30,7 @@ This POC demonstrates:
 - an E2B API key
 - an OpenAI API key
 - an OpenBox Core URL and API key
-- an OpenBox agent DID and private key unless **Require signing** is disabled for the agent
+- an OpenBox agent created before workload identity, whose identity method shows **Unsigned (legacy)** (see the note under the environment variables)
 
 ## Clone The Repository
 
@@ -65,8 +65,10 @@ Required values:
 | `OPENAI_API_KEY` | model access for the coding agent |
 | `OPENBOX_URL` | OpenBox Core base URL |
 | `OPENBOX_API_KEY` | OpenBox API key |
-| `OPENBOX_AGENT_DID` | agent DID, required by default unless **Require signing** is disabled |
-| `OPENBOX_AGENT_PRIVATE_KEY` | base64 raw Ed25519 seed, required by default unless **Require signing** is disabled |
+
+:::note
+The demo pins `@openbox-ai/openbox-mastra-sdk` 0.1.0, which reads `OPENBOX_URL` and supports neither workload identity nor DID signing, so it works only with agents created before workload identity that do not require signed requests. To use workload identity in your own project, follow [Wrap an Existing Agent](/getting-started/mastra/wrap-an-existing-agent), which uses the current SDK.
+:::
 
 Common runtime options:
 
@@ -123,7 +125,6 @@ Verify:
 
 - `OPENBOX_URL` is reachable from your machine
 - `OPENBOX_API_KEY` is correct
-- if **Require signing** is enabled, `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` are both set for the same registered agent
 - `OPENBOX_VALIDATE` is set appropriately for the environment
 
 ## Next Steps

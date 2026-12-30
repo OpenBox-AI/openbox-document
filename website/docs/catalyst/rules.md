@@ -10,10 +10,6 @@ tags:
 
 # Rules
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 Write rules in plain language, such as *"Never edit files under `migrations/`"*. A model checks changes against each rule.
 
 ## Add a rule
@@ -43,4 +39,4 @@ In Organization mode, Rules also shows locked **Organization** and **Your Groups
 
 ## Commit stamping
 
-Under Rules, **Stamp commits with their session** (**Set Up** if offered) installs git hooks. They add an `OpenBox-Session` trailer to commits your agents make, which lets [FinOps](./finops.md) tie commits to tasks.
+Commit stamping is automatic. Catalyst installs git hooks when a session starts in a repository, and before an agent's git command. They add an `OpenBox-Session` trailer to commits your agents make, which lets [FinOps](./finops.md) tie commits to tasks. Under Rules, **Commit Stamping** shows **Set Up** only when the hooks are missing, for example with a custom `core.hooksPath`.

@@ -1,6 +1,6 @@
 ---
 title: Registering Agents
-description: "Register AI agents in under 2 minutes: Assign cryptographic identity, set initial trust tier, apply policies - start monitoring immediately."
+description: "Register AI agents in under 2 minutes: Create a workload identity, set initial trust tier, apply policies - start monitoring immediately."
 llms_description: How to register a new agent
 sidebar_position: 2
 tags:
@@ -20,15 +20,15 @@ Every AI agent you want to govern with OpenBox needs to be registered first. Reg
    - **Workflow Engine**: Temporal
    - **Agent Name**: Your agent name (e.g., "Customer Support Agent")
    - **Description**: What your agent does
-   - **Teams**: Assign to one or more teams
+   - **Groups**: Add the agent to one or more groups
    - **Icon**: Select an icon
 4. Configure **Initial Risk Assessment** and **Attestation** (see details below)
 5. Optionally link the runtime to a [Project](/dashboard/projects) for repository lineage
 6. Click **Add Agent**
-7. In the **Save Your Agent Credentials** dialog that opens, copy the API key, DID, and private key (or the pre-formatted env-var block) into your secrets manager. All three are shown only once.
+7. In the **Save Your Agent Credentials** dialog that opens, copy the API key and workload private key (or the pre-formatted env-var block) into your secrets manager. They are shown only once.
 
 :::tip
-The API key (`obx_live_xxxxxxxxxxxx`) and the agent's Ed25519 private key are shown only once. Lose either and you'll need to rotate from [Agent Settings → API Access](/dashboard/agents/agent-settings#api-access).
+The API key (`obx_live_xxxxxxxxxxxx`) and the workload private key are shown only once. Lose either and you'll need to replace it from the agent's settings.
 :::
 
 ## Detailed Configuration
@@ -39,11 +39,7 @@ Navigate to **Agents** and click the **Add Agent** button in the top right corne
 
 Select the workflow engine your agent uses:
 
-| Engine | Status |
-|--------|--------|
-| **Temporal** | Available |
-| **n8n** | Coming soon |
-| **LangChain** | Coming soon |
+Choose one of **Temporal**, **LangGraph**, **LangChain**, **Mastra**, **Crew AI**, **CopilotKit**, **DeepAgents**, **OpenShell**, **N8N**, **OpenRouter**, or **Custom**.
 
 ### Agent Information
 
@@ -52,11 +48,11 @@ Select the workflow engine your agent uses:
 | **Agent Name** | Yes | Human-readable name (e.g., "Customer Support Agent") |
 | **Agent ID** | Auto | Auto-generated unique identifier (e.g., "CSB-001") |
 | **Description** | No | What does this agent do? |
-| **Teams** | No | Assign to teams for access control |
+| **Groups** | No | Add the agent to groups for access control |
 | **Icon** | No | Visual identifier (headphones, code, trending-up, file-search, bot) |
 
 :::tip
-All of these fields can be edited after creation from the [Agent Settings](/dashboard/agents/agent-settings#general-settings) page.
+You can edit the name, description, and groups later from the [Agent Settings](/dashboard/agents/agent-settings#general-settings) page.
 :::
 
 ### Project Lineage
@@ -72,27 +68,32 @@ If your organization uses [Projects](/dashboard/projects), you can link the new 
 This link lets OpenBox show the runtime in the agent's **Lineage** tab and connect future sessions to repository lifecycle events and governance snapshots.
 
 :::tip
-You can skip project lineage during registration and link the runtime later from [Agent Settings → Lineage](/dashboard/agents/agent-settings#lineage).
+Link the runtime while registering it. [Agent Settings → Lineage](/dashboard/agents/agent-settings#lineage) only changes the branch of a runtime that is already linked.
 :::
+
+### Agent Identity
+
+The form always asks for an **Agent Identity**. Choose **New Agent Identity** to have your browser generate the key pair, or, if your organization's identity provider is Okta or Microsoft Entra ID, pick an unassigned synchronized identity to link. OpenBox registers only the public half. See [Agent Identity](/core-concepts/agent-identity) for how it works.
 
 ### Agent Credentials
 
 When you finish registering a new agent, OpenBox opens a **Save Your Agent Credentials** dialog containing everything the agent needs to authenticate:
 
-![Save Your Agent Credentials dialog](/img/agents/agent-credentials-dialog.webp)
-
 | Credential | What it does |
 | --- | --- |
-| **API Key** (`obx_live_*` / `obx_test_*`) | Bearer token the SDK uses to authenticate the HTTP call. |
-| **Agent DID** (`did:aip:<uuidv5>`) | The agent's cryptographic [identifier](/core-concepts/agent-identity). |
-| **Agent DID Private Key** (Ed25519) | Used by the SDK to sign governance requests so OpenBox can prove they came from this agent. |
-| **SDK Environment Variables** | `OPENBOX_API_KEY`, `OPENBOX_AGENT_DID`, and `OPENBOX_AGENT_PRIVATE_KEY` pre-formatted for copy-paste into your secret store. |
+| **API Key** (`obx_live_*` / `obx_test_*`) | Bearer token the SDK uses to authenticate the HTTP call |
+| **Workload private key** | Lets the SDK prove it is this agent. Shown once; OpenBox never stores it |
+| **Environment block** | The three lines below, pre-formatted for your secret store |
+
+```bash
+OPENBOX_API_URL=...
+OPENBOX_API_KEY=...
+OPENBOX_WORKLOAD_PRIVATE_KEY="..."
+```
 
 :::warning
-The API key and private key are shown **once** in this dialog and are not stored by OpenBox. Copy them — or the env-var block — into your secrets manager before clicking **I've Saved the Credentials**. If you lose the private key you'll need to [rotate](/dashboard/agents/agent-settings#rotate-private-key) it.
+The API key and private key are shown **once** and cannot be recovered. Copy the block into your secrets manager before closing the dialog. If you lose them, rotate the API key from [Agent Settings → Identity & Credentials](/dashboard/agents/agent-settings#identity--credentials) and replace the identity under [Workload Authentication](/dashboard/agents/agent-settings#workload-authentication). The old identity keeps working until you activate the new one.
 :::
-
-New agents default to **Require signed requests = on**, so the SDK must present a valid signature on every governance request from the moment the agent goes live. You can toggle this from [Agent Settings → API Access](/dashboard/agents/agent-settings#require-signed-requests) at any time; with it off, the SDK authenticates with the API key only.
 
 ### Initial Risk Assessment
 
@@ -102,14 +103,14 @@ Expand the **Initial Risk Assessment** section and configure your agent's risk p
 
 Select a preset that matches your agent's intended use:
 
-| Preset | Risk Profile Score | Use Cases | Initial Tier | Default Governance |
-|--------|--------------------|-----------|--------------|--------------------|
-| **Low Risk** | 85 – 100 | Log reader, report generator | Tier 1–2 | Fully autonomous |
-| **Medium Risk** | 55 – 75 | Internal automation, data processor | Tier 2–3 | Mostly autonomous |
-| **High Risk** | 25 – 45 | Customer data agent, API integrator | Tier 3 | Approval for sensitive ops |
-| **Critical Risk** | 0 – 20 | Production admin, autonomous trader | Tier 3–4 | HITL for most operations |
+| Preset | Typical use |
+|--------|-------------|
+| **Level 1 - Minimal Risk** | Read-only access, internal research, no external APIs |
+| **Level 2 - Low Risk** | Internal automation, limited writes, monitored external calls |
+| **Level 3 - Medium Risk** | Customer data access, external API calls, financial reads |
+| **Level 4 - High Risk** | Production admin, financial writes, PII access |
 
-Higher Risk Profile Score = lower inherent risk = higher Trust Score ceiling. Initial Tier assumes Behavioral=100 and Alignment=100 (clean slate).
+Higher Risk Profile Score = lower inherent risk = higher Trust Score ceiling.
 
 #### Risk Profile Parameters
 

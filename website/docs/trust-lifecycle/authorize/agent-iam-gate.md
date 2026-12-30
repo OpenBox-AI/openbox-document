@@ -11,10 +11,6 @@ tags:
 
 # Agent IAM Gate
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 The IAM gate is a default-deny access check that runs before the three Authorize layers. You declare business resources (an API, a database, a queue) in the [Resource Catalog](/dashboard/resource-catalog); the gate matches each governed operation against the catalog and denies anything unmatched, independent of whether a guardrail, policy, or behavioral rule would otherwise allow it.
 
 Configure resources under **Organization → Resource Catalog**. Assign agent roles on each resource from the same page.
@@ -71,10 +67,10 @@ Any operation that doesn't match a declared resource, or matches one where the a
 
 ## Suspending Agent Access
 
-Suspending an agent's IAM access is the same action as **Pause** in [Agent Settings → Danger Zone](/dashboard/agents/agent-settings#danger-zone); while paused, every resource match is denied regardless of granted roles, and normal access resumes as soon as the agent is unpaused.
+**Suspend** in [Agent Settings → Danger Zone](/dashboard/agents/agent-settings#danger-zone) removes the agent's effective access, whatever roles it holds, and stops runtime processing. **Reactivate** restores both. **Pause runtime** is a different control: it pauses only the runtime and leaves roles, groups and Resource Access unchanged.
 
 ## Related
 
 - **[Resource Catalog](/dashboard/resource-catalog)**: Declare and manage resources
 - **[Authorize Phase](/trust-lifecycle/authorize)**: See where the IAM gate fits in the full pipeline
-- **[Agent Settings](/dashboard/agents/agent-settings#danger-zone)**: Pause or revoke an agent
+- **[Agent Settings](/dashboard/agents/agent-settings#danger-zone)**: Suspend, pause, or delete an agent

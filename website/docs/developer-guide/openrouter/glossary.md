@@ -29,7 +29,7 @@ The attested record of which upstream provider served each prompt, in which regi
 
 The set of upstream providers a request will accept, expressed as OpenRouter's `provider.only`. The one routing constraint that can be enforced before a prompt is sent: the gateway refuses rather than falling back to a provider outside the list.
 
-**OpenBox connection:** A [routing policy](/developer-guide/openrouter/routing-policies) can attach an allowlist to a call, and the SDK writes it into the outgoing request. A directive can only ever narrow what the caller named, never widen it.
+**OpenBox connection:** A [routing policy](/developer-guide/openrouter/routing-policies) can refuse any call whose request does not name the allowlist you require. It cannot add one to the call.
 
 **Learn more:** [Routing Policies](/developer-guide/openrouter/routing-policies)
 
@@ -39,7 +39,7 @@ The set of upstream providers a request will accept, expressed as OpenRouter's `
 
 Where a policy will permit a prompt to go, decided **before** the request is built. An act of governance — something a rule can be written about, and something that can still change where the prompt lands.
 
-**OpenBox connection:** Recorded as a claim on the model call itself, so a [policy](/developer-guide/openrouter/routing-policies) can refuse the call or attach narrower routing to use instead.
+**OpenBox connection:** Recorded as a claim on the model call itself, so a [policy](/developer-guide/openrouter/routing-policies) can refuse the call.
 
 **Learn more:** [Routing Policies](/developer-guide/openrouter/routing-policies)
 

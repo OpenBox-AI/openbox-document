@@ -24,11 +24,6 @@ const IntegrationsLive = [
   {label: 'Temporal', to: '/getting-started/temporal'},
 ];
 
-const IntegrationsSoon = [
-  {label: 'Cursor', to: '/getting-started/cursor'},
-  {label: 'OpenClaw', to: '/getting-started/openclaw'},
-];
-
 const CrewAISnippet = `from crewai import Crew, Process
 from openbox import OpenBoxAgent, OpenBoxTask, create_openbox_engine
 
@@ -162,10 +157,10 @@ governed = create_openbox_graph_handler(
     agent_name="MyAgent",
 )
 
-result = await governed.ainvoke({"messages": [("user", "Hello")]})`;
+result = await governed.ainvoke({"messages": [{"role": "user", "content": "Hello"}]})`;
 
 const OpenRouterSnippet = `import { OpenRouter, callModel } from "@openrouter/agent";
-import { createOpenBoxGovernance } from "openbox-openrouter-governance";
+import { createOpenBoxGovernance } from "@openbox-ai/openbox-openrouter-governance";
 
 const client = new OpenRouter({ apiKey: process.env.OPENROUTER_API_KEY });
 
@@ -270,8 +265,9 @@ async def main():
         activities=[your_activity],
         # Add OpenBox plugin
         plugins=[OpenBoxPlugin(
-            openbox_url=os.getenv("OPENBOX_URL"),
+            openbox_url=os.getenv("OPENBOX_API_URL"),
             openbox_api_key=os.getenv("OPENBOX_API_KEY"),
+            workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
         )],
     )
 
@@ -441,14 +437,6 @@ export default function Home() {
               {IntegrationsLive.map((item) => (
                 <Link key={item.to} to={item.to} className={styles.integrationPill}>
                   {item.label}
-                </Link>
-              ))}
-              {IntegrationsSoon.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={clsx(styles.integrationPill, styles.integrationPillSoon)}>
-                  {item.label} <span className={styles.integrationSoonTag}>· soon</span>
                 </Link>
               ))}
             </div>

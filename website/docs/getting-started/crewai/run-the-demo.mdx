@@ -12,6 +12,10 @@ tags:
 
 # Run the Demo
 
+:::warning New agents cannot use this integration yet
+Agents you create now get a workload identity, which this SDK does not support, so OpenBox answers **401**. Follow this guide only with an **existing agent that already has a DID and private key**. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 The CrewAI SDK ships its own runnable demos inside the public SDK repository:
 
 - GitHub: [OpenBox-AI/openbox-crewai-sdk-python](https://github.com/OpenBox-AI/openbox-crewai-sdk-python)

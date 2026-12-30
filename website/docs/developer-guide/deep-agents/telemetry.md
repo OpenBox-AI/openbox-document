@@ -27,7 +27,7 @@ The DeepAgents SDK uses the OpenBox LangGraph telemetry layer and adds DeepAgent
 
 ## DID-Signed Telemetry
 
-When **Require signing** is enabled for the registered OpenBox agent, governance and telemetry requests are signed with the agent DID identity.
+When signed requests are enabled for the registered OpenBox agent, governance and telemetry requests are signed with the agent DID identity.
 
 ```python
 middleware = create_openbox_middleware(

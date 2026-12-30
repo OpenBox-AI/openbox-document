@@ -68,7 +68,7 @@ That means:
 
 ## Request Signing
 
-When `OPENBOX_AGENT_DID` and `OPENBOX_AGENT_PRIVATE_KEY` are configured, governance and hook-level OpenBox requests are signed with the agent's DID identity. This includes validation, evaluation, approval polling, and telemetry-derived evaluations.
+Governance and hook-level OpenBox requests authenticate with the agent's workload identity (`OPENBOX_WORKLOAD_PRIVATE_KEY`), or are signed with the agent's DID for agents created before workload identity. This includes validation, evaluation, approval polling, and telemetry-derived evaluations.
 
 ## Why Tool Health Can Be Empty
 

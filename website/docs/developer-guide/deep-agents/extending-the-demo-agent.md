@@ -91,15 +91,14 @@ openbox_middleware = create_openbox_middleware(
 )
 ```
 
-This appends `{"__openbox": {"tool_type": "http"}}` to the tool's activity input, enabling Rego policies like:
+This appends `{"__openbox": {"tool_type": "http"}}` to the tool's activity input, enabling [policies](/trust-lifecycle/authorize/policies) like:
 
-```rego
-result := {"decision": "REQUIRE_APPROVAL"} if {
-    input.event_type == "ToolStarted"
-    some item in input.activity_input
-    item["__openbox"].tool_type == "http"
-}
-```
+| Setting | Value |
+|---|---|
+| **Match** | Match all |
+| **Condition 1** | `event_type` **is** `ActivityStarted` |
+| **Condition 2** | `activity_input[_].__openbox.tool_type` (custom field, string) **is** `http` |
+| **Decision** | `REQUIRE_APPROVAL` |
 
 ## Adding a Subagent
 

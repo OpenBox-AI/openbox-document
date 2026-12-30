@@ -10,6 +10,10 @@ tags:
 
 # Configuration
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 ## `create_openbox_engine()`
 
 | Option | Default | Purpose |
@@ -82,8 +86,12 @@ If you omit signing credentials:
 When Core returns `REQUIRE_APPROVAL`:
 
 - `hitl_enabled=True` — the SDK polls the approval endpoint until resolved
-- `hitl_enabled=False` — approval behavior falls back to `on_fallback`
-- `exclude_crews_hitl` — lets you disable approval polling for specific crew names
+- `hitl_enabled=False` — the SDK does **not** wait, and the task **runs without approval**
+- `exclude_crews_hitl` — the same for the crews you name: their tasks run without approval
+
+:::warning
+Keep `hitl_enabled=True` for any crew whose policies use `REQUIRE_APPROVAL`. To stop an action without a reviewer, use a `BLOCK` policy.
+:::
 
 ## Instrumentation Defaults
 

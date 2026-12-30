@@ -12,10 +12,14 @@ tags:
 
 # OpenRouter SDK Reference
 
-`openbox-openrouter-governance` governs agents built on the [OpenRouter Agent SDK](https://openrouter.ai/docs/agent-sdk). It wraps two things — the model call and your tools — and everything else follows from that.
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
+`@openbox-ai/openbox-openrouter-governance` governs agents built on the [OpenRouter Agent SDK](https://openrouter.ai/docs/agent-sdk). It wraps two things — the model call and your tools — and everything else follows from that.
 
 ```bash
-npm install openbox-openrouter-governance @openrouter/agent
+npm install @openbox-ai/openbox-openrouter-governance @openrouter/agent
 ```
 
 Node 18.17 or later. `@openrouter/agent` is a peer dependency.
@@ -23,7 +27,7 @@ Node 18.17 or later. `@openrouter/agent` is a peer dependency.
 ## createOpenBoxGovernance()
 
 ```ts
-import { createOpenBoxGovernance } from 'openbox-openrouter-governance';
+import { createOpenBoxGovernance } from '@openbox-ai/openbox-openrouter-governance';
 
 const openbox = createOpenBoxGovernance({ agentName: 'research-agent' });
 ```
@@ -115,11 +119,9 @@ What a policy decision does to a governed operation:
 
 A refused activity never executes. A start that says BLOCK and a completion that says ALLOW would be a record contradicting itself, so a refusal closes on the same claim it was refused on.
 
-## Routing Directives
+## Routing Policies
 
-A policy can also say where a prompt may go instead of refusing outright. See [Routing Policies](/developer-guide/openrouter/routing-policies) for the rules and the Rego.
-
-A routing directive is the one directive the SDK applies on its own initiative, and it can only ever narrow: `only` and `models` intersect with what the caller named, and `allow_fallbacks` is false if either side says so. A policy can therefore never route a prompt somewhere the caller did not allow — only to fewer places.
+A policy can refuse a call because of where it would go. It cannot redirect the call: OpenBox ignores a `patch` that a policy returns. See [Routing Policies](/developer-guide/openrouter/routing-policies) for the rules.
 
 ## What Gets Governed
 

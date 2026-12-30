@@ -14,6 +14,10 @@ import TabItem from '@theme/TabItem';
 
 # Getting Started with OpenBox on CopilotKit
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 OpenBox integrates with [CopilotKit](https://www.copilotkit.ai/) through the standalone [`@openbox-ai/openbox-copilotkit`](https://www.npmjs.com/package/@openbox-ai/openbox-copilotkit) SDK. Wrap the same `CopilotRuntimeOptions` you already pass to CopilotKit, and OpenBox observes the Runtime v2 / AG-UI boundary without rewriting your agents or React UI.
 
 Use this path when your application already has a CopilotKit runtime route. CopilotKit may talk to Mastra, LangGraph, or another AG-UI compatible backend. OpenBox attaches at the CopilotKit layer and can optionally group delegated backend agents into a multi-agent OpenBox timeline.
@@ -118,11 +122,11 @@ CopilotKit does not create OpenBox agents or rules for you. Prepare the OpenBox 
 
 1. [Register or open an OpenBox agent](/dashboard/agents/registering-agents).
 2. Generate an agent runtime key.
-3. Copy the agent DID and private key unless **Require signing** is disabled.
+3. Copy the agent DID and private key (agents created before workload identity).
 4. Configure the OpenBox controls you want this CopilotKit app to evaluate in [Authorize](/trust-lifecycle/authorize): [guardrails](/trust-lifecycle/authorize/guardrails), [policies](/trust-lifecycle/authorize/policies), and [behavior rules](/trust-lifecycle/authorize/behaviors).
 5. Install the SDK and route one CopilotKit request through the OpenBox-wrapped runtime.
 
-Newly created OpenBox agents require DID signing by default. If signing is disabled for the agent, omit `agentDid` and `agentPrivateKey`.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ## Choose Your Path
 
@@ -161,7 +165,7 @@ From the CopilotKit boundary, OpenBox can capture:
 - optional `function_call` span records when you configure a `SpanBuffer`
 - optional multi-agent `Handoff` events and `multi_agent_session_id` fields when a CopilotKit tool delegates to a child OpenBox agent
 
-By default the SDK is telemetry-only. Set `middlewareOptions.enforceApprovals: true` only when you want block or halt verdicts to stop the AG-UI stream with a redacted `governance_blocked` error frame.
+By default the SDK is telemetry-only. Set `middlewareOptions.enforceApprovals: true` only when you want block or halt verdicts to stop the AG-UI stream with a redacted `governance_blocked` error frame. This covers **frontend** tool calls only; see [Choose Enforcement Behavior](/getting-started/copilotkit/add-openbox-to-copilotkit#step-7-choose-enforcement-behavior) for server-side tools.
 
 ## What To Expect In The UI
 

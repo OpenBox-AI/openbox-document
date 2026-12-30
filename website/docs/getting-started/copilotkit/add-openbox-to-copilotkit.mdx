@@ -14,6 +14,10 @@ import TabItem from '@theme/TabItem';
 
 # Add OpenBox to CopilotKit
 
+:::warning New agents cannot use this integration yet
+Agents you create now get a workload identity, which this SDK does not support, so OpenBox answers **401**. Follow this guide only with an **existing agent that already has a DID and private key**. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 Use this guide when you already have a CopilotKit Runtime v2 route and want OpenBox to observe and govern the CopilotKit boundary. The new SDK package is [`@openbox-ai/openbox-copilotkit`](https://www.npmjs.com/package/@openbox-ai/openbox-copilotkit).
 
 The SDK is independent from backend-framework SDKs. If your CopilotKit app delegates to Mastra, LangGraph, or another AG-UI agent, keep that backend in place. OpenBox wraps the CopilotKit runtime route, then optionally coordinates with child agent streams through multi-agent handoff metadata.
@@ -27,7 +31,7 @@ Do not use the older `openbox-sdk/copilotkit` imports for this path. The standal
 - a server-side CopilotKit Runtime v2 route
 - `@copilotkit/runtime` and `@ag-ui/client`
 - Node.js `>=24.10.0`
-- OpenBox Core credentials and, when signing is enabled, OpenBox agent DID identity values
+- OpenBox Core credentials and, for agents created before workload identity, the OpenBox agent DID and private key
 
 ## Step 1: Register And Configure The OpenBox Agent
 
@@ -35,7 +39,7 @@ Before changing CopilotKit code, prepare the OpenBox agent that will receive thi
 
 1. [Register or open an OpenBox agent](/dashboard/agents/registering-agents).
 2. Generate an agent runtime key.
-3. Copy the generated DID and private key unless **Require signing** is disabled.
+3. Copy the generated DID and private key (agents created before workload identity).
 4. Configure OpenBox-side controls in [Authorize](/trust-lifecycle/authorize): [guardrails](/trust-lifecycle/authorize/guardrails), [policies](/trust-lifecycle/authorize/policies), and [behavior rules](/trust-lifecycle/authorize/behaviors).
 
 The CopilotKit SDK sends runtime events to OpenBox. It does not create or store those controls inside CopilotKit.
@@ -60,7 +64,6 @@ npm install @copilotkit/runtime @ag-ui/client
 OPENBOX_URL=https://core.openbox.ai
 OPENBOX_API_KEY=obx_live_or_obx_test_agent_runtime_key
 
-# Required when the OpenBox agent has signing enabled.
 OPENBOX_AGENT_DID=did:aip:550e8400-e29b-41d4-a716-446655440000
 OPENBOX_AGENT_PRIVATE_KEY=base64_raw_ed25519_private_key
 ```
@@ -212,13 +215,17 @@ middlewareOptions: {
 }
 ```
 
-Set `enforceApprovals: true` when block or halt verdicts should stop a tool call after its full input arguments are known:
+Set `enforceApprovals: true` when block or halt verdicts should stop a **frontend** tool call after its full input arguments are known:
 
 ```ts
 middlewareOptions: {
   enforceApprovals: true,
 }
 ```
+
+:::warning Server-side tools are not covered
+`enforceApprovals: true` stops **frontend** tool calls only. A server-side tool still runs. To enforce server-side tools, create the bundle with `createOpenBoxCopilotKit({ ..., enforcement: { mode: "enforce" } })` and wrap each tool with that bundle's `serverTool(...)`. Setting `enforcement` in `middlewareOptions` has no effect.
+:::
 
 When enforcement stops a stream, the client receives a redacted AG-UI error frame:
 

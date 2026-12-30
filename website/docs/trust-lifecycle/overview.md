@@ -1,6 +1,6 @@
 ---
-title: Overview
-description: "Understand the trust lifecycle: The 5-stage process for governing AI agents from identity verification to continuous adaptation."
+title: Sessions
+description: "How do I see an agent's active, completed, failed, and halted sessions, and terminate a running one?"
 llms_description: Sessions and agent behavior overview
 sidebar_position: 1
 tags:
@@ -9,15 +9,22 @@ tags:
   - observability
 ---
 
-# Overview
+# Sessions
 
-The Overview tab is the landing page for an agent. It lists all workflow sessions grouped by status — Active, Completed, Failed, and Halted.
+The Sessions tab lists all of an agent's workflow sessions grouped by status — Active, Completed, Failed, and Halted.
 
-Access via **Agent Detail → Overview** tab.
+Access via **Agent Detail → Sessions** tab. The tab labelled **Overview** is the agent's landing page; see [Monitor](/trust-lifecycle/monitor).
+
+Switch between the four statuses with the selector above the list. Each shows its session count, and the tab opens on the first status that has any sessions. Lists show 10 sessions per page and update in real time.
+
+### Filtering
+
+- **Time range** (24H, 7D, 30D, 90D, or Custom; default 7D) applies to Completed, Failed, and Halted sessions. Active sessions are listed and counted regardless of the range.
+- **Search** and, under **More**, **From** / **To** and **Duration** narrow the Completed, Failed, and Halted lists.
+
+Click **Details** on any session card to open it in the [Verify](/trust-lifecycle/verify) tab, where you can view the full execution evidence and event log timeline.
 
 ### Active Sessions
-
-Active sessions update in real time, showing the current step and running duration as the agent executes.
 
 | Field | Description |
 |-------|-------------|
@@ -27,32 +34,32 @@ Active sessions update in real time, showing the current step and running durati
 | **Current Step** | Activity currently executing (e.g., `"agent_toolPlanner"`) |
 | **Started** | When the session started (e.g., `3 days ago`) |
 | **Duration** | Running time (e.g., `90h 20m`) |
-| **Events / LLM / Tools / Policy** | Count of events, LLM calls, tool calls, and policy evaluations |
-
-Click **Details** on the right bar of each agent session to open the session in the [Verify](/trust-lifecycle/verify) tab, where you can view the full execution evidence and event log timeline.
+| **Events** | Number of events recorded |
 
 ### Completed Sessions
 
 - Workflow name
 - Start and end timestamps with duration (e.g., `02/12/2026, 06:29 UTC → 06:32 UTC (3m 31s)`)
-- Event count
+- Event count, intent, and result (when recorded)
+
+A long conversation can be split into several segments. Such a card shows its segment number, and a segment closed this way reads **Sealed**; see [Conversation Segments](/trust-lifecycle/verify#conversation-segments).
 
 ### Failed Sessions
 
-Sessions that ended with an error. Each card shows the workflow name, timestamps, and error details.
+Sessions that ended with an error. Each card shows the workflow name, timestamp, the step that failed, event count, and root cause.
 
 ### Halted Sessions
 
 Sessions terminated by a governance decision. Each card shows:
 
 - Workflow name and run ID
-- Time since halt
-- Violation type (e.g., `Validation failed for field with errors`, `Behavioral violation`)
-- Error message
+- Time since halt and event count
+- Halt type (**Policy** or **Behavioral**) and halt reason
+- Intent, last activity, and a suggested fix, when available
 
 ### Terminating a Session
 
-Each active session card includes a **Terminate** link alongside the Details link.
+Each active session card includes a **Terminate** link alongside the Details link. You can also terminate from the [Verify](/trust-lifecycle/verify) tab.
 
 ![Active session card showing the Terminate link](/img/overview/terminate-session-button.webp)
 
@@ -66,7 +73,7 @@ Before confirming, you must acknowledge a checkbox confirming that terminating t
 - **Halt all in-progress operations immediately**
 - **Be logged for audit purposes**
 
-Click **Terminate Session** to proceed, or **Cancel** to return to the Overview page. Once terminated, the session moves to the [Halted Sessions](#halted-sessions) section.
+Click **Terminate Session** to proceed, or **Cancel** to return to the Sessions page. Once terminated, the session moves to the [Halted Sessions](#halted-sessions) section.
 
 ### Next Steps
 

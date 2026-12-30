@@ -10,10 +10,6 @@ tags:
 
 # Inventory
 
-:::tip 🆕 New page in this review
-Everything on this page is new.
-:::
-
 :::info Gated
 Inventory is a gated feature. Contact OpenBox to enable it for your organization.
 :::

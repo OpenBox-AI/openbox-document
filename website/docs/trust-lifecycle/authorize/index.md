@@ -11,18 +11,18 @@ tags:
 
 # Authorize (Phase 2)
 
-The Authorize phase defines what the agent is allowed to perform. Configure guardrails, policies, and behavioral rules to enforce governance.
+The Authorize phase defines what the agent is allowed to perform. Write guardrails, policies, and behavioral rules once in the [Control Library](/core-concepts/control-library) and attach them to agents. Organizations not yet moved to the Control Library can create them only through the API, per agent.
 
 Access via **Agent Detail → Authorize** tab.
 
 ## Authorization Pipeline
 
-<mark className="diff-mark">Before any of the three configurable layers run, the [Agent IAM Gate](./agent-iam-gate) checks the operation's target against the Resource Catalog and denies anything unmatched. Operations that pass the gate then flow through three layers:</mark>
+Before any of the three configurable layers run, the [Agent IAM Gate](./agent-iam-gate) checks the operation's target against the Resource Catalog. Every agent starts in **Monitor**, which only records what would be denied and **blocks nothing**. Once you switch the agent to **Enforce**, unmatched or unauthorized operations are denied. Operations that pass the gate then flow through three layers:
 
 ```mermaid
 flowchart TD
     incoming["<b>Incoming Operation</b>"]
-    iam["<b>IAM Gate</b><br/>Resource Catalog match<br/>default-deny"]
+    iam["<b>IAM Gate</b><br/>Resource Catalog match<br/>denies only in Enforce"]
     guardrails["<b>Guardrails</b><br/>Input/output validation<br/>and transformation"]
     opa["<b>OPA Policy</b><br/>Stateless permission checks"]
     behavioral["<b>Behavioral Rules</b><br/>Stateful multi-step<br/>pattern detection"]
@@ -31,7 +31,7 @@ flowchart TD
     incoming --> iam --> guardrails --> opa --> behavioral --> decision
 ```
 
-<mark className="diff-mark">The IAM gate is org-wide and always evaluated; unlike the three layers below, it isn't something you configure per use case.</mark>
+The IAM gate is org-wide and always evaluated; unlike the three layers below, it isn't something you configure per use case.
 
 ### Choosing the Right Layer
 
@@ -51,7 +51,7 @@ Guardrails, Policies, and Behavioral Rules can all have multiple rules active at
 
 `Input → Guardrail 1 (mask PII) → Guardrail 2 (mask bad words) → Guardrail 3 (block harmful content) → Output`
 
-**[Policies](./policies)** execute based on the logic defined in your Rego file. Multiple rules can exist within a single policy.
+**[Policies](./policies)** execute based on the conditions and decision you set on each rule.
 
 **[Behavioral Rules](./behaviors)** are checked one by one in priority order and stop at the first rule that triggers a verdict. Remaining rules are not evaluated.
 
@@ -60,34 +60,34 @@ Guardrails, Policies, and Behavioral Rules can all have multiple rules active at
 | Feature | Multiple active? | Execution |
 |--------|------------------|----------|
 | [Guardrails](./guardrails) | Yes | Runs all in order (chained) |
-| [Policies](./policies) | Yes | Executes based on Rego logic |
+| [Policies](./policies) | Yes | Executes based on its conditions |
 | [Behavioral Rules](./behaviors) | Yes | Stops at first triggered verdict |
 
 ## Governance Decisions
 
-The authorization pipeline produces one of <mark className="diff-mark">five</mark> decisions:
+The authorization pipeline produces one of five decisions:
 
 | Decision | Effect | Trust Impact |
 |----------|--------|--------------|
-| **HALT** | Terminates entire agent session | Significant negative |
-| **BLOCK** | Action rejected, agent continues | Negative |
+| **HALT** | Terminates entire agent session | Set by the rule's trust impact (none by default) |
+| **BLOCK** | Action rejected, agent continues | Set by the rule's trust impact (none by default) |
 | **REQUIRE_APPROVAL** | Pauses for HITL | Neutral (pending) |
-| <mark className="diff-mark">**CONSTRAIN**</mark> | <mark className="diff-mark">Operation proceeds under recorded constraints</mark> | <mark className="diff-mark">Neutral (constrained)</mark> |
-| **ALLOW** | Operation proceeds | Positive (compliance) |
+| **CONSTRAIN** | Operation proceeds under recorded constraints | Neutral (constrained) |
+| **ALLOW** | Operation proceeds | None |
 
-<mark className="diff-mark">See **[Governance Decisions](/core-concepts/governance-decisions)** for the full definition of each, including precedence order.</mark>
+See **[Governance Decisions](/core-concepts/governance-decisions)** for the full definition of each, including precedence order.
 
-## <mark className="diff-mark">Fail-Safe By Design</mark>
+## Fail-Safe By Design
 
-<mark className="diff-mark">Each layer behaves differently when the service backing it is unreachable:</mark>
+Each layer behaves differently when the service backing it is unreachable:
 
 | Layer | On outage |
 |-------|-----------|
-| <mark className="diff-mark">**Policy evaluation (OPA)**</mark> | <mark className="diff-mark">Fails closed: operations are blocked until the policy service is reachable again</mark> |
-| <mark className="diff-mark">**Guardrail evaluation**</mark> | <mark className="diff-mark">Hard fails: the operation errors rather than proceeding unvalidated</mark> |
-| <mark className="diff-mark">**Behavioral-analytics evaluation**</mark> | <mark className="diff-mark">Fails open with a circuit breaker: operations proceed without that check, and the SDK stops calling the unreachable service until it recovers</mark> |
+| **Policy evaluation (OPA)** | Fails closed: operations are blocked until the policy service is reachable again |
+| **Guardrail evaluation** | Hard fails: the operation errors rather than proceeding unvalidated |
+| **Behavioral rule evaluation** | Fails closed: operations are blocked while the check cannot run |
 
-<mark className="diff-mark">Every response flags whether a fallback path was used, so a period of degraded evaluation is visible in the event log rather than indistinguishable from normal enforcement.</mark>
+Every response flags whether a fallback path was used, so a period of degraded evaluation is visible in the event log rather than indistinguishable from normal enforcement.
 
 ## Trust Tier-Based Defaults
 

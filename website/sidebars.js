@@ -18,7 +18,6 @@ const sidebars = {
     {
       type: 'category',
       label: 'Getting Started',
-      className: 'sidebar-item--diff',
       link: {
         type: 'doc',
         id: 'getting-started/index',
@@ -50,8 +49,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Claude Code',
-          className: 'sidebar-item--diff',
+          label: 'Claude Code and Codex',
           link: {
             type: 'doc',
             id: 'getting-started/claude-code/index',
@@ -60,19 +58,12 @@ const sidebars = {
             {
               type: 'doc',
               id: 'getting-started/claude-code/claude-code-101',
-              className: 'sidebar-item--diff',
             },
             {
               type: 'doc',
               id: 'getting-started/claude-code/wrap-an-existing-session',
-              className: 'sidebar-item--diff',
             },
           ],
-        },
-        {
-          type: 'doc',
-          id: 'getting-started/cursor/index',
-          label: 'Cursor',
         },
         {
           type: 'category',
@@ -86,6 +77,7 @@ const sidebars = {
             'getting-started/deep-agents/wrap-an-existing-agent',
           ],
         },
+        'getting-started/citadel',
         {
           type: 'category',
           label: 'LangChain',
@@ -147,11 +139,6 @@ const sidebars = {
           ],
         },
         {
-          type: 'doc',
-          id: 'getting-started/openclaw/index',
-          label: 'OpenClaw',
-        },
-        {
           type: 'category',
           label: 'OpenShell',
           link: {
@@ -191,7 +178,6 @@ const sidebars = {
     {
       type: 'category',
       label: 'OpenBox Catalyst',
-      className: 'sidebar-item--diff',
       link: {
         type: 'doc',
         id: 'catalyst/index',
@@ -214,7 +200,6 @@ const sidebars = {
       type: 'category',
       label: 'Core Concepts',
       collapsed: true,
-      className: 'sidebar-item--diff',
       link: {
         type: 'doc',
         id: 'core-concepts/index',
@@ -225,18 +210,16 @@ const sidebars = {
         {
           type: 'doc',
           id: 'core-concepts/governance-decisions',
-          className: 'sidebar-item--diff',
         },
         'core-concepts/agent-identity',
+        'core-concepts/control-library',
         {
           type: 'doc',
           id: 'core-concepts/agent-lineage',
-          className: 'sidebar-item--diff',
         },
         {
           type: 'doc',
           id: 'core-concepts/trust-incident',
-          className: 'sidebar-item--diff',
         },
       ],
     },
@@ -253,7 +236,6 @@ const sidebars = {
         {
           type: 'category',
           label: 'Authorize',
-          className: 'sidebar-item--diff',
           link: {
             type: 'doc',
             id: 'trust-lifecycle/authorize/index',
@@ -262,24 +244,21 @@ const sidebars = {
             {
               type: 'doc',
               id: 'trust-lifecycle/authorize/agent-iam-gate',
-              className: 'sidebar-item--diff',
             },
             {
               type: 'doc',
               id: 'trust-lifecycle/authorize/guardrails',
-              className: 'sidebar-item--diff',
             },
             'trust-lifecycle/authorize/policies',
             'trust-lifecycle/authorize/behaviors',
+            'trust-lifecycle/authorize/constraints',
             {
               type: 'doc',
               id: 'trust-lifecycle/authorize/patch-and-retry',
-              className: 'sidebar-item--diff',
             },
             {
               type: 'doc',
               id: 'trust-lifecycle/authorize/sandbox-execution',
-              className: 'sidebar-item--diff',
             },
           ],
         },
@@ -287,7 +266,6 @@ const sidebars = {
         {
           type: 'category',
           label: 'Verify',
-          className: 'sidebar-item--diff',
           link: {
             type: 'doc',
             id: 'trust-lifecycle/verify',
@@ -297,12 +275,6 @@ const sidebars = {
             {
               type: 'doc',
               id: 'trust-lifecycle/proof-engine',
-              className: 'sidebar-item--diff',
-            },
-            {
-              type: 'doc',
-              id: 'trust-lifecycle/cognitive-debugger',
-              className: 'sidebar-item--diff',
             },
           ],
         },
@@ -312,7 +284,6 @@ const sidebars = {
     {
       type: 'category',
       label: 'Developer Guide',
-      className: 'sidebar-item--diff',
       link: {
         type: 'doc',
         id: 'developer-guide/index',
@@ -320,8 +291,7 @@ const sidebars = {
       items: [
         {
           type: 'category',
-          label: 'Claude Code',
-          className: 'sidebar-item--diff',
+          label: 'Claude Code and Codex',
           link: {
             type: 'doc',
             id: 'developer-guide/claude-code/index',
@@ -330,20 +300,18 @@ const sidebars = {
             {
               type: 'doc',
               id: 'developer-guide/claude-code/configuration',
-              className: 'sidebar-item--diff',
             },
             {
               type: 'doc',
               id: 'developer-guide/claude-code/integration-walkthrough',
-              className: 'sidebar-item--diff',
             },
             {
               type: 'doc',
               id: 'developer-guide/claude-code/troubleshooting',
-              className: 'sidebar-item--diff',
             },
           ],
         },
+        'developer-guide/citadel',
         {
           type: 'category',
           label: 'CrewAI SDK (Python)',
@@ -358,11 +326,6 @@ const sidebars = {
             'developer-guide/crewai/telemetry',
             'developer-guide/crewai/troubleshooting',
           ],
-        },
-        {
-          type: 'doc',
-          id: 'developer-guide/cursor/index',
-          label: 'Cursor',
         },
         {
           type: 'category',
@@ -390,7 +353,6 @@ const sidebars = {
             {
               type: 'doc',
               id: 'developer-guide/deep-agents/event-model',
-              className: 'sidebar-item--diff',
             },
             'developer-guide/deep-agents/approvals-and-guardrails',
             'developer-guide/deep-agents/telemetry',
@@ -413,7 +375,6 @@ const sidebars = {
             {
               type: 'doc',
               id: 'developer-guide/langchain/event-model',
-              className: 'sidebar-item--diff',
             },
             'developer-guide/langchain/approvals-and-guardrails',
             'developer-guide/langchain/telemetry',
@@ -434,7 +395,6 @@ const sidebars = {
             {
               type: 'doc',
               id: 'developer-guide/langgraph/event-model',
-              className: 'sidebar-item--diff',
             },
             'developer-guide/langgraph/approvals-and-guardrails',
             'developer-guide/langgraph/telemetry',
@@ -455,7 +415,6 @@ const sidebars = {
             {
               type: 'doc',
               id: 'developer-guide/mastra/event-model',
-              className: 'sidebar-item--diff',
             },
             'developer-guide/mastra/approvals-and-guardrails',
             'developer-guide/mastra/telemetry',
@@ -476,7 +435,6 @@ const sidebars = {
             {
               type: 'doc',
               id: 'developer-guide/n8n/event-model',
-              className: 'sidebar-item--diff',
             },
             'developer-guide/n8n/approvals-and-guardrails',
             'developer-guide/n8n/telemetry',
@@ -500,11 +458,6 @@ const sidebars = {
             'developer-guide/openrouter/troubleshooting',
             'developer-guide/openrouter/glossary',
           ],
-        },
-        {
-          type: 'doc',
-          id: 'developer-guide/openclaw/index',
-          label: 'OpenClaw',
         },
         {
           type: 'category',
@@ -556,7 +509,6 @@ const sidebars = {
     {
       type: 'category',
       label: 'Dashboard',
-      className: 'sidebar-item--diff',
       link: {
         type: 'doc',
         id: 'dashboard/index',
@@ -577,27 +529,31 @@ const sidebars = {
         {
           type: 'doc',
           id: 'dashboard/inventory',
-          className: 'sidebar-item--diff',
         },
         {
           type: 'doc',
           id: 'dashboard/resource-catalog',
-          className: 'sidebar-item--diff',
         },
         {
           type: 'doc',
           id: 'dashboard/projects',
-          className: 'sidebar-item--diff',
         },
+        'dashboard/today',
+        'dashboard/protection',
+        'dashboard/control-library',
         'dashboard/trust-overview',
         'dashboard/alerts',
       ],
     },
-    'approvals/index',
+    {
+      type: 'category',
+      label: 'Approvals',
+      link: { type: 'doc', id: 'approvals/index' },
+      items: ['approvals/decide-api'],
+    },
     {
       type: 'category',
       label: 'Administration',
-      className: 'sidebar-item--diff',
       link: {
         type: 'doc',
         id: 'administration/index',
@@ -606,7 +562,6 @@ const sidebars = {
         {
           type: 'category',
           label: 'Organization',
-          className: 'sidebar-item--diff',
           link: {
             type: 'doc',
             id: 'administration/organization/index',
@@ -614,7 +569,7 @@ const sidebars = {
           items: [
             {
               type: 'category',
-              label: 'Teams',
+              label: 'Groups',
               link: {
                 type: 'doc',
                 id: 'administration/organization/teams/index',
@@ -631,18 +586,23 @@ const sidebars = {
         },
         {
           type: 'doc',
+          id: 'administration/identity-and-access',
+        },
+        {
+          type: 'doc',
+          id: 'administration/billing-and-plans',
+        },
+        {
+          type: 'doc',
           id: 'administration/platform-operations',
-          className: 'sidebar-item--diff',
         },
         {
           type: 'doc',
           id: 'administration/identity-bridge',
-          className: 'sidebar-item--diff',
         },
         {
           type: 'doc',
           id: 'administration/compliance-and-audit',
-          className: 'sidebar-item--diff',
         },
         'administration/attestation-and-cryptographic-proof',
         'administration/organization-audit-log',
@@ -651,7 +611,6 @@ const sidebars = {
     {
       type: 'doc',
       id: 'glossary',
-      className: 'sidebar-item--diff',
     },
   ],
 };

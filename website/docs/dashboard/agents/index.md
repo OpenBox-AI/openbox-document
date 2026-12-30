@@ -48,7 +48,7 @@ The main table displays:
 | **Violations 24h** | Number of violations in the last 24 hours |
 | **Verification** | Real-time attestation status |
 | **Last Active** | Time since last activity |
-| **Actions** | Menu for View Details, Settings |
+| **Actions** | Menu for View Details, Rotate API Key, Revoke Agent |
 
 ### Status Indicators
 
@@ -62,18 +62,19 @@ The main table displays:
 
 | Tier | Color | Description |
 |------|-------|-------------|
-| **TIER 1** | Green | Tier 1 (90 – 100): Trusted — Minimal oversight, broad permissions |
-| **TIER 2** | Blue | Tier 2 (75 – 89): Confident — Standard controls, approval for sensitive ops |
-| **TIER 3** | Orange | Tier 3 (50 – 74): Monitor — Enhanced controls, monitoring required |
-| **TIER 4** | Red | Tier 4 (25 – 49): Restrict — Minimal permissions, approval for most ops |
-| **UNTRUSTED** | Dark Red | Untrusted (0 – 24): Decommission — Agent suspended, cannot operate |
+| **TIER 1** | Green | Tier 1 (90 – 100) |
+| **TIER 2** | Blue | Tier 2 (75 – 89) |
+| **TIER 3** | Orange | Tier 3 (50 – 74) |
+| **TIER 4** | Red | Tier 4 (25 – 49) |
+| **UNTRUSTED** | Dark Red | Untrusted (0 – 24) |
 
 ## Agent Actions
 
 Click the **⋮** menu on any row to:
 
 - **View Details** - Navigate to agent detail page
-- **[Settings](/dashboard/agents/agent-settings)** - Go directly to agent settings
+- **Rotate API Key** - Replace the agent's API key; the current key stops working immediately
+- **Revoke Agent** - Revoke the agent's API key
 
 Or click anywhere on the row to view the agent detail.
 
@@ -85,12 +86,12 @@ Click the **Add Agent** button (top right) to register a new agent. See [Registe
 
 Click any agent to view its detail page with these tabs:
 
-- **[Overview](/trust-lifecycle/overview)** - Active sessions, completed, failed, and halted sessions
+- **[Sessions](/trust-lifecycle/overview)** - Active sessions, completed, failed, and halted sessions
 - **[Assess](/trust-lifecycle/assess)** - Risk profile configuration
 - **[Authorize](/trust-lifecycle/authorize)** - Guardrails, policies, and behavioral rules
 - **[Monitor](/trust-lifecycle/monitor)** - Operational dashboard and telemetry
 - **[Verify](/trust-lifecycle/verify)** - Goal alignment and drift detection
-- **[Adapt](/trust-lifecycle/adapt)** - Trust evolution and policy suggestions
+- **[Adapt](/trust-lifecycle/adapt)** - Approvals, trust evolution and violation insights
 - **[Lineage](/core-concepts/agent-lineage)** - Repository, branch, runtime, session, and governance snapshot history when the agent is linked to a [Project](/dashboard/projects)
 - **[Settings](/dashboard/agents/agent-settings)** - Agent configuration, risk profile, API keys, and lifecycle management
 

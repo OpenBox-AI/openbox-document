@@ -11,6 +11,10 @@ tags:
 
 # n8n Node Reference
 
+:::note
+This integration works with agents created before workload identity. Support for new agents is coming. See [Agent Identity](/core-concepts/agent-identity).
+:::
+
 The OpenBox n8n integration connects an n8n AI Agent node to OpenBox through
 a community node that ports the same governance middleware used by the
 OpenBox LangChain SDK. It governs agent lifecycle, model calls, and tool
@@ -68,9 +72,7 @@ uses:
 }
 ```
 
-Newly created OpenBox agents require DID signing by default. Configure
-**Agent DID** and **Agent Private Key** together on the credential unless
-**Require signing** is disabled for the registered agent.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ## What The Node Captures
 

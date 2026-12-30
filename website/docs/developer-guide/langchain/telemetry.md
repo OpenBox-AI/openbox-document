@@ -57,20 +57,6 @@ File telemetry is captured by the shared hook layer when available in the
 runtime. Enable or rely on it only when you have a concrete file-governance
 requirement.
 
-### Custom Functions
-
-For work that does not naturally appear as a model call or tool boundary, use
-`traced()` to create a span that OpenBox can attach to the surrounding
-execution.
-
-```python
-from openbox_langchain import traced
-
-@traced
-def enrich_customer_context(customer_id: str) -> dict:
-    return {"customer_id": customer_id}
-```
-
 ## Where Telemetry Appears
 
 Telemetry is attached to the surrounding model call, tool call, or workflow

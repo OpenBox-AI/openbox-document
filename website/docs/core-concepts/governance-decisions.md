@@ -11,17 +11,19 @@ tags:
 
 # Governance Decisions
 
-When an agent operation is evaluated, OpenBox returns one of <mark className="diff-mark">five</mark> governance decisions.
+When an agent operation is evaluated, OpenBox returns one of five governance decisions.
 
 ## Decision Types
 
 | Decision | Effect | Trust Impact |
 |----------|--------|--------------|
-| **HALT** | Terminates entire agent session | Significant negative |
-| **BLOCK** | Action rejected, agent continues | Negative |
+| **HALT** | Terminates entire agent session | Set by the rule's trust impact (none by default) |
+| **BLOCK** | Action rejected, agent continues | Set by the rule's trust impact (none by default) |
 | **REQUIRE_APPROVAL** | Operation paused for human review | Neutral (pending) |
-| <mark className="diff-mark">**CONSTRAIN**</mark> | <mark className="diff-mark">Operation proceeds under recorded constraints</mark> | <mark className="diff-mark">Neutral (constrained)</mark> |
-| **ALLOW** | Operation proceeds normally | Positive (compliance recorded) |
+| **CONSTRAIN** | Operation proceeds under recorded constraints | Neutral (constrained) |
+| **ALLOW** | Operation proceeds normally | None |
+
+See [When a violation lowers the score](/core-concepts/trust-scores#when-a-violation-lowers-the-score).
 
 ## ALLOW
 
@@ -37,20 +39,20 @@ The operation is permitted to proceed.
 - Event logged for audit
 - Behavioral score slightly improves
 
-## <mark className="diff-mark">CONSTRAIN</mark>
+## CONSTRAIN
 
-<mark className="diff-mark">The operation proceeds, but under constraints recorded at evaluation time.</mark>
+The operation proceeds, but under constraints recorded at evaluation time.
 
 **When returned:**
-- <mark className="diff-mark">A guardrail transformed rather than blocked the input</mark>
-- <mark className="diff-mark">Trust tier default requires isolation for this operation type</mark>
-- <mark className="diff-mark">A behavioral rule permits continuation only under constraint</mark>
+- A guardrail transformed rather than blocked the input
+- Trust tier default requires isolation for this operation type
+- A behavioral rule permits continuation only under constraint
 
 **Effect:**
-- <mark className="diff-mark">Operation executes with the recorded constraints applied</mark>
-- <mark className="diff-mark">Event logged with the specific constraint applied</mark>
-- <mark className="diff-mark">Optionally handed to the Sandbox for isolated execution (Alpha); see [Authorize](/trust-lifecycle/authorize)</mark>
-- <mark className="diff-mark">Behavioral score unaffected</mark>
+- Operation executes with the recorded constraints applied
+- Event logged with the specific constraint applied
+- Optionally handed to the Sandbox for isolated execution (Alpha); see [Authorize](/trust-lifecycle/authorize)
+- Behavioral score unaffected
 
 ## REQUIRE_APPROVAL
 
@@ -63,7 +65,7 @@ OpenBox pauses the operation pending human approval.
 
 **Effect:**
 - Request appears in the Approvals queue with full context
-- SLA tracking shows whether the request is within SLA, at-risk, or breached
+- The approval card shows the time left before the request expires
 - [Session Replay](/trust-lifecycle/session-replay) shows the operation context and decision timeline
 - Once a reviewer approves or rejects, the operation proceeds or stops
 
@@ -73,7 +75,7 @@ OpenBox pauses the operation pending human approval.
 2. Request appears in dashboard queue
 3a. Approved → Operation proceeds
 3b. Rejected → Operation blocked
-3c. Timeout → Operation expires
+3c. Timeout (the approval wait passes) → Operation expires
 ```
 
 ## BLOCK
@@ -88,7 +90,7 @@ OpenBox blocks the specific operation.
 **Effect:**
 - Operation does not execute
 - Event logged with denial reason
-- Behavioral score decreases
+- Behavioral score decreases only if the rule has a [trust impact](/core-concepts/trust-scores#when-a-violation-lowers-the-score) and its threshold is passed
 
 ## HALT
 
@@ -106,15 +108,13 @@ The entire agent session is terminated.
 - All pending operations abandoned
 - Discards any pending patch: HALT always dominates, even over a pending BLOCK-with-Patch retry
 - Agent may be blocked from further execution
-- Significant trust score decrease
+- Trust score decreases only if the rule has a [trust impact](/core-concepts/trust-scores#when-a-violation-lowers-the-score) and its threshold is passed
 - Alert generated
 - Feeds trust incidents and identity signals
 
 ## Decision Precedence
 
 When multiple policies apply, decisions follow precedence:
-
-<mark className="diff-mark">Updated to insert CONSTRAIN into the precedence order below.</mark>
 
 ```
 HALT > BLOCK > REQUIRE_APPROVAL > CONSTRAIN > ALLOW
@@ -125,8 +125,6 @@ If any policy returns HALT, the agent session is terminated regardless of other 
 ## Decision in Session Replay
 
 [Session Replay](/trust-lifecycle/session-replay) shows decisions at each operation:
-
-<mark className="diff-mark">Added a CONSTRAIN row to the example below.</mark>
 
 ```
 09:14:32.001  DATABASE_READ     customers.find    ✓ ALLOW
@@ -142,10 +140,10 @@ If any policy returns HALT, the agent session is terminated regardless of other 
 
 You can tune how the **Authorize** phase produces decisions:
 
-1. **Policies (OPA/Rego)** - Return `allow`, `deny`, or `require_approval` for specific operations and conditions.
-2. **Behavioral Rules** - Detect multi-step patterns and escalate to <mark className="diff-mark">`CONSTRAIN`,</mark> `BLOCK`, `REQUIRE_APPROVAL`, or `HALT`.
+1. **Policies** - Return any of the five decisions for specific operations and conditions.
+2. **Behavioral Rules** - Detect multi-step patterns and escalate to `CONSTRAIN`, `BLOCK`, `REQUIRE_APPROVAL`, or `HALT`.
 3. **Trust-tier conditions** - Apply stricter decisions for lower-tier agents and relax controls for higher-tier agents.
-4. **Approval timeout settings** - Configure how long `REQUIRE_APPROVAL` requests can remain pending before expiring.
+4. **Approval timeout settings** - Set the **Approval Timeout** on each behavioral rule to control how long its `REQUIRE_APPROVAL` requests can remain pending before expiring, when that rule decides the verdict. See [Approval Timeout](/trust-lifecycle/authorize/behaviors#approval-timeout).
 
 Use policy and behavioral-rule testing before rollout to confirm expected outcomes.
 

@@ -15,7 +15,7 @@ tags:
 | Verdict | Effect |
 | --- | --- |
 | `ALLOW` | continue |
-| `REQUIRE_APPROVAL` | poll for approval if `hitl_enabled`, otherwise follow fallback behavior |
+| `REQUIRE_APPROVAL` | poll for approval if `hitl_enabled`, otherwise the task **runs without approval** |
 | `BLOCK` | raise `GovernanceHaltError` at task boundary or `GovernanceBlockedError` at Layer 3 |
 | `HALT` | raise `GovernanceHaltError` and short-circuit future tasks on that agent |
 
@@ -33,8 +33,8 @@ tags:
 When OpenBox returns `REQUIRE_APPROVAL`:
 
 - `hitl_enabled=True` — the SDK polls until the approval resolves
-- `hitl_enabled=False` — approval handling falls back to configured fallback behavior
-- `exclude_crews_hitl` — lets you disable approval polling for selected crews
+- `hitl_enabled=False` — the SDK does **not** wait, and the task **runs without approval**
+- `exclude_crews_hitl` — the same for the crews you name: their tasks run without approval
 
 ## Guardrail Redaction
 

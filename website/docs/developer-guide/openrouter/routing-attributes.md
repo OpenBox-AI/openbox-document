@@ -22,10 +22,10 @@ The same vocabulary covers both ends of a call, so one rule can read either.
 
 | Record | `hook_type` | When | What it is |
 |--------|-------------|------|------------|
-| **Routing decision** | `llm_routing_request` | Before the request is built | Where this prompt may go. A rule can refuse or narrow it. |
+| **Routing decision** | `llm_routing_request` | Before the request is built | Where this prompt may go. A rule can refuse it. |
 | **Routing record** | `llm_provenance` | After the answer | What the gateway did. Evidence, sealed and stored. |
 
-A third type, `llm_routing`, is the routing **step** that appears only when a policy actually redirects a call.
+A third type, `llm_routing`, is reserved for calls that a policy redirects. Policies cannot redirect a call yet, so it does not appear.
 
 ## What the Gateway Reported
 
@@ -77,7 +77,7 @@ These are the attributes that turn a report into a check.
 | `openbox.routing.honored` | `true` / `false` / absent | Did an allowed provider serve it? **Absent** when the request named no allowlist — such a call is unconstrained, not a pass. |
 | `openbox.model.requested` | model id | The model the request named |
 | `openbox.model.honored` | `true` / `false` / absent | Did the model that ran match? **Absent** for `openrouter/auto`, where choosing the model is the point. |
-| `openbox.residency.approved_regions` | list | The regions the policy approved |
+| `openbox.residency.approved_regions` | list | The approved-region list. Not set today, because a policy cannot attach one |
 | `openbox.residency.declared` | `true` / `false` | Whether this call ran under an approved-region list |
 | `openbox.residency.region_honored` | `true` / `false` / absent | Did it stay inside them? **Absent** when there is no list, or no region to compare. |
 | `openbox.residency.require_own_key` | `true` / `false` | Whether a customer-supplied key was required |
@@ -87,7 +87,7 @@ These are the attributes that turn a report into a check.
 
 ## When a Policy Redirected
 
-Present only on calls a policy re-routed.
+Reserved for calls a policy re-routes. Policies cannot redirect a call yet, so these attributes are absent.
 
 | Attribute | Meaning |
 |-----------|---------|
@@ -101,18 +101,11 @@ Present only on calls a policy re-routed.
 
 ## Reading Them in a Policy
 
-```rego
-provenance := span if {
-	some span in input.spans
-	span.hook_type == "llm_provenance"
-}
+Pick these fields in the policy form, under **Span - LLM Routing** and **Span - LLM Provenance**. To act on a call where an allowlist was named and someone else served it, use this condition:
 
-# A dishonored call: an allowlist was named, someone else served it.
-dishonored if provenance.attributes["openbox.routing.honored"] == false
+`openbox.routing.honored` **is** `false`
 
-# NOT `!= true` — that would also match an unconstrained call, which
-# promised nothing and therefore broke nothing.
-```
+Use **is** `false`, not **is not** `true`: a call that named no allowlist promised nothing and broke nothing. See [Routing Policies](/developer-guide/openrouter/routing-policies) for complete rules.
 
 ## Identifying a Routing Span in Storage
 

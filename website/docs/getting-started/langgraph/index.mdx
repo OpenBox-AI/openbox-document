@@ -34,7 +34,7 @@ graph.add_conditional_edges("agent", should_continue, {"tools": "tools", END: EN
 graph.add_edge("tools", "agent")
 
 app = graph.compile()
-result = await app.ainvoke({"messages": [("user", "Hello")]})
+result = await app.ainvoke({"messages": [{"role": "user", "content": "Hello"}]})
 ```
 
 </TabItem>
@@ -57,20 +57,23 @@ app = graph.compile()
 # Wrap with OpenBox governance
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
-    agent_did=os.getenv("OPENBOX_AGENT_DID"),
-    agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+    workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     agent_name="MyAgent",
 )
 
-result = await governed.ainvoke({"messages": [("user", "Hello")]})
+result = await governed.ainvoke({"messages": [{"role": "user", "content": "Hello"}]})
 ```
 
 </TabItem>
 </Tabs>
 
-Newly created OpenBox agents require DID signing by default. If **Require signing** is disabled for the agent, omit `agent_did` and `agent_private_key`. See [Agent DID Identity](/developer-guide/langgraph/configuration#agent-did-identity) for the required environment variables.
+:::warning Do not pass messages as tuples
+With `("user", "...")` tuples the SDK finds no prompt text, so prompt guardrails and policies are skipped. Pass a message object or a `{"role": ..., "content": ...}` dictionary.
+:::
+
+New agents use workload identity: pass `workload_private_key` (or set `OPENBOX_WORKLOAD_PRIVATE_KEY`, printed with the API key when you create the agent). See [Agent Identity](/core-concepts/agent-identity). Agents created before workload identity can still pass `agent_did` and `agent_private_key`.
 
 ## Choose Your Path
 

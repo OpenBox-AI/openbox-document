@@ -23,7 +23,7 @@ Rules are evaluated in priority order and stop at the first rule that triggers a
 
 ## Create a Behavioral Rule
 
-Behavioral rules are created through a 4-step wizard under **Agent → Authorize → Behavioral Rules**.
+Write behavioral rules once in the [Control Library](/core-concepts/control-library) and attach them to agents under **Agent → Authorize → Behavior**. Organizations not yet moved to the Control Library can create them only through the API; the dashboard shows them but has no create button. Rules are created through a 4-step wizard.
 
 ### Step 1: Basic Info
 
@@ -45,6 +45,7 @@ This step defines the **Prior State** prerequisite described below.
 
 - **Verdict:** What to do when the prerequisite is not met.
 - **On Reject Message (required):** Message shown/logged when the verdict is applied.
+- **Approval Timeout (minutes):** Shown for `REQUIRE_APPROVAL` rules. See [Approval Timeout](#approval-timeout).
 
 Finish by clicking **Create Rule**.
 
@@ -69,11 +70,23 @@ When a rule is configured with `REQUIRE_APPROVAL` and triggered at runtime, the 
 - **Approvals** (main sidebar)
 - **Adapt** tab (on the agent page)
 
-Note: the Approvals page does not update in real time. If you don't see an approval immediately, refresh the page.
+Both views update in real time; no refresh is needed.
 
-## Fail-Open by Design
+### Approval Timeout
 
-Behavioral rules fail **open** with a circuit breaker: if the behavior-analytics service backing this layer is ever unreachable, operations proceed without that check rather than being blocked, and the SDK stops calling the unreachable service until it recovers. This is the deliberate opposite of how [Policies](./policies) fail closed on outage: analytics outages never block work, so a temporary loss of this layer never halts agent operations. The response is flagged so this fallback path is visible in the event log rather than indistinguishable from a normal ALLOW. See [Authorize → Fail-Safe By Design](./#fail-safe-by-design) for how the layers compare.
+A `REQUIRE_APPROVAL` rule carries its own approval timeout. It is the time a reviewer has to decide before the pending approval expires.
+
+| Where | Unit | Rule |
+|-------|------|------|
+| Dashboard rule form | Minutes | Whole minutes, 1 or more; converted to seconds when you save |
+| API field `approval_timeout` | **Seconds** | Integer, 1 or more. Use the API for a timeout in seconds |
+| Enforcement | Whole minutes | Rounded **up**: 20 s becomes 1 minute, 61 s becomes 2 minutes |
+
+Core applies a rule's own timeout only when that rule decides the verdict. Always set an explicit timeout on every `REQUIRE_APPROVAL` rule. Approvals raised by a policy, and ties won by the policy, use the agent's approval wait time instead (default 30 minutes). When the wait passes, the approval expires and the operation does not proceed (see [Approvals](/approvals#timeout)).
+
+## Fail-Closed by Design
+
+Behavioral rules fail **closed**, like [Policies](./policies): if the check cannot run, or its result cannot be trusted, the operation resolves to `BLOCK`. The response is flagged so this fallback path is visible in the event log rather than indistinguishable from a rule that fired. See [Authorize → Fail-Safe By Design](./#fail-safe-by-design) for how the layers compare.
 
 ## How Prior State and Trigger Work
 

@@ -20,7 +20,7 @@ Access via **Agent Detail → Adapt** tab.
 
 ### Approvals
 
-The **Approvals** sub-tab shows agent-specific approval status for the last 7 days.
+The **Approvals** sub-tab shows this agent's pending approvals and its decisions from the last 7 days. It updates in real time, and the Adapt tab shows a badge with the number pending.
 
 **Summary Cards**:
 
@@ -33,27 +33,28 @@ The **Approvals** sub-tab shows agent-specific approval status for the last 7 da
 
 Pending approval cards show:
 
-- Risk tier
+- Trust tier
 - Semantic action type (for example: `database_delete`, `external_api_call`)
-- Requested operation description
 - Triggering rule/reason
+- When it was requested and the time left before it expires
+
+Click a card to inspect its input and output.
 
 Actions:
 - **Approve** - Allow operation to proceed
-- **Reject** - Deny operation
-- **Escalate** - Forward for higher-level review
+- **Reject** - Deny operation. You can also send new input for the workflow ([Patch & Retry](/trust-lifecycle/authorize/patch-and-retry), Temporal only)
 
 If there are no approvals waiting, the page shows an empty state ("No pending approvals found").
 
 #### Approval History
 
-Collapsible history of recent decisions for this agent:
+Decisions for this agent from the last 7 days:
 
 | Field | Description |
 |-------|-------------|
 | **Request** | The operation/request that required approval |
 | **Trust Tier** | Trust tier at the time of the request |
-| **Decision** | Approved or rejected |
+| **Decision** | Approved, rejected, or patch requested |
 | **Decided By** | User who made the decision |
 | **Time** | When the decision was made |
 
@@ -65,14 +66,14 @@ The **Insights** sub-tab summarizes governance learning signals.
 
 **Summary Cards**:
 
-- Violation patterns
-- Policy suggestions
-- Trust recovery plans
-- Tier changes (last 30 days)
+- Violation patterns (last 7 days)
+- Tier changes (last 7 days)
+
+The **Policy Suggestions** and **Trust Recovery** cards are not in use yet and show 0. For recovery, see [Trust Recovery Status](#trust-recovery-status).
 
 #### Violation Patterns for This Agent
 
-Aggregated patterns derived from this agent's violations, including:
+Aggregated patterns derived from this agent's violations in the last 7 days, including:
 
 | Field | Description |
 |-------|-------------|
@@ -80,15 +81,14 @@ Aggregated patterns derived from this agent's violations, including:
 | **Frequency** | How often it occurred |
 | **Severity** | Relative severity |
 | **Sessions** | Number of sessions involved |
-| **Action** | View Details |
+| **Action** | View Details, including links to the affected sessions |
 
-#### Agent Trust Timeline
+#### Trust Tier History
 
-Chronological history of trust tier changes for this agent, including:
+Trust tier changes for this agent over the last 90 days, including:
 
 - Promotions
 - Demotions
-- Recovery completions
 - Initial provisioning events with reasons
 
 #### Recent Violations
@@ -99,32 +99,17 @@ Use **View All Rules** to jump back to Authorize and review the rules that are c
 
 #### Trust Recovery Status
 
-Shows whether the agent is currently under a recovery plan after a demotion.
+Shows how the agent's trust penalties are clearing. Recovery is **session-based, not time-based**: each clean terminal session moves a penalty toward the edge of the rolling window (default: the last 50 terminal sessions) and out of it (see [Trust Scores → Recovery](/core-concepts/trust-scores#recovery)).
 
 Typical indicators include:
 
-- Compliance rate
-- Days since last violation
-- Promotion eligibility progress/checklist
-
-#### Policy Suggestions
-
-Based on observed patterns, OpenBox can suggest new policies or rules.
-
-For each suggestion:
-- **Accept** - Creates the rule in Authorize tab
-- **Reject** - Dismisses (with reason)
-- **Modify** - Opens in rule editor
-
-Other Insights cards:
-
-- **Trust Recovery** summarizes recovery signals and recommendations when available.
-- **Tier Changes (7d)** shows recent trust tier transitions for the agent.
+- The active penalties, each with its component, amount, impact, and progress
+- Sessions until the agent is fully clean
 
 ## Next Steps
 
 The Trust Lifecycle is continuous. From here you can:
 
-1. **[Update Governance (Authorize)](/trust-lifecycle/authorize)** - Accept policy suggestions or create new rules
+1. **[Update Governance (Authorize)](/trust-lifecycle/authorize)** - Create or adjust rules
 2. **[Re-assess Risk (Assess)](/trust-lifecycle/assess)** - If your agent's capabilities have changed
 3. **[Handle Approvals](/approvals)** - Review organization-wide approval queue

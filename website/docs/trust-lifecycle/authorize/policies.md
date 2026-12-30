@@ -1,7 +1,7 @@
 ---
 title: Policies
 description: "Build AI governance policies that actually enforce: Define rules once, apply to all agents, block violations before execution."
-llms_description: OPA/Rego stateless permission checks
+llms_description: Stateless permission rules built from conditions and a decision
 sidebar_position: 3
 tags:
   - policy-authoring
@@ -10,9 +10,9 @@ tags:
 
 # Policies
 
-Policies are stateless permission checks written in [OPA](https://www.openpolicyagent.org/) Rego. Each policy evaluates a single input document at runtime and returns a governance decision. Policies evaluate each operation independently: they don't track prior actions or session history.
+Policies are stateless permission checks. You build each one in a form, from **conditions** and a **decision**, and OpenBox runs it on [OPA](https://www.openpolicyagent.org/). Each policy evaluates a single input document at runtime and returns a governance decision. Policies evaluate each operation independently: they don't track prior actions or session history.
 
-Create and manage policies under **Agent → Authorize → Policies**.
+Write policies once in the [Control Library](/core-concepts/control-library) and attach them to agents under **Agent → Authorize → Policies**. Organizations not yet moved to the Control Library can create them only through the API.
 
 ### When to use policies
 
@@ -20,57 +20,43 @@ Policies give you fine-grained, field-level control over individual operations. 
 
 ## Fail-Closed by Design
 
-If the policy engine is ever unreachable, OpenBox fails closed: an unknown policy state never silently permits an action. During an engine outage, the affected operation resolves to `BLOCK`, and the response is flagged so the fallback path is distinguishable from a normal policy decision. This is the deliberate opposite of how [Behavioral Rules](./behaviors) fail open on outage; see [Authorize → Fail-Safe By Design](./#fail-safe-by-design) for how the layers compare.
+If the policy engine is ever unreachable, OpenBox fails closed: an unknown policy state never silently permits an action. During an engine outage, the affected operation resolves to `BLOCK`, and the response is flagged so the fallback path is distinguishable from a normal policy decision. [Behavioral Rules](./behaviors) fail closed the same way; see [Authorize → Fail-Safe By Design](./#fail-safe-by-design) for how the layers compare.
 
-## Create Policy
+## Create a Policy
 
-If an agent has no policy yet, the Policies sub-tab shows an empty state message and a **Create Policy** button. Use the **Create Policy** action to get started.
+In the [Control Library](/dashboard/control-library), open **Policies** and create a rule. You do not write Rego: OpenBox does not accept Rego source.
 
-Policies can be authored either through a visual builder or by writing raw Rego directly. The rest of this page documents the Rego authoring path.
-
-### Policy Editor
-
-When you create or edit a policy you provide:
-
-- A policy name (for operators/audit trails)
-- Rego source code
-
-### Policy Result Shape
-
-Policies should return a single object named `result` with:
-
-- `decision`: one of `ALLOW`, `CONSTRAIN`, `REQUIRE_APPROVAL`, `BLOCK`, or `HALT`
-- `reason`: optional explanation for why the decision was produced; a string or `null`
-- `constraints`: required for `CONSTRAIN`, with exactly `["run_in_sandbox"]`; omit it for other decisions
-
-The platform uses this result to produce an authorization decision and to explain the outcome in audit trails.
+| Field | What it does |
+|---|---|
+| **Rule Name**, **Description** | Identify the rule for operators and in audit trails |
+| **Conditions** | Each one compares an input field with a value or with another field |
+| **Match all / Match any** | Whether every condition must hold, or at least one |
+| **Decision** | What happens when the rule matches |
+| **Reason** | Shown when the rule matches |
+| **Trust impact** | Whether violations lower the [Trust Score](/core-concepts/trust-scores#when-a-violation-lowers-the-score) |
 
 | Decision | Effect |
 |---|---|
-| `ALLOW` | Permit the operation to proceed normally. |
-| `CONSTRAIN` | Request sandbox execution for the operation, using `constraints: ["run_in_sandbox"]`. |
-| `REQUIRE_APPROVAL` | Pause the operation for human review. |
-| `BLOCK` | Reject the current operation. |
-| `HALT` | Terminate the agent session. |
+| `ALLOW` | Permit the operation to proceed normally |
+| `CONSTRAIN` | Request sandbox execution for the operation |
+| `REQUIRE_APPROVAL` | Pause the operation for human review |
+| `BLOCK` | Reject the current operation |
+| `HALT` | Terminate the agent session |
 
-Use `ALLOW` in new policies. Core also accepts `CONTINUE` as a legacy alias for `ALLOW`.
+If no rule matches, the operation is **allowed**.
 
 See [Governance Decisions](/core-concepts/governance-decisions) for decision handling and [Sandbox Execution](/trust-lifecycle/authorize/sandbox-execution) for sandbox execution requirements.
 
-### Testing Policies
+### How conditions match
 
-You can test Rego using the **Rego Playground**: https://play.openpolicyagent.org/
+- **Operators:** is, is not, contains, does not contain, starts with, `>`, `>=`, `<`, `<=`, exists, does not exist.
+- **is** and **is not** compare exact values, including upper and lower case. **contains**, **does not contain** and **starts with** ignore case.
+- **Lists:** `[_]` means any item. `spans[_].semantic_type` matches if any span matches. Each condition looks at the list on its own, so two conditions can be met by two different spans.
+- **Custom field…** lets you type a path that the list does not offer, such as `activity_output.args.Amount`. Set its value type.
 
-Recommendation: test the policy logic in OPA Playground first, then paste it into OpenBox Policy Editor.
-
-## Edit Policy
-
-When a policy already exists, the Policies sub-tab shows:
-
-- A Rego editor for the policy source
-- A results area that shows the evaluated decision and reason
-
-After changes, use the **Save** action to update the policy attached to the agent.
+:::warning A missing field never matches
+If the input does not contain the field, the condition is not met. This includes **is not** and **does not contain**. A rule that blocks on a missing value needs a **does not exist** condition.
+:::
 
 ## Runtime Enforcement
 
@@ -82,11 +68,6 @@ At runtime, policies are evaluated against a single input document (`input`).
 - Operation context (what kind of action is happening)
 - Activity spans (semantic types detected during execution)
 - Request/session context used to decide whether an operation should proceed
-
-Your policy should be written defensively:
-
-- Prefer `default result = ...` so the policy always produces a decision
-- Avoid assumptions about optional fields being present
 
 ## Policy Input Fields
 
@@ -100,13 +81,14 @@ Core builds the policy input from the current governance event and the agent's s
 | `activity_output` | Agent/SDK | The activity output, parsed from JSON when supplied. Its shape is also defined by the integration. |
 | `activity_output.tool` | Demo agent | The planned tool name in the demo planner's output, such as `CreateInvoice` or `CurrentPTO`. This nested field is specific to that output schema. |
 | `activity_output.args` | Demo agent | The planned tool's arguments in the demo planner's output. The argument names follow the agent's tool schema. |
-| `trust_tier` | Platform | The agent's current trust tier (1–4), when available. |
+| `trust_tier` | Platform | The agent's current trust tier (`0` for Untrusted, `1`–`4`), when available. |
 | `risk_tier` | Platform | An alias of `trust_tier`, with the same value and availability. |
+| `trust_score` | Platform | The agent's current Trust Score (0–100), when available. |
 | `spans` | SDK event | Spans supplied with the current event. Omitted when no spans are supplied. Each span has a `semantic_type`, such as `database_select`, `file_read`, or `llm_completion`. |
 
-Match the shape your integration sends. For an array of activity arguments, use `input.activity_input[_]`; for an object containing a prompt, use `input.activity_input.prompt`. The demo planner's tool arguments are under `input.activity_output.args`.
+Match the shape your integration sends. For a list of activity arguments, use `activity_input[_]`; for an object containing a prompt, use `activity_input.prompt`. The demo planner's tool arguments are under `activity_output.args`.
 
-A direct reference to a missing field is undefined in Rego, so a rule that requires that value will not match. If no rule matches, the policy returns its default result. Test with representative events from your integration, including events where optional input, output, or spans are absent.
+Use **Test Rule** in a rule's menu to run it against a sample JSON input. Test with representative events from your integration, including events where optional input, output, or spans are absent. Prove that each rule stops an operation it should stop, not only that it was saved.
 
 ## Examples
 
@@ -120,18 +102,15 @@ Although behavioral rules can also enforce approvals, policies let you define mo
 This example uses `agent_toolPlanner` (the demo agent's activity type for tool-call decisions) and `CreateInvoice` (a custom tool name from the demo's tool registry). Replace these with your own activity type and tool names.
 :::
 
-```rego
-package openbox
+| Setting | Value |
+|---|---|
+| **Match** | Match all |
+| **Condition 1** | `activity_type` **is** `agent_toolPlanner` |
+| **Condition 2** | `activity_output.tool` (custom field, string) **is** `CreateInvoice` |
+| **Decision** | `REQUIRE_APPROVAL` |
+| **Reason** | Invoice creation requires human approval before proceeding |
 
-default result := {"decision": "ALLOW", "reason": ""}
-
-result := {"decision": "REQUIRE_APPROVAL", "reason": "Invoice creation requires human approval before proceeding"} if {
-    input.activity_type == "agent_toolPlanner"
-    input.activity_output.tool == "CreateInvoice"
-}
-```
-
-Test input:
+An input that matches:
 
 ```json
 {
@@ -146,17 +125,6 @@ Test input:
       "UserConfirmation": "User confirmed booking"
     },
     "response": "Let's proceed with creating an invoice for the Qantas flight."
-  }
-}
-```
-
-Test output:
-
-```json
-{
-  "result": {
-    "decision": "REQUIRE_APPROVAL",
-    "reason": "Invoice creation requires human approval before proceeding"
   }
 }
 ```
@@ -174,108 +142,35 @@ Approval visibility in OpenBox platform:
 
 When low-value operations can proceed automatically but high-value ones need human sign-off, balancing speed with risk control.
 
-This variant keeps normal invoice creation automatic while routing high-value invoices to human approval. As with the previous example, replace `agent_toolPlanner` and `CreateInvoice` with your own activity type and tool names.
+Use the same rule with a third condition:
 
-```rego
-package openbox
+| Setting | Value |
+|---|---|
+| **Match** | Match all |
+| **Condition 1** | `activity_type` **is** `agent_toolPlanner` |
+| **Condition 2** | `activity_output.tool` (custom field, string) **is** `CreateInvoice` |
+| **Condition 3** | `activity_output.args.Amount` (custom field, number) **>=** `1000` |
+| **Decision** | `REQUIRE_APPROVAL` |
 
-default result := {"decision": "ALLOW", "reason": ""}
+The input above matches, because its amount is 1395.71. An invoice for 20 does not match and proceeds. An invoice with no `Amount` does not match either; to catch it, add a separate rule with **does not exist**.
 
-result := {"decision": "REQUIRE_APPROVAL", "reason": "High-value invoice requires human approval before proceeding"} if {
-    input.activity_type == "agent_toolPlanner"
-    input.activity_output.tool == "CreateInvoice"
-    object.get(input.activity_output.args, "Amount", 0) >= 1000
-}
-```
+### Trust-tier-driven approvals
 
-Test input (approval expected):
+Use this pattern to tighten controls based on the agent's current trust tier. `risk_tier` carries the same value as `trust_tier`.
 
-```json
-{
-  "activity_type": "agent_toolPlanner",
-  "event_type": "ActivityCompleted",
-  "activity_output": {
-    "tool": "CreateInvoice",
-    "next": "tool",
-    "args": {
-      "Amount": 1395.71,
-      "TripDetails": "Qantas flight from Bangkok to Melbourne",
-      "UserConfirmation": "User confirmed booking"
-    },
-    "response": "Let's proceed with creating an invoice for the Qantas flight."
-  }
-}
-```
+Each span carries a `semantic_type` that describes the kind of operation that occurred. This rule makes Tier 3 agents ask before a database read:
 
-Test output:
+| Setting | Value |
+|---|---|
+| **Match** | Match all |
+| **Condition 1** | `trust_tier` **is** `3` |
+| **Condition 2** | `spans[_].semantic_type` **is** `database_select` |
+| **Decision** | `REQUIRE_APPROVAL` |
 
-```json
-{
-  "result": {
-    "decision": "REQUIRE_APPROVAL",
-    "reason": "High-value invoice requires human approval before proceeding"
-  }
-}
-```
+Create one rule for each combination you need, for example:
 
-Runtime result:
-
-`temporalio.exceptions.ApplicationError: ApprovalPending: Approval required for output: High-value invoice requires human approval before proceeding`
-
-### Risk-tier-driven approvals
-
-Use this pattern to tighten or relax controls based on the agent's current trust tier. The `risk_tier` input used here carries the same value as `trust_tier`.
-
-This example uses `spans` supplied with the current event. Each span carries a `semantic_type` (e.g., `database_select`, `file_read`, `llm_completion`) that describes the kind of operation that occurred. The policy requires approval for different semantic types at each tier.
-
-```rego
-package org.openboxai.policy_564f9d9cc31b408c9947e04d64dbb7aa
-
-tier2_restricted := {"internal"}
-tier3_restricted := {"database_select", "file_read", "file_open"}
-tier4_restricted := {"database_select", "file_read", "file_open", "llm_completion"}
-
-default result = {"decision": "ALLOW", "reason": null}
-
-result := {"decision": "ALLOW", "reason": null} if {
-  input.risk_tier == 1
-}
-
-result := {"decision": "REQUIRE_APPROVAL", "reason": "T2: internal tools require approval"} if {
-  input.risk_tier == 2
-  some span in input.spans
-  tier2_restricted[span.semantic_type]
-}
-
-result := {"decision": "ALLOW", "reason": null} if {
-  input.risk_tier == 2
-  not has_restricted_span(tier2_restricted)
-}
-
-result := {"decision": "REQUIRE_APPROVAL", "reason": "T3: db/file operations require approval"} if {
-  input.risk_tier == 3
-  some span in input.spans
-  tier3_restricted[span.semantic_type]
-}
-
-result := {"decision": "ALLOW", "reason": null} if {
-  input.risk_tier == 3
-  not has_restricted_span(tier3_restricted)
-}
-
-result := {"decision": "REQUIRE_APPROVAL", "reason": "T4: restricted operations require approval"} if {
-  input.risk_tier == 4
-  some span in input.spans
-  tier4_restricted[span.semantic_type]
-}
-
-result := {"decision": "ALLOW", "reason": null} if {
-  input.risk_tier == 4
-  not has_restricted_span(tier4_restricted)
-}
-
-has_restricted_span(restricted_set) if {
-  some span in input.spans
-  restricted_set[span.semantic_type]
-}
-```
+| Trust tier | Operations that need approval |
+|---|---|
+| 2 | `internal` |
+| 3 | `database_select`, `file_read`, `file_open` |
+| 4 | `database_select`, `file_read`, `file_open`, `llm_completion` |

@@ -42,8 +42,7 @@ OPENBOX_URL=https://core.openbox.ai
 
 ## DID Configuration Fails
 
-DID signing is enabled by default for newly registered OpenBox agents. Configure
-both identity values:
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ```bash
 OPENBOX_AGENT_DID=did:aip:your_agent_did
@@ -57,7 +56,7 @@ Common causes:
 3. The key has been rotated in OpenBox but the runtime still uses the old value
 4. Signing is required in OpenBox but the runtime is configured as if signing is disabled
 
-If **Require signing** is disabled for the agent in OpenBox, you can omit both
+If signed requests are not enabled for the agent in OpenBox, you can omit both
 identity values.
 
 ## No Sessions In The Dashboard
@@ -96,10 +95,10 @@ Governance exceptions mean OpenBox policy enforcement is working.
 | Exception | Meaning |
 |-----------|---------|
 | `GovernanceBlockedError` | A model call, tool call, or hook operation was blocked |
-| `GovernanceHaltError` | The whole agent session should stop, including approval rejection or expiry |
+| `GovernanceHaltError` | The whole agent session should stop (`HALT` verdict) |
 | `GuardrailsValidationError` | A configured guardrail matched restricted content |
-| `ApprovalRejectedError` | Lower-level direct approval polling received a rejection |
-| `ApprovalExpiredError` | Lower-level direct approval polling timed out |
+| `ApprovalRejectedError` | A reviewer rejected the approval, or `REQUIRE_APPROVAL` arrived on the sync path |
+| `ApprovalExpiredError` | The approval expired before a decision |
 
 To investigate:
 

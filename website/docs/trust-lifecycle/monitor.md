@@ -14,11 +14,11 @@ tags:
 
 The Monitor phase provides visibility into agent runtime behavior. Track performance, cost, errors, and goal alignment across sessions.
 
-Access via **Agent Detail → Monitor** tab.
+Access via **Agent Detail → Overview** tab (the Monitor phase; the tab bar labels it "Overview").
 
 ### Time Range Selector
 
-Use the time range selector in the top-right corner to control the reporting period for all dashboard widgets.
+Use the time range selector in the top-right corner to control the reporting period for the metrics and charts.
 
 | Option | Period |
 |--------|--------|
@@ -28,7 +28,7 @@ Use the time range selector in the top-right corner to control the reporting per
 | **90D** | Last 90 days |
 | **Custom** | Select a custom date range |
 
-The default view is **7D**. Changing the time range updates all metrics, charts, and issue lists on the dashboard.
+The default view is **7D**. Changing the time range updates the metrics and charts. **Recent Drift Events** and **Recent Issues** always show the latest 10.
 
 ## Operational Dashboard
 
@@ -36,7 +36,7 @@ The Monitor tab provides operational observability into performance, cost, and h
 
 ### Total Invocations
 
-Displays the total number of agent invocations for the selected period.
+Displays the total number of agent invocations (workflow runs) for the selected period.
 - **Trend** — percentage change compared to the previous period (e.g. -87.9%)
 - **Avg response** — average response time across all invocations (e.g. Avg 1.1s response)
 
@@ -45,15 +45,13 @@ Displays the total number of agent invocations for the selected period.
 
 Displays the total tokens consumed across all invocations for the selected period.
 
-- **Trend** — percentage change compared to the previous period (e.g. +8%)
-- **Today's cost** — estimated spend for the current day (e.g. $3.83 today)
+- **Estimated cost** — estimated spend for the selected period (e.g. $3.83 · last 7 days)
 
 
 ### Total Errors
-Displays the total error count for the selected period.
+Displays the number of failed workflow runs for the selected period.
 
-- **Today's errors** — number of errors recorded today (e.g. +5 today)
-- **Success rate** — overall success rate across all invocations (e.g. 97.8%)
+- **Success rate** — share of tool calls that succeeded in the period (e.g. 97.8%)
 
 
 ### Goal Alignment Trend
@@ -64,29 +62,29 @@ Line chart showing goal alignment scores across all sessions over time.
 
 | Color | Range | Meaning |
 |-------|-------|---------|
-| Green | 70% and above | Aligned |
-| Orange | 50% – 69% | Warning |
+| Blue | 70% and above | Aligned |
+| Light red | 50% – 69% | Warning |
 | Red | Below 50% | Misaligned |
 
 
 ### Recent Drift Events
-Lists recent sessions where goal drift was detected. A count badge shows the total number of drift events.
+Lists the 10 most recent goal drift events, independent of the selected time range. A count badge shows how many are listed.
 
 Each entry displays:
 
 | Field | Description |
 |-------|-------------|
 | **Session ID** | Truncated session identifier |
-| **Score** | Alignment score as a percentage (e.g. 89%) |
+| **Score** | Alignment score of that check as a percentage, or a dash if none was recorded |
 | **Summary** | Brief description of the detected drift |
 | **Timestamp** | Relative time (e.g. 5 days ago) |
 
-Click an event to view session details.
+Click an event to open the session in [Verify](/trust-lifecycle/verify).
 
 
 ### Tool Health Matrix
 
-Health table for tools/MCP servers (success rate, latency, status) to identify degraded dependencies.
+Health table for tools/MCP servers (success rate, latency, status) to identify degraded dependencies. A tool is marked as an error below 90% success or above 5s average latency, and as a warning below 95% or above 2s.
 
 ### Request Volume
 
@@ -95,7 +93,7 @@ Request volume chart for the selected time range, with total requests, peak per 
 
 ### Model Usage
 
-Model usage view with token and cost breakdown by model.
+Token usage by model over time, with total tokens, total cost, and average cost per session.
 
 ### Latency Distribution
 
@@ -107,11 +105,11 @@ Donut chart of error categories with counts and percentages (for example: Span F
 
 ### Cost Analytics
 
-Spending view with today's spend, projection, and budget utilization split by input tokens, output tokens, and tool calls.
+Spending view split by input tokens, output tokens, and tool calls.
 
 ### Recent Issues
 
-List of recent issues requiring attention. Click **Refresh** to reload the list.
+The 10 most recent issues requiring attention. Click **Refresh** to reload the list.
 
 Each entry displays:
 
@@ -119,16 +117,16 @@ Each entry displays:
 |-------|-------------|
 | **Type** | Issue tag — `workflow_failed` (red) or `guardrail_violation` (orange) |
 | **Description** | Summary of the issue (e.g. "Workflow execution failed" or blocked validation details) |
-| **Source** | Originating activity and workflow |
+| **Source** | Originating tool or activity and workflow |
 | **Timestamp** | Relative time (e.g. 5 days ago) |
 | **Session Status** | Current session state (e.g. halted) |
 
-Click an issue row to view the full session details.
+Click an issue row to open a detail panel with the event's severity, data, and error, and a **View Full Trace** button that opens the Verify tab.
 
 
-### Goal Alignment Badge
+### Goal Alignment Setup
 
-Goal Alignment tracks whether your agent's actions and outputs match the user's original request. OpenBox compares the user's goal (sent via Temporal signal) against the agent's LLM responses and tool outputs.
+Goal Alignment tracks whether your agent's actions and outputs match the user's original request. OpenBox compares the user's goal (sent via Temporal signal) against the agent's LLM responses and tool outputs. Results appear in the two widgets above and on the [Verify](/trust-lifecycle/verify#goal-alignment) tab.
 
 Goal Alignment requires you to implement goal context propagation in your workflow. In practice, this is done by sending a Temporal **Signal** into the running workflow and handling it with a signal handler that stores the user request input (goal context) in workflow state. Signals are asynchronous (the send returns when the server accepts it, not when the workflow processes it) and appear in workflow history as `WorkflowExecutionSignaled`. Without this signal, OpenBox cannot detect a goal session, and no stated goal is available for alignment scoring.
 
@@ -196,17 +194,6 @@ await handle.signal("user_prompt", "The user's goal or request goes here")
 
 Your activity should return the complete LLM response so OpenBox can compare it against the goal.
 
-| Score | Badge | Meaning |
-|-------|-------|---------|
-| 90% – 100% | Green | Well aligned with stated goal |
-| 70% – 89% | Yellow | Minor deviations |
-| Below 70% | Red | Significant drift detected |
-
-Hover for details including:
-- Alignment score breakdown
-- LLM evaluation status
-- Stated goal at session start
-
 Notes:
 
 - The signal name can be anything (it does not have to be `user_prompt`).
@@ -225,22 +212,9 @@ The dashboard widgets above surface the following underlying metrics. This refer
 | **p99 Latency** | 99th percentile latency |
 | **Throughput** | Operations per minute/hour |
 
-### Governance
-
-| Metric | Description |
-|--------|-------------|
-| **Allowed** | Operations that passed governance |
-| **Constrained** | Operations modified by guardrails |
-| **Halted** | Operations blocked by policies |
-| **Approvals** | Operations requiring HITL |
-
 ### Trends
 
-Charts showing:
-- Session volume over time
-- Latency trends
-- Governance decision distribution
-- Trust score changes
+The dashboard charts request volume, goal alignment, and model token usage over time. For trust score changes, see [Assess](/trust-lifecycle/assess#trust-score-history).
 
 ## Next Phase
 

@@ -31,11 +31,18 @@ from openbox_langgraph import (
 
 | Exception | Cause | Description |
 |-----------|-------|-------------|
-| `GovernanceBlockedError` | BLOCK verdict | Operation blocked by an OPA/Rego policy |
-| `GovernanceHaltError` | HALT verdict | Entire agent session terminated by policy |
+| `GovernanceBlockedError` | BLOCK verdict | Operation blocked by a policy |
+| `GovernanceHaltError` | HALT verdict, or an approval rejected/expired in the input pre-screen or at output time | Entire agent session terminated. For approvals, the original approval error is in `__cause__`. |
 | `GuardrailsValidationError` | Guardrails match | PII, toxic content, or restricted data detected |
-| `ApprovalRejectedError` | HITL rejected | A human rejected the approval request |
-| `ApprovalExpiredError` | HITL expired | No human decision before the server-side approval deadline |
+| `ApprovalRejectedError` | HITL rejected | A human rejected the request. Raised directly for a tool call that needs approval; wrapped in `GovernanceHaltError` elsewhere (see below). |
+| `ApprovalExpiredError` | HITL expired | No decision before the server-side deadline. Same two paths as rejection. |
+
+These approval errors are not subclasses of `GovernanceHaltError`. Which one you see depends on where the approval was requested (SDK 1.2.0):
+
+| Where the approval was requested | You catch |
+|---|---|
+| A tool call (`ToolStarted`) | `ApprovalRejectedError` / `ApprovalExpiredError`, raw, with no `__cause__` |
+| The input pre-screen, or output-time approval (`ToolCompleted`, `LLMCompleted`) | `GovernanceHaltError`, with the approval error in `__cause__` |
 
 All governance exceptions carry the human-readable decision message from OpenBox as the exception message (`str(e)`).
 
@@ -50,12 +57,12 @@ from openbox_langgraph import GovernanceBlockedError, create_openbox_graph_handl
 
 governed = create_openbox_graph_handler(
     graph=app,
-    api_url=os.getenv("OPENBOX_URL"),
+    api_url=os.getenv("OPENBOX_API_URL"),
     api_key=os.getenv("OPENBOX_API_KEY"),
 )
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except GovernanceBlockedError as e:
     logger.warning(f"Operation blocked by policy: {str(e)}")
     # Return a safe fallback response
@@ -64,13 +71,13 @@ except GovernanceBlockedError as e:
 
 ### GovernanceHaltError
 
-Raised when OpenBox issues a HALT verdict — the entire session is terminated, not just a single operation. Treat this as unrecoverable for the current session.
+Raised when OpenBox issues a HALT verdict — the entire session is terminated, not just a single operation. The handler also raises it when an approval requested in the input pre-screen or at output time is rejected or expires (the original error is chained as `__cause__`). Treat this as unrecoverable for the current session. A rejected or expired approval on a **tool call** does not reach this handler; see [ApprovalRejectedError](#approvalrejectederror).
 
 ```python
 from openbox_langgraph import GovernanceHaltError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except GovernanceHaltError as e:
     logger.error(f"Agent session halted: {str(e)}")
     await notify_ops_team(str(e))
@@ -86,7 +93,7 @@ Raised when a guardrail detects a policy violation — PII in a tool output, tox
 from openbox_langgraph import GuardrailsValidationError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except GuardrailsValidationError as e:
     logger.warning(f"Guardrail triggered: {str(e)}")
     # Optionally inspect which guardrail fired
@@ -95,31 +102,40 @@ except GuardrailsValidationError as e:
 
 ### ApprovalRejectedError
 
-Raised when a human reviewer rejects the HITL approval request. The operation does not proceed.
+Raised when a human reviewer rejects the HITL approval request. The operation does not proceed. For a tool call that needs approval it reaches your code directly, not as a `GovernanceHaltError`, and has no `__cause__`. In the input pre-screen and output-time approvals it arrives as the `__cause__` of a `GovernanceHaltError`. Handle both:
 
 ```python
-from openbox_langgraph import ApprovalRejectedError
+from openbox_langgraph import ApprovalRejectedError, GovernanceHaltError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except ApprovalRejectedError as e:
     logger.info(f"Human rejected approval: {str(e)}")
     return {"response": f"Your request was reviewed and declined: {str(e)}"}
+except GovernanceHaltError as e:
+    # Pre-screen or output-time approval: the approval error is chained
+    if isinstance(e.__cause__, ApprovalRejectedError):
+        return {"response": f"Your request was reviewed and declined: {str(e)}"}
+    raise  # a genuine HALT verdict
 ```
 
 ### ApprovalExpiredError
 
-Raised when no human decision is made before the server-side approval deadline.
+Raised when no human decision is made before the server-side approval deadline. Like rejection, it is raised directly for a tool call, and arrives as the `__cause__` of a `GovernanceHaltError` for the input pre-screen and output-time approvals.
 
 ```python
-from openbox_langgraph import ApprovalExpiredError
+from openbox_langgraph import ApprovalExpiredError, GovernanceHaltError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except ApprovalExpiredError as e:
     logger.warning(f"Approval timed out: {str(e)}")
     # Retry or escalate
     return {"response": "Your request is pending review. Please try again later."}
+except GovernanceHaltError as e:
+    if isinstance(e.__cause__, ApprovalExpiredError):
+        return {"response": "Your request is pending review. Please try again later."}
+    raise
 ```
 
 ### Catching All Governance Errors
@@ -130,7 +146,7 @@ For a single catch-all handler, use the `OpenBoxError` base class:
 from openbox_langgraph import OpenBoxError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except OpenBoxError as e:
     logger.warning(f"Governance decision: {type(e).__name__}: {str(e)}")
     return {"response": "This action was not permitted."}
@@ -144,7 +160,7 @@ These are raised during `create_openbox_graph_handler()` — at initialization t
 |-----------|-------|
 | `OpenBoxError` | Base class for all SDK errors |
 | `OpenBoxAuthError` | Invalid or missing API key |
-| `OpenBoxConfigError` | Invalid SDK configuration, including incomplete agent DID identity values |
+| `OpenBoxConfigError` | Invalid SDK configuration, including a malformed workload key or incomplete DID values for older agents. A missing workload key does not raise it: the API key is used alone and the request fails authentication |
 | `OpenBoxNetworkError` | Cannot reach OpenBox Core |
 | `OpenBoxInsecureURLError` | HTTP used for a non-localhost URL |
 
@@ -159,13 +175,12 @@ from openbox_langgraph import (
 try:
     governed = create_openbox_graph_handler(
         graph=app,
-        api_url=os.getenv("OPENBOX_URL"),
+        api_url=os.getenv("OPENBOX_API_URL"),
         api_key=os.getenv("OPENBOX_API_KEY"),
-        agent_did=os.getenv("OPENBOX_AGENT_DID"),
-        agent_private_key=os.getenv("OPENBOX_AGENT_PRIVATE_KEY"),
+        workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
     )
 except OpenBoxInsecureURLError:
-    raise RuntimeError("OPENBOX_URL must use HTTPS in production")
+    raise RuntimeError("OPENBOX_API_URL must use HTTPS in production")
 except OpenBoxConfigError as e:
     raise RuntimeError(f"Invalid OpenBox SDK configuration: {e}")
 except OpenBoxAuthError:
@@ -180,6 +195,10 @@ This usually means API-key authentication succeeded far enough to reach OpenBox,
 
 What to verify:
 
+1. `OPENBOX_WORKLOAD_PRIVATE_KEY` is set and belongs to the same OpenBox agent as `OPENBOX_API_KEY`.
+
+Agents created before workload identity:
+
 1. The API key belongs to the same OpenBox agent as `OPENBOX_AGENT_DID`.
 2. `OPENBOX_AGENT_DID` uses the `did:aip:<uuid>` format.
 3. `OPENBOX_AGENT_PRIVATE_KEY` is the base64 raw 32-byte Ed25519 seed returned by OpenBox, not a PEM key or public key.
@@ -188,7 +207,7 @@ What to verify:
 
 ## Best Practices
 
-1. **Catch `GovernanceHaltError` separately** — it signals session termination; do not retry the same session
+1. **Catch `GovernanceHaltError` separately** — it signals session termination; do not retry the same session. Check `__cause__` to tell a HALT verdict from a chained approval rejection or expiry, and also catch `ApprovalRejectedError` / `ApprovalExpiredError` (or `OpenBoxError`) for tool-call approvals
 2. **Log governance exceptions** — the message comes from your policy and aids debugging
 3. **Provide fallback responses** — not every block should surface as an unhandled exception to the user
 4. **Clean up resources on HALT** — release connections and notify downstream systems before exiting

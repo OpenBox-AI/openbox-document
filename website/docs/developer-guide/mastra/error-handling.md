@@ -27,7 +27,7 @@ Typical configuration errors:
 
 What to do:
 
-1. Verify `OPENBOX_URL` and `OPENBOX_API_KEY`.
+1. Verify `OPENBOX_API_URL` and `OPENBOX_API_KEY`.
 2. Confirm the service can reach OpenBox Core.
 3. Use `validate: false` only for local mocks or tests.
 

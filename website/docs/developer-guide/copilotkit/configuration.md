@@ -34,7 +34,7 @@ Runtime governance requires an OpenBox Core URL and an agent runtime key.
 | `OPENBOX_AGENT_DID` | When signing is enabled | - | DID assigned to this OpenBox agent |
 | `OPENBOX_AGENT_PRIVATE_KEY` | When signing is enabled | - | Base64 raw Ed25519 private key |
 
-Newly created OpenBox agents require DID signing by default. If **Require signing** is disabled for the registered agent, omit both DID values.
+Agents created before workload identity use the DID values described here. New agents cannot use this integration yet.
 
 ```bash title=".env.local"
 OPENBOX_URL=https://core.openbox.ai
@@ -105,7 +105,7 @@ The first argument is `CopilotRuntimeOptions`, not a constructed `CopilotRuntime
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `enforceApprovals` | `false` | when `true`, block or halt verdicts stop the AG-UI stream after tool-call input is known |
+| `enforceApprovals` | `false` | when `true`, block or halt verdicts stop the AG-UI stream after **frontend** tool-call input is known; server-side tools still run |
 | `frontendToolNames` | unset | explicit allowlist for React/frontend tool names that should record `frontend: true` |
 | `isFrontendTool` | unset | callback alternative to `frontendToolNames`; wins when both are set |
 | `onEvent` | unset | observer callback for every OpenBox emission |
@@ -148,6 +148,10 @@ middlewareOptions: {
   enforceApprovals: false,
 }
 ```
+
+:::warning Server-side tools are not covered
+`enforceApprovals: true` stops **frontend** tool calls only. A server-side tool still runs. To enforce server-side tools, create the bundle with `createOpenBoxCopilotKit({ ..., enforcement: { mode: "enforce" } })` and wrap each tool with that bundle's `serverTool(...)`. Setting `enforcement` in `middlewareOptions` has no effect.
+:::
 
 When `enforceApprovals: true`, the SDK awaits the OpenBox verdict after complete tool-call args are available. Block or halt verdicts stop the stream with this redacted AG-UI error frame:
 

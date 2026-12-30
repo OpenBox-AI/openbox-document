@@ -2,6 +2,7 @@
 title: Cursor Developer Guide
 description: "Developer resources for governing Cursor IDE agents with OpenBox: hook reference, integration guide, and configuration."
 llms_description: Cursor hooks integration and developer resources (coming soon)
+unlisted: true
 tags:
   - sdk
   - cursor
