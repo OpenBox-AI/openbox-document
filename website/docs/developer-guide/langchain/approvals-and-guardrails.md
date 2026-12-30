@@ -32,18 +32,16 @@ For model calls:
 1. `LLMStarted` is evaluated before the model provider is called
 2. Prompt-side guardrails may apply
 3. The model call executes
-4. `LLMCompleted` is evaluated
-5. Output-side guardrails may apply
-6. Approval may be required on either side
+4. `LLMCompleted` is evaluated and recorded. Its verdict is **not enforced** in SDK 1.0.0
 
 For tool calls:
 
 1. `ToolStarted` is evaluated before the tool executes
 2. Input-side guardrails may apply
 3. The tool executes
-4. `ToolCompleted` is evaluated
-5. Output-side guardrails may apply
-6. Approval may be required on either side
+4. `ToolCompleted` is evaluated and recorded. Its verdict is **not enforced** in SDK 1.0.0
+
+See [Output verdicts are not enforced](#output-verdicts-are-not-enforced).
 
 For agent runs:
 
@@ -68,9 +66,9 @@ Recommended fields:
 | Event | Field to check | Example use |
 | --- | --- | --- |
 | `LLMStarted` | `prompt` | Prompt-side PII, jailbreak, or restricted-topic checks |
-| `LLMCompleted` | `completion` | Response-side safety and sensitive output checks |
+| `LLMCompleted` | `completion` | Recording only: findings appear in OpenBox, the response is not changed or blocked |
 | `ToolStarted` | `activity_input` | Tool input restrictions before execution |
-| `ToolCompleted` | `activity_output` | Tool output restrictions after execution |
+| `ToolCompleted` | `activity_output` | Recording only: findings appear in OpenBox, the result is not changed or blocked |
 
 Important:
 
@@ -87,7 +85,7 @@ Typical behavior:
 - OpenBox creates an approval request
 - The request appears in the [OpenBox dashboard](/approvals)
 - A human reviewer approves, rejects, or lets the request expire
-- The SDK continues only after approval is granted
+- The operation does not run without an approval
 
 Timeout or rejection raises a governance error.
 
@@ -96,23 +94,25 @@ A rejection raises `ApprovalRejectedError` and an expiry raises
 `OpenBoxError` directly, and the middleware does not convert them. Catch them
 explicitly, or catch `OpenBoxError` to cover every governance outcome.
 
-`agent.invoke()` (sync) cannot wait for a reviewer on a tool-start or model-start
-verdict. A `REQUIRE_APPROVAL` verdict there is rejected immediately with
-`ApprovalRejectedError` and the operation does not run. Use `agent.ainvoke()` for
-a real approval wait. HTTP, database, and file calls made inside a tool do wait
-on the sync path, and a rejection or expiry raises `GovernanceBlockedError`.
+SDK 1.0.0 cannot wait for a reviewer on a tool-start or model-start verdict, with
+`invoke()` or `ainvoke()`. `REQUIRE_APPROVAL` there raises `ApprovalRejectedError`
+immediately, the operation does not run, and a later approval does not resume it.
+HTTP, database, and file calls made inside a tool do wait. On the sync path, a
+rejection or expiry of those raises `GovernanceBlockedError`.
 
 If you set `approval_max_wait_seconds` and no decision arrives in time, the SDK
 raises `ApprovalTimeoutError`. It also raises it after 60 failed polls in a row.
 
-## Output-Time Approval
+## Output Verdicts Are Not Enforced
 
-:::warning Not enforced in `openbox-langchain-sdk-python` 1.0.0
-`LLMCompleted` and `ToolCompleted` can return `REQUIRE_APPROVAL`, but this
-release does not act on it. The verdict is evaluated and discarded: the SDK does
-not wait for a reviewer and does not raise. Do not rely on output-time approval
-to hold back a model response or tool result. Put the approval on the request
-(`ToolStarted` / `LLMStarted`) instead.
+:::warning `openbox-langchain-sdk-python` 1.0.0
+This release evaluates `LLMCompleted` and `ToolCompleted` but discards the
+verdict. `BLOCK`, `HALT`, `REQUIRE_APPROVAL`, and guardrail redaction on model or
+tool **output** have no effect: the response or result is returned unchanged. A
+`HALT` only stops the next model or tool call of the same run.
+
+Put every rule that must block, redact, or ask for approval on `LLMStarted` or
+`ToolStarted`.
 :::
 
 ## Runtime Errors You Should Expect
@@ -122,7 +122,7 @@ to hold back a model response or tool result. Put the approval on the request
 | `GovernanceBlockedError` | OpenBox returned a `BLOCK` verdict |
 | `GovernanceHaltError` | OpenBox returned a `HALT` verdict |
 | `GuardrailsValidationError` | Guardrail validation failed |
-| `ApprovalRejectedError` | A reviewer rejected the approval, or `REQUIRE_APPROVAL` arrived on the sync path |
+| `ApprovalRejectedError` | `REQUIRE_APPROVAL` arrived for a model or tool call, or a reviewer rejected the approval |
 | `ApprovalExpiredError` | The approval expired before a decision |
 | `ApprovalTimeoutError` | Polling stopped before a decision: `approval_max_wait_seconds` elapsed, or 60 polls in a row failed |
 
@@ -130,5 +130,5 @@ to hold back a model response or tool result. Put the approval on the request
 
 1. Keep approval policy focused on business boundaries.
 2. Use `ToolStarted` selectors for tool-input guardrails.
-3. Use `LLMStarted` and `LLMCompleted` for prompt and response guardrails.
+3. Use `LLMStarted` for prompt guardrails. Guardrails on `LLMCompleted` only record findings.
 4. Test live guardrails only after confirming policy returns `ALLOW` for that event.

@@ -17,22 +17,22 @@ The Identity Bridge is off by default for every organization. If you haven't con
 When OpenBox detects a [Trust Incident](/core-concepts/trust-incident) (a HALT, a critical behavioral violation, or a trust-tier demotion), it responds in two layers:
 
 1. **OpenBox blocks the next governed call** for the affected agent: instantly, synchronously, and always on. This layer needs no identity provider at all; it's bounded to whatever OpenBox itself instruments.
-2. **Your identity provider withdraws access estate-wide**, only if the Identity Bridge is connected. This layer can reach applications OpenBox never instrumented, but it depends on your IdP's own evaluation and completes at the *next grant issuance* there, not instantly.
+2. **Your identity provider withdraws access estate-wide**, only if the Identity Bridge is connected and the agent's trust tier changes. A HALT or a critical violation that leaves the tier unchanged sends no signal. This layer can reach applications OpenBox never instrumented, but it depends on your IdP's own evaluation and completes at the *next grant issuance* there, not instantly.
 
 Layer 1 runs independently of the Identity Bridge and is why it exists: Layer 2 is broader in reach but slower and conditional on a connection, so OpenBox never relies on it alone.
 
 ## Connecting an Identity Provider
 
-New connections start in **Monitor Mode**: OpenBox evaluates which trust incidents would generate a signal and logs those candidates, but sends nothing to the identity provider yet. Use this period to confirm the right events are being identified before any signal actually leaves OpenBox.
+New connections start in **Monitor Mode**: OpenBox evaluates which trust-tier changes would generate a signal and logs those candidates, but sends nothing to the identity provider yet. Use this period to confirm the right events are being identified before any signal actually leaves OpenBox.
 
-Once you opt into live sending for the connection, each qualifying trust incident is emitted to your identity provider as a signal over the Shared Signals Framework (SSF), using the CAEP (Continuous Access Evaluation Protocol) event format. This lets your identity provider react to OpenBox governance the same way it already reacts to other continuous-access signals, for example stepping up authentication or revoking a session for the identity tied to a misbehaving agent.
+Once you opt into live sending for the connection, each qualifying trust-tier change is emitted to your identity provider as a signal over the Shared Signals Framework (SSF), using the CAEP (Continuous Access Evaluation Protocol) event format. This lets your identity provider react to OpenBox governance the same way it already reacts to other continuous-access signals, for example stepping up authentication or revoking a session for the identity tied to a misbehaving agent.
 
 ## Signal Types
 
 | Signal | Fires On | Availability |
 |--------|----------|--------------|
-| `risk-level-change` | Agent's trust tier enters **ELEVATED** or **CRITICAL** | Sent once a connection is live |
-| `session-revoked` | Agent's trust tier enters **CRITICAL** | Capability-gated and opt-in, more restricted than `risk-level-change`; contact OpenBox to enable |
+| `risk-level-change` | The agent's trust tier changes and the new tier maps to a different risk level: **LOW**, **MEDIUM**, or **HIGH** | Sent once a connection is live |
+| `session-revoked` | The agent's trust tier drops to **Untrusted** (score 0–24) during a session | Capability-gated and opt-in, more restricted than `risk-level-change`; contact OpenBox to enable |
 
 ## Validated Receiver: Okta ITP
 
@@ -58,7 +58,17 @@ Each signal's subject identifies the full context of the incident (the user, the
 
 Signals carry only classifications and pointers needed to correlate the incident to an identity. They do not include full session payloads, prompts, tool outputs, or other customer data.
 
-Delivery is **at least once**: OpenBox retries failed deliveries, holds persistently-failing signals in a dead-letter queue (DLQ), and supports replay. The channel is strictly **one-way and outbound**: OpenBox sends signals to your identity provider but does not consume any decision or response back from it.
+Delivery is **at least once**: OpenBox retries failed deliveries, holds persistently-failing signals in a dead-letter queue (DLQ), and supports replay. 
+
+## Inbound Signals
+
+OpenBox can also receive `risk-level-change` and `session-revoked` signals from your identity provider. What it does with them depends on the inbound policy:
+
+| Inbound mode | Effect |
+|--------------|--------|
+| **Disabled** | Signals are recorded but not acted on |
+| **Monitor** | Signals are recorded and evaluated; no session is stopped |
+| **Enforce** | A session can be **halted** on a revoked session, or on the risk levels you select |
 
 ## Turning It Off
 

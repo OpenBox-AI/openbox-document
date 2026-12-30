@@ -77,20 +77,24 @@ Counting attempts rather than winners is the point. Scoring only the calls a pro
 
 ## Residency
 
-Where the data was processed, measured against the regions a policy approved.
+Where the data was processed, measured against an approved-region list.
+
+:::note
+A policy cannot attach an approved-region list yet, so calls show as **Unchecked**. To act on the region, use a [routing policy](/developer-guide/openrouter/routing-policies#stop-after-an-unapproved-region).
+:::
 
 | Field | Meaning |
 |-------|---------|
 | **Declared calls** | Calls that ran under an approved-region list at all. |
 | **Approved / unapproved** | Calls inside, and outside, that list. |
 | **Unchecked** | Calls with no approved list, or none the gateway reported a region for. Never counted as approved. |
-| **Approved regions** | The regions the policy approved, with call counts. |
+| **Approved regions** | The approved-region list, with call counts. Empty today. |
 | **Own key** | Whether a customer-supplied provider key was required, and whether it was used. |
 
 Two things this panel states on the screen rather than in a footnote:
 
 - **This check is weaker than the provider check, on purpose.** Nothing in a request steers where a call lands, so a residency breach is evidence caught one call later — not prevention. A policy can refuse the next call and halt the session.
-- **`global` is compared literally.** A plain `openai/gpt-4o-mini` call reports `data_region: global` while being served by Azure. `global` means no regional endpoint was used, which is exactly what an operator who approved `["eu"]` needs to see fail. Approving `["global"]` is the honest way to say any zone is acceptable.
+- **`global` is compared literally.** A plain `openai/gpt-4o-mini` call reports `data_region: global` while being served by Azure. `global` means no regional endpoint was used, which is exactly what an operator who approved `["eu"]` needs to see fail. If any zone is acceptable, do not write a region rule.
 
 ## What It Cost
 

@@ -11,7 +11,7 @@ tags:
 
 # Getting Started with Citadel
 
-The OpenBox SDK for Citadel, 4142's LangGraph and CrewAI agent engine, wraps Citadel's tool boundary and model calls. Every action is authorized before it runs and recorded after. The SDK is open source: **[OpenBox-AI/openbox-citadel-sdk-python](https://github.com/OpenBox-AI/openbox-citadel-sdk-python)**.
+The OpenBox SDK for Citadel, 4142's LangGraph and CrewAI agent engine, governs Citadel's tool calls once you connect it to the tool loader. Model calls are governed only where you [wrap them](#govern-model-calls). The SDK is open source: **[OpenBox-AI/openbox-citadel-sdk-python](https://github.com/OpenBox-AI/openbox-citadel-sdk-python)**.
 
 ## Install
 
@@ -42,7 +42,24 @@ The SDK picks the Core API route from the credentials you set, so it works with 
 
 See [Agent Identity](/core-concepts/agent-identity).
 
-## One Integration Point
+## Connect the Tool Loader
+
+Citadel's `bind()` has no `mw` argument, so add it first. In `engine/tools/loader.py`:
+
+```diff title="engine/tools/loader.py"
+         include_disabled: bool = False,
++        mw: Any = None,
+     ) -> list[BoundTool]:
+@@
+             call = self._make_callable(decl)
++            if mw is not None:
++                call = mw.govern(decl, call)
+             bound.append(
+```
+
+Keep Citadel's own `guarded()` wrapper outermost, so a call that Citadel refuses never reaches OpenBox. If you call `bind()` through a helper such as `bind_tools()`, pass `mw` through it too. The SDK's [integration guide](https://github.com/OpenBox-AI/openbox-citadel-sdk-python/blob/main/docs/integration.md) has every edit, including how a halt must cancel a campaign run.
+
+## Wrap Each Turn
 
 Create the middleware once at startup. Wrap each turn with `before_turn` and `after_turn`, and bind your tools through it.
 
@@ -61,6 +78,10 @@ finally:
 ```
 
 `deny_exc` makes a refusal raise Citadel's own exception type, so no OpenBox type enters your engine code. Not creating the middleware is the off switch: nothing is governed.
+
+## Govern Model Calls
+
+The steps above govern tool calls only. To evaluate a model call, wrap it with `mw.govern_call(...)`, or `mw.govern_stream(...)` for a streamed response. A policy on model calls never fires for a call you do not wrap.
 
 ## What Happens to Each Verdict
 

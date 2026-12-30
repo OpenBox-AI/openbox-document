@@ -23,7 +23,7 @@ The tab shows one session at a time: a session selector, a summary card (goal al
 
 ### Goal Alignment
 
-The left side of the summary card shows how many of the session's goal checks were aligned. Each check covers one segment of work between user prompts.
+The left side of the summary card shows how many of the session's goal checks were aligned. Each check covers one tool call or one finished reply.
 
 | Status | Meaning |
 |--------|---------|

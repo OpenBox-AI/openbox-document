@@ -60,7 +60,8 @@ The Python and TypeScript base SDKs, LangGraph and Mastra read `OPENBOX_WORKLOAD
 
 - **Store the private key in your secrets manager.** It is shown once.
 - **Never commit it or share it between agents.** Each agent has its own identity.
-- **If it is lost or exposed**, use **Create new identity** under the agent's **Settings** (workload authentication) and redeploy with the new key.
+- **If it is exposed**, first use **Rotate Key** on the agent's API key, which stops the old API key at once. Then replace the identity in [Workload Authentication](/dashboard/agents/agent-settings#workload-authentication). A new identity is only a candidate: **the exposed key keeps working until you click Activate identity**.
+- **If it is lost**, replace the identity the same way and redeploy with the new key once it is active.
 
 ## Related
 

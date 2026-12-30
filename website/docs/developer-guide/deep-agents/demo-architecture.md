@@ -131,7 +131,7 @@ When the agent calls the `task` tool to dispatch a subagent, the middleware:
 
 1. **Detects the subagent** — extracts `subagent_type` from tool args via `resolve_subagent_from_tool_call()`
 2. **Classifies as `a2a`** — when a subagent name is resolved from the `task` call
-3. **Enriches activity input** — appends `__openbox` sentinel for Rego targeting:
+3. **Enriches activity input** — appends `__openbox` sentinel for policy targeting:
 
 ```json
 {
@@ -167,7 +167,7 @@ Tool types are resolved in priority order:
 | 2 | Subagent detection (automatic) | `"task"` + researcher → `"a2a"` |
 | 3 | None (default) | `"generate_cover"` → governed by default policies |
 
-Classified tools get `__openbox` metadata appended to their activity input, enabling category-level Rego policies.
+Classified tools get `__openbox` metadata appended to their activity input, enabling category-level policies.
 
 ## OpenTelemetry Instrumentation
 

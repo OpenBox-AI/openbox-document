@@ -51,9 +51,7 @@ Click **Analytics** to view detailed SLA analytics.
 Use the status dropdown to filter the queue:
 
 - **Pending** - Requests awaiting action
-- **Approved** - Recently approved requests
-- **Rejected** - Recently rejected requests
-- **Expired** - Requests that timed out
+- **Approved**, **Rejected**, **Expired** - Empty today, because the queue lists pending requests only. Use **Recent Decisions** below the queue instead
 
 ### Approval Cards
 
@@ -76,7 +74,7 @@ For each pending request:
 |--------|-------------|
 | **View Agent** | Open the agent's **Adapt → Approvals** tab |
 | **Details** | View full details of the approval request |
-| **Reject** | Reject the operation. Optionally ask the agent to retry with a patched input |
+| **Reject** | Reject the operation. Optionally send new input for the workflow ([Patch & Retry](/trust-lifecycle/authorize/patch-and-retry), Temporal only) |
 | **Approve** | Allow operation to proceed |
 
 The same decisions are available over the API; see [Decide an Approval (API)](/approvals/decide-api).
@@ -99,11 +97,11 @@ The same decisions are available over the API; see [Decide an Approval (API)](/a
 
 1. Review the operation details
 2. Click **Reject**
-3. Optionally tick the patch option and supply a replacement input as JSON (leave it `null` to patch with the original input)
+3. Optionally tick the patch option and enter new input **for the whole workflow** as JSON (leave it `null` to reuse the original input)
 4. Confirm
 
 **Result:**
-- Operation is rejected (with the patch option, the agent is asked to retry with your input instead)
+- Operation is rejected. With the patch option, the Temporal SDK restarts the workflow with your input; other SDKs leave the operation blocked
 - The decision itself does not change the Trust Score; any penalty comes from the triggering rule at evaluation time
 - Event logged in audit trail
 
@@ -113,7 +111,7 @@ Your decision applies to the request you were looking at. The dashboard sends th
 
 ### Decided Requests Stay Decided
 
-A request that has been decided never reappears as **Pending**, and a decided request is not expired afterwards. Decided requests are listed as **Approved** or **Rejected**, and the status filter and the stats cards count each request once, under its own status.
+A request that has been decided never reappears as **Pending**, and a decided request is not expired afterwards. **Recent Decisions** lists it as **Approved** or **Rejected**, and the stats cards count each request once, under its own status.
 
 A human approval also holds when the agent reports the second half of the same operation. For example, an agent file write is reported at start and again at completion. If a person approved the start and the same rule would ask again at completion, the approval stands: no second request, no second notification, and the write is not re-approved. A different rule asking at completion opens a new request you can decide. A rejected or expired request is never reopened.
 
@@ -130,9 +128,10 @@ If no action is taken:
 Filter the queue by:
 
 - **Search** - Free text over the agent name and request reason
-- **Status** - Pending, Approved, Rejected, Expired
+- **Status** - The queue lists pending requests only, so **Approved**, **Rejected**, and **Expired** show an empty list. To see past decisions, use **Recent Decisions** below the queue, or the agent's **Adapt → Approvals** tab
 - **Tier** - The agent's Trust Tier at request time
-- **Agent** - Specific agent
+
+To find the requests of one agent, use **Search** with the agent's name. The **Agent** filter does not list your agents yet.
 
 ## Next Steps
 

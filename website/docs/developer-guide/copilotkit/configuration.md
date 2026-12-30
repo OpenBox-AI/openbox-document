@@ -105,7 +105,7 @@ The first argument is `CopilotRuntimeOptions`, not a constructed `CopilotRuntime
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `enforceApprovals` | `false` | when `true`, block or halt verdicts stop the AG-UI stream after tool-call input is known |
+| `enforceApprovals` | `false` | when `true`, block or halt verdicts stop the AG-UI stream after **frontend** tool-call input is known; server-side tools still run |
 | `frontendToolNames` | unset | explicit allowlist for React/frontend tool names that should record `frontend: true` |
 | `isFrontendTool` | unset | callback alternative to `frontendToolNames`; wins when both are set |
 | `onEvent` | unset | observer callback for every OpenBox emission |
@@ -148,6 +148,10 @@ middlewareOptions: {
   enforceApprovals: false,
 }
 ```
+
+:::warning Server-side tools are not covered
+`enforceApprovals: true` stops **frontend** tool calls only. A server-side tool still runs. To enforce server-side tools, create the bundle with `createOpenBoxCopilotKit({ ..., enforcement: { mode: "enforce" } })` and wrap each tool with that bundle's `serverTool(...)`. Setting `enforcement` in `middlewareOptions` has no effect.
+:::
 
 When `enforceApprovals: true`, the SDK awaits the OpenBox verdict after complete tool-call args are available. Block or halt verdicts stop the stream with this redacted AG-UI error frame:
 

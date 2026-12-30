@@ -74,7 +74,7 @@ createOpenBoxGovernance({
 | `governanceTimeout` | `30` | Bound evaluate and approval calls, in seconds |
 | `hitl` | enabled | Configure approval polling and its timeout |
 | `spanConcurrency` | `4` | Bound concurrent span delivery; `1` for strictly serial |
-| `preflightRouting` | `true` | State routing on the call so a policy can refuse or narrow it |
+| `preflightRouting` | `true` | State routing on the call so a policy can refuse it |
 | `attestRouting` | `true` | Read the generation record back and seal it |
 | `openrouterApiKey` | from env | Authenticate the generation-record lookup |
 | `captureRequestObjectBody` | `false` | Capture request bodies — read the caveat below |
@@ -99,7 +99,7 @@ Collection never sits on a turn's critical path. The generation record is writte
 
 ## Pre-flight Routing
 
-`preflightRouting` controls whether the routing a call will use is stated on the call itself, before the request is built. Leave it on if you want a policy to be able to refuse or redirect a prompt while that still changes where it goes — with it off, routing is evidence only.
+`preflightRouting` controls whether the routing a call will use is stated on the call itself, before the request is built. Leave it on if you want a policy to be able to refuse a prompt before it is sent — with it off, routing is evidence only.
 
 ## captureRequestObjectBody
 

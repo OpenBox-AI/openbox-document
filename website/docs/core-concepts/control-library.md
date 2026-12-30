@@ -11,7 +11,7 @@ tags:
 
 # Control Library
 
-The Control Library is where your organization writes its **controls** once and attaches them to agents. A control is one [guardrail](/trust-lifecycle/authorize/guardrails), one [policy](/trust-lifecycle/authorize/policies) (Rego rule), or one [behavioral rule](/trust-lifecycle/authorize/behaviors). Agents do not own rules. An agent's rules are the controls attached to it.
+The Control Library is where your organization writes its **controls** once and attaches them to agents. A control is one [guardrail](/trust-lifecycle/authorize/guardrails), one [policy](/trust-lifecycle/authorize/policies), or one [behavioral rule](/trust-lifecycle/authorize/behaviors). Agents do not own rules. An agent's rules are the controls attached to it.
 
 ```mermaid
 flowchart LR

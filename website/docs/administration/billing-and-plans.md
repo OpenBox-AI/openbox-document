@@ -31,7 +31,7 @@ What each plan includes, as shown on **Compare plans**:
 | SSO (SAML / OIDC), sandboxed execution, uptime SLA, 24x7 premium support | No | No | Yes |
 
 :::note
-**AI guardrails are not available on Free.** Moving to Free switches off AI guardrails and goal alignment. The rule-based guardrails (Ban Words, Regex Match, Secrets Detection, Web Sanitization) are never plan-gated and stay available on every plan.
+**AI guardrails are not available on Free.** Moving to Free switches off AI guardrails and goal alignment, removes the **Developer** role from every member, and shortens how long session history is kept. The role removal and the clean-up run daily, so they can take up to a day. The rule-based guardrails (Ban Words, Regex Match, Secrets Detection, Web Sanitization) are never plan-gated and stay available on every plan.
 :::
 
 Subscriptions are billed monthly only; there is no annual price.
@@ -67,8 +67,8 @@ Only checks that OpenBox completes count toward the allowance. Applying the same
 
 | Situation | Result |
 |-----------|--------|
-| Monthly evaluations exhausted | The request is refused until the next period or an upgrade (HTTP 402, `quota_exceeded`) |
-| Monthly AI checks exhausted | With pay-as-you-go on, checks past the allowance are billed. Otherwise the evaluation is refused for any agent that uses AI protections until the next period (HTTP 402, `ai_check_quota_exceeded`) |
+| Monthly evaluations exhausted | With pay-as-you-go on, further evaluations are served and billed up to your spending cap. Otherwise, on Free and Growth, the request is refused until the next period or an upgrade (HTTP 402, `quota_exceeded`) |
+| Monthly AI checks exhausted | With pay-as-you-go on, checks past the allowance are billed. Otherwise, on Free and Growth, the evaluation is refused for any agent that uses AI protections until the next period (HTTP 402, `ai_check_quota_exceeded`) |
 | AI guardrails used on a plan without them | Refused (HTTP 403, `ai_checks_not_in_plan`) |
 | Goal alignment on a plan without it | Refused (HTTP 403, `feature_not_licensed`) |
 | Seat or agent ceiling reached | Refused until you change plan or free a seat (HTTP 402, `seat_limit_exceeded`) |
@@ -79,7 +79,7 @@ On **Growth**, billing admins can turn on **pay-as-you-go** and set a **monthly 
 
 | Setting | Behavior |
 |---------|----------|
-| **Pay-as-you-go off** | Usage beyond your allowances is refused and nothing extra is billed |
+| **Pay-as-you-go off** | On Growth, usage beyond your allowances is refused and nothing extra is billed |
 | **Pay-as-you-go on** | Usage beyond your allowances is billed at the plan's overage rates, up to your cap if you set one |
 | **Monthly spending cap** | A limit on your whole monthly bill, including the plan's base fee, so it cannot be set below the base fee. Remove it to bill with no limit |
 

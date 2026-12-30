@@ -42,7 +42,7 @@ The table lists the newest blocked and held findings, up to 100 of each. If more
 
 ### Allow on this device
 
-**Allow on this device** does not change anything from the dashboard. It opens a dialog with an instruction to copy: on that device, run `openbox safety findings`, find the finding, then reply `allow S-n once` or `allow S-n always <reason>`. Allows are applied on the developer's device only.
+**Allow on this device** does not change anything from the dashboard. It opens a dialog with an instruction to copy. The command that the dialog names, `openbox safety findings`, is not in current Catalyst releases. Instead, the developer answers the numbered question in the coding chat on that device, for example `Action 1: Allow once`. Allows are applied on the developer's device only. See [Decisions](/catalyst/decisions).
 
 ### Report
 

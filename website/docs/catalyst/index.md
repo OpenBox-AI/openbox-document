@@ -31,12 +31,12 @@ The app's windows, menus and installer currently say **OpenBox**. They refer to 
 
 ## Two ways to run
 
-| Mode | Shown in setup as | Who it is for | Where records go |
+| Mode | How you choose it | Who it is for | Where records go |
 |---|---|---|---|
-| **Personal** | **Just Me** | One developer, no OpenBox account | Records stay on your machine. No sign-in, no agent registration. |
-| **Organization** | **My Organization** | Teams with an OpenBox platform (hosted or self-hosted) | Each coding tool on the machine is registered as an agent of your organization. Events, organization policy and approvals go to the platform. You sign in once as yourself. |
+| **Personal** | The default after setup | One developer, no OpenBox account | Records stay on your machine. No sign-in, no agent registration. |
+| **Organization** | Connect your organization in **Settings** | Teams with an OpenBox platform (hosted or self-hosted) | Each coding tool on the machine is registered as an agent of your organization. Events, organization policy and approvals go to the platform. You sign in once as yourself. |
 
-In both modes, model-assisted features (goal checks, rule checks, FinOps task naming) use **your own coding agent's model**, through the agent you have already signed in to. Catalyst also downloads a public model-price list so it can estimate costs. You can turn that off.
+In both modes, a model that runs **on your device** scores actions against your goal and rules; setup can download it. Reading goals and rules from your messages, preparing rules, and naming FinOps tasks use **the model you choose from your own coding agent**, through the agent you have already signed in to. Catalyst also downloads a public model-price list so it can estimate costs. You can turn that off.
 
 An organization can lock machines to Organization mode, so developers can't switch a tool to Personal.
 

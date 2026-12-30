@@ -28,7 +28,7 @@ It walks backward from the failure point through the event log to identify:
 
 Once the root cause is identified, the Cognitive Debugger proposes an intervention: a targeted change to input, configuration, or a specific rule that addresses the identified cause, rather than a generic retry.
 
-Where the proposed intervention is a correction to the operation's own input, it can be expressed as a patch and retried the same way a [Patch & Retry](/trust-lifecycle/authorize/patch-and-retry) BLOCK-with-patch is retried. The difference is where the fix comes from: Patch & Retry attaches a fix at evaluation time, from the layer that blocked the operation. The Cognitive Debugger's intervention is proposed after the fact, from forensic analysis of a session that didn't recover on its own.
+Where the proposed intervention is new input for the workflow, it can be expressed as a patch, in the same way as [Patch & Retry](/trust-lifecycle/authorize/patch-and-retry). The difference is where the fix comes from: Patch & Retry uses a fix that a reviewer enters while deciding an approval. The Cognitive Debugger's intervention is proposed after the fact, from forensic analysis of a session that didn't recover on its own.
 
 ## Related
 

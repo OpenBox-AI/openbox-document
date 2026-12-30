@@ -92,7 +92,7 @@ OPENBOX_WORKLOAD_PRIVATE_KEY="..."
 ```
 
 :::warning
-The API key and private key are shown **once** and cannot be recovered. Copy the block into your secrets manager before closing the dialog. If you lose them, rotate the API key from [Agent Settings → Identity & Credentials](/dashboard/agents/agent-settings#identity--credentials) and create a new identity from the agent's settings.
+The API key and private key are shown **once** and cannot be recovered. Copy the block into your secrets manager before closing the dialog. If you lose them, rotate the API key from [Agent Settings → Identity & Credentials](/dashboard/agents/agent-settings#identity--credentials) and replace the identity under [Workload Authentication](/dashboard/agents/agent-settings#workload-authentication). The old identity keeps working until you activate the new one.
 :::
 
 ### Initial Risk Assessment

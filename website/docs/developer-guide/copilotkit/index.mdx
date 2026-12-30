@@ -108,6 +108,10 @@ The SDK is telemetry-first. With default options, it records CopilotKit runtime 
 
 Set `middlewareOptions.enforceApprovals: true` to stop the AG-UI stream when OpenBox returns a block or halt verdict after full tool-call input is known. The client receives a redacted `governance_blocked` error frame with only a correlation id.
 
+:::warning Server-side tools are not covered
+`enforceApprovals: true` stops **frontend** tool calls only. A server-side tool still runs. To enforce server-side tools, create the bundle with `createOpenBoxCopilotKit({ ..., enforcement: { mode: "enforce" } })` and wrap each tool with that bundle's `serverTool(...)`. Setting `enforcement` in `middlewareOptions` has no effect.
+:::
+
 Output-side enforcement after the response has streamed is not part of this SDK version. Assistant output is recorded for governance visibility, and final output policy should be designed with that timing in mind.
 
 ## Supported Runtime Conditions

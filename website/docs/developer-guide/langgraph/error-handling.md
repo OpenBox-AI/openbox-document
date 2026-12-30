@@ -31,7 +31,7 @@ from openbox_langgraph import (
 
 | Exception | Cause | Description |
 |-----------|-------|-------------|
-| `GovernanceBlockedError` | BLOCK verdict | Operation blocked by an OPA/Rego policy |
+| `GovernanceBlockedError` | BLOCK verdict | Operation blocked by a policy |
 | `GovernanceHaltError` | HALT verdict, or an approval rejected/expired in the input pre-screen or at output time | Entire agent session terminated. For approvals, the original approval error is in `__cause__`. |
 | `GuardrailsValidationError` | Guardrails match | PII, toxic content, or restricted data detected |
 | `ApprovalRejectedError` | HITL rejected | A human rejected the request. Raised directly for a tool call that needs approval; wrapped in `GovernanceHaltError` elsewhere (see below). |
@@ -62,7 +62,7 @@ governed = create_openbox_graph_handler(
 )
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except GovernanceBlockedError as e:
     logger.warning(f"Operation blocked by policy: {str(e)}")
     # Return a safe fallback response
@@ -77,7 +77,7 @@ Raised when OpenBox issues a HALT verdict — the entire session is terminated, 
 from openbox_langgraph import GovernanceHaltError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except GovernanceHaltError as e:
     logger.error(f"Agent session halted: {str(e)}")
     await notify_ops_team(str(e))
@@ -93,7 +93,7 @@ Raised when a guardrail detects a policy violation — PII in a tool output, tox
 from openbox_langgraph import GuardrailsValidationError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except GuardrailsValidationError as e:
     logger.warning(f"Guardrail triggered: {str(e)}")
     # Optionally inspect which guardrail fired
@@ -108,7 +108,7 @@ Raised when a human reviewer rejects the HITL approval request. The operation do
 from openbox_langgraph import ApprovalRejectedError, GovernanceHaltError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except ApprovalRejectedError as e:
     logger.info(f"Human rejected approval: {str(e)}")
     return {"response": f"Your request was reviewed and declined: {str(e)}"}
@@ -127,7 +127,7 @@ Raised when no human decision is made before the server-side approval deadline. 
 from openbox_langgraph import ApprovalExpiredError, GovernanceHaltError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except ApprovalExpiredError as e:
     logger.warning(f"Approval timed out: {str(e)}")
     # Retry or escalate
@@ -146,7 +146,7 @@ For a single catch-all handler, use the `OpenBoxError` base class:
 from openbox_langgraph import OpenBoxError
 
 try:
-    result = await governed.ainvoke({"messages": [("user", input)]})
+    result = await governed.ainvoke({"messages": [{"role": "user", "content": input}]})
 except OpenBoxError as e:
     logger.warning(f"Governance decision: {type(e).__name__}: {str(e)}")
     return {"response": "This action was not permitted."}

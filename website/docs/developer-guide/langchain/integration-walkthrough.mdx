@@ -16,6 +16,10 @@ import TabItem from '@theme/TabItem';
 
 # LangChain Integration Walkthrough
 
+:::warning New agents cannot use this integration yet
+Agents you create now get a workload identity, which this SDK does not support, so OpenBox answers **401**. Follow this guide only with an **existing agent that already has a DID and private key**. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 This guide shows how to add OpenBox governance to an existing LangChain agent
 without rewriting the agent. The integration point is LangChain middleware:
 create an `OpenBoxLangChainMiddleware` instance and pass it to
@@ -29,8 +33,8 @@ If you only need the shortest setup path, start with
 ## Prerequisites
 
 - Python 3.11+
-- LangChain 0.3+ with an agent builder that accepts middleware
-- `openbox-langchain-sdk-python` 0.2.0+
+- LangChain 1.0+ (`create_agent` with middleware)
+- `openbox-langchain-sdk-python` 1.0.0+
 - an OpenBox agent registration with an API key
 - the OpenBox agent DID and private key (agents created before workload identity)
 

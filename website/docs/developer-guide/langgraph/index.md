@@ -174,7 +174,7 @@ governed = create_openbox_graph_handler(
 )
 
 async for chunk in governed.astream_governed(
-    {"messages": [("user", "Hello")]},
+    {"messages": [{"role": "user", "content": "Hello"}]},
     stream_mode="values",
 ):
     print(chunk)

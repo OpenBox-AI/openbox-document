@@ -40,21 +40,19 @@ Per-resource Reader, Operator, and Owner grants are described in [Resource Catal
 
 ## Granting access
 
-From a person's or an agent's detail page, **Grant access** opens a three-step wizard.
-
-| Step | What you choose |
-|------|-----------------|
-| **What** | For a person: an access role. For an agent: a resource permission (filter the list by name) |
-| **How long** | No expiry, or an **until** date, which must be in the future. This step also holds the **reason**, required for a direct grant to an agent and kept as an audit note |
-| **Review** | Confirm the grant |
+| To give access to | Open | Click |
+|-------------------|------|-------|
+| **A person** | The person's page under **Directory → People** | **Assign role**, then choose an access role |
+| **An agent** | The agent's page under **Directory** | **Attach role**, then choose an agent role |
+| **A group** | The group's **Roles** tab | **Assign role** |
 
 Every grant and revocation is recorded in the **Audit log**.
 
-An API key is the exception: its permissions are set on the key itself (below), not through the wizard.
+An API key is the exception: its permissions are set on the key itself (below), not through a role.
 
 ## Agent roles and Resource Access
 
-**Agent roles** and **Resource Access** control what an agent may reach at runtime. **Resource Access** entries are reusable allow and deny rules for [AI Inventory](/dashboard/inventory) resources; you attach them to an agent role, and an agent holding that role gets that access. How the runtime check works is described in [Agent IAM Gate](/trust-lifecycle/authorize/agent-iam-gate), and the Reader, Operator, and Owner grants on a catalog resource are in [Resource Catalog](/dashboard/resource-catalog).
+**Agent roles** and **Resource Access** control what an agent may reach at runtime. **Resource Access** entries are reusable allow and deny rules for [AI Inventory](/dashboard/inventory) resources; you attach them to an agent role, and an agent holding that role gets that access. You find them under **Identity & Access → Resource Access** and on the role's **Resource Access** tab. How the runtime check works is described in [Agent IAM Gate](/trust-lifecycle/authorize/agent-iam-gate).
 
 ## API-key permissions
 
@@ -70,10 +68,14 @@ A platform API key (prefix `obx_key_`) authenticates calls to OpenBox's manageme
 
 Limits on what a key can hold:
 
-- **You can only grant permissions you hold yourself.** A key can never exceed its creator.
+- **You can only grant permissions you hold yourself.** This is checked when the key is saved, and not again later.
 - **API-key management and SSO cannot be granted to a key**: `create:api_key`, `read:api_key`, `update:api_key`, `delete:api_key`, and `manage:sso` are excluded, which prevents a key from minting more access for itself.
 - **IAM administration through a key** (`manage:iam_via_api_key`) can only be granted by an organization Admin.
 - If a key already holds a permission only an Admin can change, a non-Admin cannot edit that key's permissions.
+
+:::warning A key outlives its creator's access
+A key keeps its permissions when the person who created it loses a role, is disabled, or is removed. When someone's access changes, review the keys they created and deactivate or delete the ones that should stop.
+:::
 
 The full key is shown **once**, when it is created. Copy it then; only a hash is stored.
 

@@ -111,7 +111,7 @@ Signing providers:
 
 ## Behavioral Rules
 
-Stateful authorization rules that detect multi-step patterns across an agent's session. Unlike [Policies](#policy-oparego), behavioral rules track prior actions to identify sequences, frequencies, or combinations.
+Stateful authorization rules that detect multi-step patterns across an agent's session. Unlike [Policies](#policy), behavioral rules track prior actions to identify sequences, frequencies, or combinations.
 
 **Pattern examples:**
 - **Sequence:** PII access → External API call (without approval)
@@ -168,11 +168,11 @@ The outcome produced when OpenBox evaluates an agent operation. There are five p
 
 | Decision | Effect | Impact |
 |----------|--------|--------|
-| **HALT** | Terminates the entire agent session | Significant negative |
-| **BLOCK** | Action rejected, agent continues | Negative |
+| **HALT** | Terminates the entire agent session | Set by the rule's Trust Impact Level (none by default) |
+| **BLOCK** | Action rejected, agent continues | Set by the rule's Trust Impact Level (none by default) |
 | **REQUIRE_APPROVAL** | Operation paused for [HITL](#hitl-human-in-the-loop) review | Neutral (pending) |
 | **CONSTRAIN** | Operation proceeds under recorded constraints | Neutral (constrained) |
-| **ALLOW** | Operation proceeds normally | Positive |
+| **ALLOW** | Operation proceeds normally | None |
 
 **Precedence:** HALT > BLOCK > REQUIRE_APPROVAL > CONSTRAIN > ALLOW
 
@@ -217,7 +217,7 @@ A workflow pattern where an agent operation is paused pending human approval bef
 | Action | Result | Trust Score Effect |
 |--------|--------|-------------------|
 | **Approve** | Operation proceeds | No change |
-| **Reject** | Operation blocked (reason required) | -2 pts |
+| **Reject** | Operation blocked (reason required) | No change |
 | **Timeout** | Operation blocked when the approval wait passes (the deciding rule's timeout; when a policy decides, the agent's approval wait time) | — |
 
 **Learn more:** [Approvals](/approvals)
@@ -248,9 +248,9 @@ An organization's subscription level: **Free**, **Growth**, or **Enterprise**. T
 
 ---
 
-## Policy (OPA/Rego)
+## Policy
 
-Stateless permission checks written in [OPA](https://www.openpolicyagent.org/) (Open Policy Agent) Rego language. Policies evaluate an input document at runtime and return a governance decision (`ALLOW`, `CONSTRAIN`, `REQUIRE_APPROVAL`, `BLOCK`, or `HALT`) with an optional reason. A `CONSTRAIN` result also requires `constraints: ["run_in_sandbox"]`.
+Stateless permission checks built from conditions and a decision, and run on [OPA](https://www.openpolicyagent.org/) (Open Policy Agent). Policies evaluate an input document at runtime and return a governance decision (`ALLOW`, `CONSTRAIN`, `REQUIRE_APPROVAL`, `BLOCK`, or `HALT`) with an optional reason. A `CONSTRAIN` result also requires `constraints: ["run_in_sandbox"]`.
 
 Unlike [Behavioral Rules](#behavioral-rules), policies are stateless: they evaluate each operation independently without tracking prior actions.
 

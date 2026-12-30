@@ -14,6 +14,10 @@ import TabItem from '@theme/TabItem';
 
 # Deep Agents Integration Guide (Python)
 
+:::warning New agents cannot use this integration yet
+Agents you create now get a workload identity, which this SDK does not support, so OpenBox answers **401**. Follow this guide only with an **existing agent that already has a DID and private key**. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 This is the end-to-end guide for integrating OpenBox with a DeepAgents application. You'll set up the demo repo, register your agent, run it with governance enabled, then walk through the integration architecture, subagent governance, and human-in-the-loop approvals.
 
 :::tip Skip ahead
@@ -203,16 +207,15 @@ The demo ships with a `researcher` subagent that uses `web_search` to gather inf
 
 - The `task` tool call is classified as `a2a` (agent-to-agent)
 - The subagent name (e.g., `researcher`) is included in the `__openbox` metadata
-- Rego policies can target specific subagents:
+- Policies can target specific subagents:
 
-```rego
-result := {"decision": "REQUIRE_APPROVAL"} if {
-    input.event_type == "ToolStarted"
-    input.activity_type == "task"
-    some item in input.activity_input
-    item["__openbox"].subagent_name == "researcher"
-}
-```
+| Setting | Value |
+|---|---|
+| **Match** | Match all |
+| **Condition 1** | `event_type` **is** `ActivityStarted` |
+| **Condition 2** | `activity_type` **is** `task` |
+| **Condition 3** | `activity_input[_].__openbox.subagent_name` (custom field, string) **is** `researcher` |
+| **Decision** | `REQUIRE_APPROVAL` |
 
 ### Tool Type Classification
 

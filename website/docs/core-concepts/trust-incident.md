@@ -11,7 +11,7 @@ tags:
 
 # Trust Incident
 
-A trust incident is a governance event significant enough to affect an agent's standing, not just its Trust Score. It's the unit [Adapt](/trust-lifecycle/adapt) uses to build violation patterns and recovery plans, and the unit the [Identity Bridge](/administration/identity-bridge) emits externally when it's connected.
+A trust incident is a governance event significant enough to affect an agent's standing, not just its Trust Score. It's the unit [Adapt](/trust-lifecycle/adapt) uses to build violation patterns and recovery plans, and trust-tier changes are what the [Identity Bridge](/administration/identity-bridge) can send to your identity provider.
 
 ## What Qualifies
 
@@ -30,7 +30,7 @@ Ordinary ALLOW, CONSTRAIN, or single BLOCK decisions are not trust incidents on 
 |---------|------|
 | **[Monitor](/trust-lifecycle/monitor)** | Recent Issues and drift events surface the underlying session; the session becomes a trust incident once it meets one of the criteria above |
 | **[Adapt → Insights](/trust-lifecycle/adapt#insights)** | Violation Patterns and Trust Tier History are built from trust incidents |
-| **[Identity Bridge](/administration/identity-bridge)** | When connected, every trust incident is emitted as a CAEP signal to your identity provider; this is the only thing the Identity Bridge acts on |
+| **[Identity Bridge](/administration/identity-bridge)** | When connected, only trust-tier changes are sent to your identity provider, as CAEP signals |
 
 ## Related
 

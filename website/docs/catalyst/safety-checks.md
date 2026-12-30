@@ -18,6 +18,7 @@ Built-in checks look at the prompts, tool calls and tool results that your codin
 | **Threats** | Threat in prompt · Threat in tool call · Threat in tool result |
 | **Organization** | Organization block list |
 | **OpenBox Protection** | OpenBox self-protection |
+| **Optional, off in every preset** | Cloud deletion · Database destruction · Infrastructure stack destruction · Kubernetes deletion and secrets |
 
 ## Strictness
 
@@ -28,7 +29,7 @@ Set it in **Settings → Safety Checks**:
 - **Lockdown**
 - **Custom**, shown when you've changed individual checks.
 
-Each check can be **Off**, **Warn** or **Block**. *Recommended* warns on every check and blocks none. *Relaxed* turns three checks off (Secret in tool result, Personal data, Secret in model request). *Lockdown* blocks in Organization mode; in Personal mode it warns, like Recommended. Personal mode offers Off and Warn only. To stop a specific action in Personal mode, add a [rule](./rules.md) set to **Block** or **Ask Me**. Only rules checked as **Exact** can block.
+Each check can be **Off**, **Warn** or **Block**. *Recommended* warns on every check except the four optional ones, and blocks none. *Relaxed* turns three checks off (Secret in tool result, Personal data, Secret in model request). *Lockdown* blocks in Organization mode; in Personal mode it warns, like Recommended. No preset turns on the four optional checks, not even *Lockdown*: turn each one on yourself. Personal mode offers Off and Warn only. To stop a specific action in Personal mode, add a [rule](./rules.md) set to **Block** or **Ask Me**. Only rules checked as **Exact** can block.
 
 **Changes that lower protection** need your confirmation (Touch ID or password on macOS). An agent can't make them for you.
 

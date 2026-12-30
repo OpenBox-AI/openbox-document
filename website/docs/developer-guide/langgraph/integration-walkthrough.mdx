@@ -92,7 +92,7 @@ The handler exposes graph-compatible methods such as `ainvoke()`, `invoke()`, `a
 
 ```python
 result = await governed.ainvoke(
-    {"messages": [("user", "Summarize the latest support incident")]},
+    {"messages": [{"role": "user", "content": "Summarize the latest support incident"}]},
     config={"configurable": {"thread_id": "support-session-001"}},
 )
 ```

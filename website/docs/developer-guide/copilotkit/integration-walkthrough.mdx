@@ -13,6 +13,10 @@ tags:
 
 # Integration Walkthrough
 
+:::warning New agents cannot use this integration yet
+Agents you create now get a workload identity, which this SDK does not support, so OpenBox answers **401**. Follow this guide only with an **existing agent that already has a DID and private key**. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 This walkthrough shows the standard OpenBox CopilotKit SDK path: keep your CopilotKit Runtime v2 route, pass its runtime options into `withOpenBoxRuntime()`, and configure OpenBox middleware options for frontend tools, enforcement, and optional multi-agent handoff.
 
 :::tip Short path
@@ -175,7 +179,7 @@ middlewareOptions: {
 }
 ```
 
-In enforcement mode, block or halt verdicts stop the stream after full tool-call input is known. The browser receives:
+In enforcement mode, block or halt verdicts stop the stream after full **frontend** tool-call input is known. Server-side tools still run; see [Configuration](/developer-guide/copilotkit/configuration). The browser receives:
 
 ```json
 {

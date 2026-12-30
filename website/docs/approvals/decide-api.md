@@ -28,7 +28,7 @@ The route belongs to the platform API, the same host the dashboard calls, not th
 
 Authenticate with a dashboard session or a platform API key (`X-API-Key: obx_key_…`). The caller needs the `manage:agent_session` permission. Of the built-in roles only Admin and Developer hold it; Viewer, SOC, and Policy Author cannot decide. See [Identity & Access](/administration/identity-and-access#api-key-permissions) for adding it to a key.
 
-A request without an API key must send the `x-openbox-client` header.
+A request without an API key must send the `x-openbox-client` header and a valid CSRF token in the `x-csrf-token` header. For your own tooling, use an API key: it needs neither.
 
 ## Request body
 
@@ -42,7 +42,7 @@ Only `patch` takes a body:
 |-------|------|
 | `patch.new_input` | Required for `action=patch`. The only key allowed in `patch`. A string, number, array, object, or `null` (booleans are rejected). `null` reuses the original input |
 
-`approve` and `reject` need no body. Any action can carry an optional binding to the request you reviewed:
+`approve` and `reject` need no `patch`. Every action should carry a binding to the request you reviewed:
 
 ```json
 { "expected_approval_expired_at": "2026-12-22T10:15:30.123Z" }
@@ -50,9 +50,9 @@ Only `patch` takes a body:
 
 | Field | Rule |
 |-------|------|
-| `expected_approval_expired_at` | Optional. The `approval_expired_at` of the approval as returned by the approvals list. An ISO date-time from 1970 to 9999 with a timezone (`Z` or `±hh:mm`); other values are a 422. When set, the decision applies only while the request still has that expiry (compared to the millisecond). Omit it to decide without this check |
+| `expected_approval_expired_at` | **Required once a request has been reopened**; optional before that. The `approval_expired_at` of the approval as returned by the approvals list. An ISO date-time from 1970 to 9999 with a timezone (`Z` or `±hh:mm`); other values are a 422. When set, the decision applies only while the request still has that expiry (compared to the millisecond). If you omit it for an operation that has held more than one approval request, the decision is refused with a 409 |
 
-The dashboard always sends it. Send it from your own tooling so a decision made on a stale view cannot decide a reopened request.
+The dashboard always sends it. Always send it from your own tooling too, so a decision made on a stale view cannot decide a reopened request.
 
 ## Outcome
 
@@ -60,7 +60,7 @@ The dashboard always sends it. Send it from your own tooling so a decision made 
 |----------|-------------------------------|---------|
 | `approve` | `ALLOW` | The operation proceeds |
 | `reject` | `HALT` | The operation does not proceed |
-| `patch` | `BLOCK` | The operation is blocked and the agent is asked to retry with `new_input` |
+| `patch` | `BLOCK` | The operation is blocked. The Temporal SDK restarts the workflow with `new_input`; other SDKs leave the operation blocked |
 
 ## Errors
 
@@ -70,7 +70,7 @@ The dashboard always sends it. Send it from your own tooling so a decision made 
 | 400 | `action=patch` without a `patch` body |
 | 401 / 403 | Not authenticated, or missing `manage:agent_session` |
 | 404 | The agent does not exist or is outside your organization or team |
-| 409 | `APPROVAL_REQUEST_CHANGED`: `expected_approval_expired_at` no longer matches the request. Nothing is written. Reload the approval and decide again |
+| 409 | `APPROVAL_REQUEST_CHANGED`: `expected_approval_expired_at` no longer matches the request, or was left out for a request that has been reopened. Nothing is written. Reload the approval and decide again |
 | 422 | Invalid `action` or an invalid `patch` shape |
 
 The decision itself does not change the Trust Score; any penalty comes from the rule that triggered the approval, at evaluation time.

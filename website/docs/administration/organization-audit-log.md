@@ -37,11 +37,16 @@ Use the **All Event Types** dropdown to filter by category:
 
 | Category | What It Covers |
 |----------|---------------|
-| **Agent Operations** | Agent created, updated, deleted, blocked, trust tier changed |
+| **Agent Operations** | Agent created, updated, retired, or its runtime status changed |
 | **Policy Changes** | OPA policy created, updated, deleted, enabled, or disabled |
-| **User Actions** | Member invited, role changed, approval decisions, settings changes |
-| **Security Events** | Login attempts, API key usage, suspicious activity |
-| **System Events** | Automated trust score changes, scheduled jobs, system-level operations |
+| **User Actions** | User added, or members removed |
+| **Security Events** | API keys, agent identity, Identity Bridge, and identity provider changes, and audit exports |
+| **System Events** | Organization settings, webhook, SSO, and AI Inventory changes |
+| **Compliance Events** | Compliance activity and data-retention deletions |
+
+:::note Not in this log
+Approval decisions, sign-ins, and Control Library changes are not recorded here. See [Approvals](/approvals) for decisions and **Identity & Access → Audit log** for access changes.
+:::
 
 ---
 
@@ -62,7 +67,8 @@ Click the time range dropdown to select a window:
 - **Last 24 Hours** (default)
 - **Last 7 Days**
 - **Last 30 Days**
-- **Custom Range**
+
+**Custom Range** is listed but has no date fields yet. To get a custom range, use [Export](#export).
 
 ---
 
@@ -105,7 +111,7 @@ Click the **Export Log** button in the top-right corner to export audit log data
 1. Click **Export Log**
 2. Enter an export name (required)
 3. Select a time range (presets: Last 24 Hours, Last 7 Days, Last 30 Days, This Month, or a custom range with start and end dates)
-4. Select at least one event type to include
+4. Select at least one event type to include. The export offers the six categories above, so events of other types are left out
 5. Click **Queue Export**
 
 Exports are processed in the background. The export history lists each export with its status (**Pending**, **Processing**, **Completed**, or **Failed**). A completed export can be downloaded as **CSV** or deleted.

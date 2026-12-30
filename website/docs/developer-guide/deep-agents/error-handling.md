@@ -154,4 +154,4 @@ You can also inspect the full event trace in the OpenBox Dashboard under **Agent
 
 1. **[Event Model](/developer-guide/deep-agents/event-model)** — Understand the semantic event types that trigger governance decisions
 2. **[Approvals and Guardrails](/developer-guide/deep-agents/approvals-and-guardrails)** — Review runtime enforcement behavior
-3. **[Policies](/trust-lifecycle/authorize/policies)** — Write Rego policies that produce these decisions
+3. **[Policies](/trust-lifecycle/authorize/policies)** — Create policies that produce these decisions

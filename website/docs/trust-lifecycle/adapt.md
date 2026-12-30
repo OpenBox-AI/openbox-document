@@ -42,7 +42,7 @@ Click a card to inspect its input and output.
 
 Actions:
 - **Approve** - Allow operation to proceed
-- **Reject** - Deny operation. You can also ask the agent to patch the activity
+- **Reject** - Deny operation. You can also send new input for the workflow ([Patch & Retry](/trust-lifecycle/authorize/patch-and-retry), Temporal only)
 
 If there are no approvals waiting, the page shows an empty state ("No pending approvals found").
 

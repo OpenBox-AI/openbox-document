@@ -58,7 +58,7 @@ graph.add_conditional_edges("agent", should_continue, {"tools": "tools", END: EN
 graph.add_edge("tools", "agent")
 
 app = graph.compile()
-result = await app.ainvoke({"messages": [("user", "Hello")]})
+result = await app.ainvoke({"messages": [{"role": "user", "content": "Hello"}]})
 ```
 
 </TabItem>
@@ -86,7 +86,7 @@ governed = create_openbox_graph_handler(
     agent_name="MyAgent",
 )
 
-result = await governed.ainvoke({"messages": [("user", "Hello")]})
+result = await governed.ainvoke({"messages": [{"role": "user", "content": "Hello"}]})
 ```
 
 </TabItem>

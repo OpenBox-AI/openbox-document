@@ -44,15 +44,19 @@ Each safety check is **Off**, **Warn**, or **Block**.
 
 | Preset | Behavior |
 |---|---|
-| **Recommended** (fresh install) | Warns on every check, blocks nothing |
-| **Relaxed** | Turns three noisy checks off |
-| **Lockdown** | Blocks every check |
+| **Recommended** (fresh install) | Warns on every check except the four optional ones below, blocks nothing |
+| **Relaxed** | Like Recommended, with three noisy checks off |
+| **Lockdown** | Blocks every check except the four optional ones below |
+
+:::warning Four checks are off in every preset
+**Cloud deletion**, **Database destruction**, **Infrastructure stack destruction**, and **Kubernetes deletion and secrets** stay **Off** in every preset, including Lockdown. Turn each one on yourself in **Settings → Safety checks**.
+:::
 
 Personal mode offers Off and Warn only. An organization lock sets a check for you, and its row shows who set it. This replaces the old observe-then-enforce switch: you start at Warn and tighten from there.
 
 ## Rules and Probation
 
-A new rule that would block or require approval normally starts in **probation**. It records what it would have held. Review the evidence, then **Arm Rule** to enforce it. You can replay a draft against recorded history first with `openbox rules test`.
+A blocking rule created with the CLI starts in **probation**. In the app, a new Block rule takes effect at once while **Enforce now** is on; turn it off to start in probation. In probation, a rule only watches. It records what it would have held. Review the evidence, then **Arm Rule** to enforce it. You can replay a draft against recorded history first with `openbox rules test`.
 
 ## Claude Code and Codex Differences
 
@@ -73,9 +77,9 @@ Codex hosted tools and `write_stdin` can lack a pre-tool hook. A missing hook, m
 
 | Situation | Who can answer |
 |---|---|
-| Eligible rule, goal, personal-data, or threat denial with **Autonomous judging** on | The acting agent reviews the exact action and may revise, stop, or authorize one exact retry |
-| Autonomous judging off | You answer in the coding chat with the numbered question, for example `Action 1: Allow once` or `Action 1: No` |
-| Explicit exact rule blocks | The agent cannot release them. With Autonomous judging off, you release one only after a separate system confirmation outside chat |
+| Eligible rule, goal, personal-data, or threat denial with **Let my agent decide** on (off by default) | The acting agent reviews the exact action and may revise, stop, or authorize one exact retry |
+| **Let my agent decide** off | You answer in the coding chat with the numbered question, for example `Action 1: Allow once` or `Action 1: No` |
+| Explicit exact rule blocks | The agent cannot release them. With **Let my agent decide** off, you release one only after a separate system confirmation outside chat |
 | Protected-file, self-protection, and organization threat-policy denials | Not releasable by the agent. Stop or change the action |
 | Organization approval | An authorized approver on the platform. You cannot approve your own request from the requesting machine |
 

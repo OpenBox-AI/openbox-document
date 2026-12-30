@@ -21,7 +21,7 @@ Teams are now groups, under **Identity & Access → Directory → Groups** rathe
 
 ## People, Roles, and API Keys
 
-Members, roles, access grants, and API keys are managed under **Identity & Access → Directory** and **Access**. See [Identity & Access](/administration/identity-and-access). Declared business resources and agent role grants are in the [Resource Catalog](/dashboard/resource-catalog).
+Members, roles, access grants, and API keys are managed under **Identity & Access**. To add a user, open **Identity & Access → Directory → People** and click **Add user**. See [Identity & Access](/administration/identity-and-access). Declared business resources and agent role grants are in the [Resource Catalog](/dashboard/resource-catalog).
 
 ## Platform Operations
 

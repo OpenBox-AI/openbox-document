@@ -111,7 +111,20 @@ Example: Risk Profile Score = 98, Behavioral = 100, Alignment = 100
 
 ### Over Time
 
-The score changes as sessions finish. A violation adds a penalty to the Behavioral component (goal-drift penalties go to Alignment); later clean sessions push that penalty out of the rolling window (see Recovery below), and the score rises again.
+The score changes as sessions finish. A penalty lowers the Behavioral component (goal-drift penalties go to Alignment); later clean sessions push that penalty out of the rolling window (see Recovery below), and the score rises again.
+
+### When a Violation Lowers the Score
+
+By default, a rule violation does **not** change the score. Each guardrail, policy, and behavioral rule has a **Trust Impact Level**. A rule you create starts at **None**; a guardrail created from the PII Protection template starts at **Medium**. With a level set, the penalty applies only after the rule has been violated more times than its threshold:
+
+| Trust impact | Default threshold | Penalty |
+|--------------|:-----------------:|:-------:|
+| **None** (default) | - | None |
+| **Low** | 10 | -5 |
+| **Medium** | 5 | -15 |
+| **High** | 3 | -25 |
+
+Set a level on every rule whose violations should count against the agent.
 
 ### Recovery
 
@@ -124,7 +137,7 @@ Each penalty is tied to the session that caused it. OpenBox looks at a rolling w
 | Window size | Last **50** terminal sessions by default |
 | Configurable range | **1 – 500** per agent |
 
-A new violation inside the window adds a fresh penalty, so recovery is only as fast as the agent stays clean. The recovery status for an agent reports `next_clearance_in` and `fully_clean_in` **in sessions**: how many more sessions until the next penalty clears, and until all penalties have cleared.
+A new penalty can be added inside the window, so recovery is only as fast as the agent stays clean. The recovery status for an agent reports `next_clearance_in` and `fully_clean_in` **in sessions**: how many more sessions until the next penalty clears, and until all penalties have cleared.
 
 Other inputs still matter for the components themselves: an approval decision itself does not change the score (any penalty comes from the rule that triggered it), and consistent goal alignment keeps the Alignment component high.
 

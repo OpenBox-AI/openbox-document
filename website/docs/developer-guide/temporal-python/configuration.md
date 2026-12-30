@@ -10,9 +10,15 @@ tags:
 
 # Configuration
 
-The plugin can be configured via environment variables or constructor parameters.
+Configure the plugin with constructor parameters.
+
+:::warning The plugin does not read environment variables
+Setting a variable such as `OPENBOX_GOVERNANCE_POLICY=fail_closed` does nothing by itself. Read it in your code and pass it, for example `governance_policy=os.getenv("OPENBOX_GOVERNANCE_POLICY", "fail_closed")`.
+:::
 
 ## Environment Variables
+
+Suggested names for the values you pass to `OpenBoxPlugin()`:
 
 | Variable                            | Required | Default     | Description                                               |
 | ----------------------------------- | -------- | ----------- | --------------------------------------------------------- |
@@ -27,7 +33,7 @@ The plugin can be configured via environment variables or constructor parameters
 
 ## Plugin Parameters
 
-Parameters passed to `OpenBoxPlugin()` override environment variables:
+Pass every setting to `OpenBoxPlugin()`:
 
 See **[Example: Full Configuration](#example-full-configuration)** for a complete example.
 

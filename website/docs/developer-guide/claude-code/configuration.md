@@ -25,14 +25,14 @@ openbox rules show --local --json
 
 | Mode | Set by | Notes |
 |---|---|---|
-| **Personal** | `openbox init --provider <tool> --standalone`, or **Just Me** in the app | Records stay local. No account |
-| **Organization** | `openbox auth`, then `openbox init --provider <tool>`, or **My Organization** | Needs the Developer role |
+| **Personal** | `openbox init --provider <tool> --standalone`, or desktop setup | Records stay local. No account |
+| **Organization** | `openbox auth`, then `openbox init --provider <tool>`, or connect an organization in the app's **Settings** | Needs the Developer role |
 
 An organization can lock `mode` to `cloud` in managed settings. A locked mode takes precedence over local configuration, environment overrides, and `--standalone`. The `OPENBOX_MODE` environment variable can only tighten: on a registered Organization install, `OPENBOX_MODE=standalone` is ignored. Leaving Organization mode takes `openbox init --standalone`.
 
 ## Safety Checks
 
-**Settings → Safety Checks** lists every check that can stop an agent. Each is **Off**, **Warn**, or **Block**. Presets: **Recommended** (warns on everything, blocks nothing), **Relaxed**, **Lockdown**. Personal mode offers Off and Warn only.
+**Settings → Safety Checks** lists every check that can stop an agent. Each is **Off**, **Warn**, or **Block**. Presets: **Recommended** (warns, blocks nothing), **Relaxed**, **Lockdown**. Personal mode offers Off and Warn only. Cloud deletion, Database destruction, Infrastructure stack destruction, and Kubernetes deletion and secrets are **Off in every preset**, including Lockdown; turn each one on separately.
 
 ```sh
 openbox safety set threat_in_prompt enforce
@@ -44,7 +44,7 @@ Changes that lower protection need confirmation in a system prompt: Touch ID or 
 
 ## Rules
 
-Rules are plain-language expectations scoped to a repository or to you. A rule that would block or require approval starts in **probation**. Replay a draft against recorded history before saving:
+Rules are plain-language expectations scoped to a repository or to you. A blocking rule created with the CLI starts in **probation**. In the app, a new Block rule takes effect **at once** while **Enforce now** is on; turn it off to start in probation. Replay a draft against recorded history before saving:
 
 ```sh
 openbox rules test --draft "Do not edit generated files" --since 7d
@@ -67,7 +67,7 @@ Catalyst enforces only on machines where it is installed. To require it on every
 | `<tool>/workload-token.json` | Short-lived access token cache |
 | `dev.json` and `<tool>/dev.json` | Organization, endpoint, and agent settings |
 
-These files are **plaintext**. On macOS and Linux they have owner-only permissions, but any process running as you, including your coding agent, can read them. Agent credentials set in environment variables override per-tool files and affect **every** connected tool, so scope CI identities to one job. Never paste a credential into chat, a command, an issue, or a diagnostic report. If one reaches a prompt or transcript, rotate it at its issuer.
+These files are **plaintext**. On macOS and Linux they have owner-only permissions, but any process running as you, including your coding agent, can read them. On a machine that is already set up, hooks ignore agent credentials from environment variables unless an administrator allows them. On a machine without a stored install, such as a CI runner, environment credentials apply to **every** connected tool, so scope a CI identity to one job. Never paste a credential into chat, a command, an issue, or a diagnostic report. If one reaches a prompt or transcript, rotate it at its issuer.
 
 ## Privacy
 

@@ -36,7 +36,7 @@ Rows are grouped by category and list the number of ATR rules and the built-in c
 
 Beside the map:
 
-- **Rule packs**: turning a pack on runs its rules in Monitor on every device, as a team lock. Only users who can write organization settings see the switches.
+- **Rule packs**: turning a pack on saves a team lock for it, but devices **do not apply pack locks yet**, so it changes nothing on a device. To change what devices run, lock the matching check under **Settings → Safety check**. Only users who can write organization settings see the switches.
 - **New this week**: rules added in the newest corpus version. Each starts in Monitor.
 - **Test your agent against ATR**: shown as a disabled button; the feature comes after the beta.
 
@@ -51,12 +51,16 @@ Changes on a device apply there at once. Changes here apply to every device as *
 
 ## Block lists
 
-Block lists are the known-attack (ATR) rules allowed to **block** on every device. OpenBox drafts a candidate from observed findings; nothing enforces until an organization admin signs it off.
+Block lists are the known-attack (ATR) rules that devices **may** block on. OpenBox drafts a candidate from observed findings, and devices use a list only after an organization admin signs it off.
+
+:::warning Signing off does not block by itself
+What a device does with a signed list depends on its **Organization block list** check. That check is **Warn** in the Relaxed and Recommended presets, so a match only warns. It blocks only in **Lockdown** or where the check is set to **Block**. Set a team lock on the check if the list must block everywhere. Devices in Personal mode do not use the list.
+:::
 
 | Status | Meaning |
 |--------|---------|
 | **Awaiting sign-off** | A draft; devices keep the signed list |
-| **Signed** | In force on every device once it syncs |
+| **Signed** | Used by every organization device once it syncs. Warns or blocks according to the device's **Organization block list** check |
 | **Superseded** | Replaced by a newer signed list |
 | **Withdrawn** | Withdrawn by the promotion job; cannot be signed off. Hidden unless you tick **Show withdrawn drafts** |
 

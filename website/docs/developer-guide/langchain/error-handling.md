@@ -85,12 +85,17 @@ except OpenBoxError as error:
 
 ### Approval Outcomes
 
-If a policy returns `REQUIRE_APPROVAL`, OpenBox creates a human approval request.
-When approval is enabled, the middleware polls for the reviewer decision. In the
-standard LangChain middleware path, a rejection raises `ApprovalRejectedError`
-and an expiry raises `ApprovalExpiredError`. Neither is converted to
-`GovernanceHaltError`. If you set `approval_max_wait_seconds` and no decision
-arrives in time, the SDK raises `ApprovalTimeoutError`.
+:::warning SDK 1.0.0 does not wait on model and tool calls
+When a policy returns `REQUIRE_APPROVAL` for a model or tool call, SDK 1.0.0
+raises `ApprovalRejectedError` **at once**, with `invoke()` and with `ainvoke()`.
+The operation does not run, nobody has reviewed it yet, and approving the request
+later does not resume it.
+:::
+
+HTTP, database, and file calls made inside a tool do wait for the decision. For
+those, a rejection or expiry stops the call. If you set
+`approval_max_wait_seconds` and no decision arrives in time, the SDK raises
+`ApprovalTimeoutError`.
 
 ```python
 from openbox_core.errors import (
@@ -102,7 +107,7 @@ from openbox_core.errors import (
 try:
     result = await agent.ainvoke({"messages": [("user", user_input)]})
 except ApprovalRejectedError as error:
-    return {"response": f"A reviewer declined this request: {error}"}
+    return {"response": f"This action needs approval and did not run: {error}"}
 except ApprovalExpiredError as error:
     return {"response": f"No reviewer decided in time: {error}"}
 except ApprovalTimeoutError as error:
@@ -110,11 +115,8 @@ except ApprovalTimeoutError as error:
 ```
 
 :::note Sync agents
-`agent.invoke()` cannot wait for a reviewer on a tool or model verdict.
-`REQUIRE_APPROVAL` on those raises `ApprovalRejectedError` at once. Use
-`agent.ainvoke()` for a real wait. HTTP, database, and file calls made inside a
-tool are different: on the sync path they do wait for the decision, and a
-rejection or expiry raises `GovernanceBlockedError`.
+On the sync path, a rejection or expiry of an HTTP, database, or file call made
+inside a tool raises `GovernanceBlockedError`.
 :::
 
 ## Configuration Exceptions

@@ -52,25 +52,24 @@ Tier changes are pushed to the dashboard in real time. Both directions are symme
 
 ## Using Tiers in Policies
 
-The platform adds `trust_tier` (and `risk_tier`, an alias with the same value) and `trust_score` to the top level of the policy input, when available. The activity name is `input.activity_type`.
+The platform adds `trust_tier` (and `risk_tier`, an alias with the same value) and `trust_score` to the top level of the policy input, when available. The activity name is `activity_type`.
 
-```rego
-package openbox
+**Block untrusted agents:**
 
-default result = {"decision": "ALLOW", "reason": null}
+| Setting | Value |
+|---|---|
+| **Match** | Match all |
+| **Condition 1** | `trust_tier` **is** `0` |
+| **Decision** | `BLOCK` |
 
-# Untrusted agents (tier 0) are blocked.
-result := {"decision": "BLOCK", "reason": "Untrusted agent"} if {
-  input.trust_tier == 0
-}
+**Require approval from Tier 3 and Tier 4 agents.** Replace `send_payment` with your own activity name:
 
-# Tier 3 and Tier 4 agents need approval for this activity.
-# Replace send_payment with your own activity name.
-result := {"decision": "REQUIRE_APPROVAL", "reason": "Tier 3-4 need approval"} if {
-  input.activity_type == "send_payment"
-  input.trust_tier >= 3
-}
-```
+| Setting | Value |
+|---|---|
+| **Match** | Match all |
+| **Condition 1** | `activity_type` **is** `send_payment` |
+| **Condition 2** | `trust_tier` **>=** `3` |
+| **Decision** | `REQUIRE_APPROVAL` |
 
 See [Policies](/trust-lifecycle/authorize/policies#policy-input-fields) for every input field.
 

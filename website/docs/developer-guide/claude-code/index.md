@@ -14,8 +14,8 @@ tags:
 
 OpenBox Catalyst governs Claude Code and Codex through each tool's own hooks. There is no SDK to install and no hook command to write: `openbox init` installs the hooks, registers the tool as an agent (Organization mode), and verifies them.
 
-:::note Pre-release
-Catalyst ships as pre-release builds on the public [releases page](https://github.com/OpenBox-AI/catalyst/releases). Commands and screens can change between builds.
+:::note Use the latest release
+Download the release marked **Latest** from the public [releases page](https://github.com/OpenBox-AI/catalyst/releases). Commands and screens can change between releases.
 :::
 
 | Guide | Description |
@@ -46,7 +46,7 @@ flowchart LR
 ## Philosophy
 
 - **No session changes.** Keep using Claude Code and Codex as you do today.
-- **Warn before block.** A fresh install warns on every safety check and blocks nothing. Rules start in probation.
+- **Warn before block.** A fresh install warns on every safety check and blocks nothing. A blocking rule created with the CLI starts in probation; in the app it takes effect at once while **Enforce now** is on.
 - **Local first.** Personal mode keeps governance records off the platform entirely.
 - **Humans own protection.** Commands that weaken oversight (`init`, `config set`, rule and safety changes) run only from your own terminal.
 

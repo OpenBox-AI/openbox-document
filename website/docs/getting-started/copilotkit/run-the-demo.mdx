@@ -12,6 +12,10 @@ tags:
 
 # Run the Demo
 
+:::warning New agents cannot use this integration yet
+Agents you create now get a workload identity, which this SDK does not support, so OpenBox answers **401**. Follow this guide only with an **existing agent that already has a DID and private key**. See [Agent Identity](/core-concepts/agent-identity#agents-created-before-workload-identity).
+:::
+
 The demo in the SDK release workspace runs a CopilotKit UI with a Mastra weather agent. It shows how [`@openbox-ai/openbox-copilotkit`](https://www.npmjs.com/package/@openbox-ai/openbox-copilotkit) wraps the CopilotKit runtime route, while `@openbox-ai/openbox-mastra-sdk` can also wrap the Mastra backend for deeper agent-runtime telemetry.
 
 Reference repository:

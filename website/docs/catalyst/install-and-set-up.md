@@ -16,8 +16,6 @@ Install the Catalyst package for your operating system. On Windows the installer
 
 ## First-run setup
 
-Setup has **3 steps in Personal mode** and **4 in Organization mode**. The footer shows "Step N of M".
-
 :::info Private beta
 On private-beta builds you first see **Welcome to the OpenBox private beta → Let's Get Set Up**, once.
 :::
@@ -28,21 +26,20 @@ It previews the three milestones: *Pick your agents*, *Two quick settings*, *You
 
 ### Step 2: Which agents should OpenBox protect?
 
-1. At the top, choose **Just Me** (rules and records stay on this machine) or **My Organization**.
-2. Tick each coding tool you use.
-3. Catalyst downloads **its own verified copy** of each tool you tick. A copy already on your PATH isn't used. Each download is pinned to a known source, size and checksum (and, on macOS, the publisher's signing team). Use **Download**, **Update**, **Repair** or **Retry** as offered, and **Cancel** to stop.
-4. Choose **Connect…** to sign in to the tool with its own sign-in. Claude Code may ask you to paste a code: choose **Submit Code**.
-5. Choose **Continue**.
+1. Tick each coding tool you use.
+2. Catalyst downloads **its own verified copy** of each tool you tick. A copy already on your PATH isn't used. Each download is pinned to a known source, size and checksum (and, on macOS, the publisher's signing team). Use **Download**, **Update**, **Repair** or **Retry** as offered, and **Cancel** to stop.
+3. Choose **Connect…** to sign in to the tool with its own sign-in. Claude Code may ask you to paste a code: choose **Submit Code**.
+4. Choose **Continue**.
 
-### Step 3 (Organization only): Connect your organization
+### Organization mode: Connect your organization
 
-Enter your organization. For a self-hosted platform, tick **Self-hosted** and enter the **Control plane URL** and **Data plane URL** (both must be `https://`).
+Setup starts in Personal mode. After setup, open **Settings** and connect your organization. You need the Developer role there. For a self-hosted platform, tick **Self-hosted** and enter the **Control plane URL** and **Data plane URL** (both must be `https://`).
 
 ### Last step: Two quick settings
 
 - **Model.** Pick the default model, then **Verify Model**. Catalyst sends a short test prompt through the tool. **Protect My Agents** stays disabled until the model is verified.
 - **Notify me when an agent needs me.** On by default.
-- **Share app analytics.** Off by default.
+- **Share app analytics.** On by default. See [what is sent and how to turn it off](./data-and-privacy.md#what-app-analytics-send).
 
 Choose **Protect My Agents**. Approve the administrator prompt. In Organization mode, finish sign-in in the browser (**Open Browser**).
 

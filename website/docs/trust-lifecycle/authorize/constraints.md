@@ -27,7 +27,11 @@ Constraints are separate from the `CONSTRAIN` governance verdict used by [polici
 | Owner, reference | Who owns it and an optional link |
 | Status | `draft`, `active`, `advisory`, `probation`, or `disabled` |
 
-Only `active`, `advisory`, and `probation` rules reach an agent. Every status change is recorded in the rule's status history. A rule can be checked by an exact check or a judged (model-evaluated) check. For judged rules, the owner can record eligibility evidence (tier, sample size, false-positive rate, source) for the rule.
+:::warning A rule needs a confirmed check
+A rule shown as **Not checked yet** is **not sent to any agent**, even when its status is `active`. The dashboard form does not create the check, and changing a rule's text or paths drops the one it had. Open **Agent effective set** to see what an agent really gets.
+:::
+
+Only `active`, `advisory`, and `probation` rules with a confirmed check reach an agent. Every status change is recorded in the rule's status history. A rule can be checked by an exact check or a judged (model-evaluated) check. For judged rules, the owner can record eligibility evidence (tier, sample size, false-positive rate, source) for the rule.
 
 ## The Constraints page
 

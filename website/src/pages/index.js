@@ -157,10 +157,10 @@ governed = create_openbox_graph_handler(
     agent_name="MyAgent",
 )
 
-result = await governed.ainvoke({"messages": [("user", "Hello")]})`;
+result = await governed.ainvoke({"messages": [{"role": "user", "content": "Hello"}]})`;
 
 const OpenRouterSnippet = `import { OpenRouter, callModel } from "@openrouter/agent";
-import { createOpenBoxGovernance } from "openbox-openrouter-governance";
+import { createOpenBoxGovernance } from "@openbox-ai/openbox-openrouter-governance";
 
 const client = new OpenRouter({ apiKey: process.env.OPENROUTER_API_KEY });
 
@@ -265,8 +265,9 @@ async def main():
         activities=[your_activity],
         # Add OpenBox plugin
         plugins=[OpenBoxPlugin(
-            openbox_url=os.getenv("OPENBOX_URL"),
+            openbox_url=os.getenv("OPENBOX_API_URL"),
             openbox_api_key=os.getenv("OPENBOX_API_KEY"),
+            workload_private_key=os.getenv("OPENBOX_WORKLOAD_PRIVATE_KEY"),
         )],
     )
 
