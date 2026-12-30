@@ -73,7 +73,7 @@ Important implications:
 
 ### Tools
 
-For tool guardrails and policy, `ToolStarted` is the preferred place to inspect tool input.
+Tool input is easiest to check at `ToolStarted`. In a policy, use `event_type` **is** `ActivityStarted`: the SDK sends `ToolStarted` and `LLMStarted` to OpenBox under that name.
 
 Common fields:
 
@@ -151,5 +151,5 @@ Recommended approach:
 
 1. Treat workflow, model, tool, and subagent boundary events as governable business actions.
 2. Treat HTTP, database, and file spans as operational evidence by default.
-3. Match live tool input guardrails on `ToolStarted`.
+3. Use the **input** stage for live tool input guardrails.
 4. Keep `known_subagents` aligned with your configured subagent list and rely on the `task` tool payload for automatic subagent labeling.

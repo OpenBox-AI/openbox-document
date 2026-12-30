@@ -55,7 +55,7 @@ If the input has no human-turn text, prompt pre-screening is skipped.
 
 ## Guardrail Field Selection
 
-For live activity guardrails, match on `ToolStarted` or `LLMStarted` whenever possible.
+For live activity guardrails, use the **input** stage whenever possible. It runs at `ToolStarted` and `LLMStarted`.
 
 Recommended fields:
 
@@ -115,6 +115,6 @@ Avoid enabling both mechanisms for the same tool. If both are active, users can 
 
 1. Keep approval policy focused on business boundaries.
 2. Match prompt checks on `LLMStarted` rather than unrelated tool fields.
-3. Use `ToolStarted` selectors for tool-input guardrails.
+3. Use the **input** stage for tool-input guardrails.
 4. Use `ToolCompleted` and `LLMCompleted` when policy must inspect actual output.
 5. Keep `known_subagents` aligned for runtime clarity and configure `tool_type_map` so policies can target tool categories clearly.

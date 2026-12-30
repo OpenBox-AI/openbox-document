@@ -33,15 +33,15 @@ It previews the three milestones: *Pick your agents*, *Two quick settings*, *You
 
 ### Organization mode: Connect your organization
 
-Setup starts in Personal mode. After setup, open **Settings** and connect your organization. You need the Developer role there. For a self-hosted platform, tick **Self-hosted** and enter the **Control plane URL** and **Data plane URL** (both must be `https://`).
+Setup starts in Personal mode. After setup, open **Settings** and connect your organization. You need the Developer role there. Finish signing in with **Open browser**. For a self-hosted platform, tick **Self-hosted** and enter the **Dashboard address** and **Data address** (both must be `https://`).
 
 ### Last step: Two quick settings
 
-- **Model.** Pick the default model, then **Verify Model**. Catalyst sends a short test prompt through the tool. **Protect My Agents** stays disabled until the model is verified.
+- **Model.** Pick a model under **AI check**. Catalyst checks it when you choose **Turn on Catalyst**.
 - **Notify me when an agent needs me.** On by default.
 - **Share app analytics.** On by default. See [what is sent and how to turn it off](./data-and-privacy.md#what-app-analytics-send).
 
-Choose **Protect My Agents**. Approve the administrator prompt. In Organization mode, finish sign-in in the browser (**Open Browser**).
+Choose **Turn on Catalyst**. Approve the administrator prompt.
 
 If anything fails, setup **rolls back everything it changed in that attempt**. Choose **Retry Recovery** to try again. The page title tells you where you are: *Protecting your agents → Your agents are protected*, or *Setup needs recovery*. **Uninstall OpenBox…** is in the footer throughout.
 

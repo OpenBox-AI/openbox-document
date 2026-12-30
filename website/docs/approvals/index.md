@@ -111,7 +111,7 @@ Your decision applies to the request you were looking at. The dashboard sends th
 
 ### Decided Requests Stay Decided
 
-A request that has been decided never reappears as **Pending**, and a decided request is not expired afterwards. **Recent Decisions** lists it as **Approved** or **Rejected**, and the stats cards count each request once, under its own status.
+A request that has been decided never reappears as **Pending**, and a decided request is not expired afterwards. **Recent Decisions** lists it as approved, rejected, or patch, and the stats cards count each request once, under its own status.
 
 A human approval also holds when the agent reports the second half of the same operation. For example, an agent file write is reported at start and again at completion. If a person approved the start and the same rule would ask again at completion, the approval stands: no second request, no second notification, and the write is not re-approved. A different rule asking at completion opens a new request you can decide. A rejected or expired request is never reopened.
 
